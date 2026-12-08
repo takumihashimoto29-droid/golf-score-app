@@ -26,11 +26,11 @@ a{color:#333333}
 <h1 style="margin: 0; font-size: 26px; font-weight: 700">チャット</h1>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <span style="font-size: 11px; color: #333333">モック表示</span>
-<div class="seg" role="group" aria-label="利用形態の表示切替" style="display: flex; gap: 4px; background: #DDDDDD; padding: 3px; border-radius: 0">
-<sc-for list="{{modeOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" style="min-height: 32px; padding: 0 12px; border-radius: 0; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: var(--body); font-size: 12px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
+<div class="seg2" role="group" aria-label="利用形態の表示切替" style="display: inline-flex; align-self: flex-start">
+<sc-for list="{{modeOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pr}}" style="min-height: 32px; padding: 0 12px; border-radius: 0; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: var(--body); font-size: 12px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
 </div>
-<div class="seg" role="group" aria-label="入口の表示切替" style="display: flex; gap: 4px; background: #DDDDDD; padding: 3px; border-radius: 0">
-<sc-for list="{{fromOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" style="min-height: 32px; padding: 0 12px; border-radius: 0; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: var(--body); font-size: 12px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
+<div class="seg2" role="group" aria-label="入口の表示切替" style="display: inline-flex; align-self: flex-start">
+<sc-for list="{{fromOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pr}}" style="min-height: 32px; padding: 0 12px; border-radius: 0; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: var(--body); font-size: 12px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
 </div>
 </div>
 </div>
@@ -217,8 +217,8 @@ class Component extends DCLogic {
     };
     return {
       isList: view === 'list', isSchoolRoom: view === 'school', isOfficial: view === 'official',
-      modeOpts: [['school', 'スクール利用'], ['personal', '個人利用']].map(([k, l]) => ({ label: l, bg: k === mode ? '#FFFFFF' : 'transparent', fg: k === mode ? '#333333' : '#333333', pick: () => this.setState({ mode: k, view: (k === 'school' && from) ? 'school' : 'list', pending: k === 'school' && from, draft: (k === 'school' && from) ? DRAFT : '' }) })),
-      fromOpts: [[false, '通常'], [true, 'ラウンド結果から']].map(([k, l]) => ({ label: l, bg: k === from ? '#FFFFFF' : 'transparent', fg: k === from ? '#333333' : '#333333', pick: () => this.setState({ from: k, view: (k && mode === 'school') ? 'school' : 'list', pending: k && mode === 'school', draft: (k && mode === 'school') ? DRAFT : '', msgs: BASE, goal: false }) })),
+      modeOpts: [['school', 'スクール利用'], ['personal', '個人利用']].map(([k, l]) => ({ label: l, bg: k === mode ? '#333333' : 'transparent', fg: k === mode ? '#FFE600' : '#333333', pr: k === mode ? 'true' : 'false', pick: () => this.setState({ mode: k, view: (k === 'school' && from) ? 'school' : 'list', pending: k === 'school' && from, draft: (k === 'school' && from) ? DRAFT : '' }) })),
+      fromOpts: [[false, '通常'], [true, 'ラウンド結果から']].map(([k, l]) => ({ label: l, bg: k === from ? '#333333' : 'transparent', fg: k === from ? '#FFE600' : '#333333', pr: k === from ? 'true' : 'false', pick: () => this.setState({ from: k, view: (k && mode === 'school') ? 'school' : 'list', pending: k && mode === 'school', draft: (k && mode === 'school') ? DRAFT : '', msgs: BASE, goal: false }) })),
       showPersonalNote: from && mode === 'personal',
       att, hasPending: !!st.pending,
       dropAtt: () => this.setState({ pending: false }),

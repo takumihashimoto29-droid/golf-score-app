@@ -23,9 +23,9 @@ a{color:#333333}
 <a href="Main.html" class="gsa-back" style="min-height: 44px; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>ホーム</a>
 <a href="{{editHref}}" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; text-decoration: none">入力を編集</a>
 </div>
-<div class="seg" style="margin: 0 20px; padding: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
+<div style="margin: 0 20px; padding: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
 <span style="font-size: 11px; color: #333333"><b style="color: #333333">モック切替</b> 記録のしかた</span>
-<sc-for list="{{recTabs}}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{t.on}}" aria-pressed="{{t.pressed}}" style="height: 28px; padding: 0 10px; border-radius: 0; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font-family: var(--body); font-size: 12px; font-weight: 700; cursor: pointer">{{t.label}}</button></sc-for>
+<div class="seg2" role="group" aria-label="記録のしかたの表示切替"><sc-for list="{{recTabs}}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{t.on}}" aria-pressed="{{t.pressed}}" style="height: 28px; padding: 0 10px; border-radius: 0; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font-family: var(--body); font-size: 12px; font-weight: 700; cursor: pointer">{{t.label}}</button></sc-for></div>
 </div>
 <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 2px">
 <div style="font-size: 13px; color: #333333">{{dateTitle}}</div>
@@ -189,7 +189,8 @@ class Component extends DCLogic {
     const goals = st.goals || {};
     const p = (x) => Math.round(x * 100) + '%';
     const bar = (l, v, c) => ({ l, t: p(v), w: (v * 100).toFixed(1) + '%', c });
-    const TODAY_BAD = '#333333', TODAY_GOOD = '#005FBF', BASE_C = 'repeating-linear-gradient(45deg, #333333 0 2px, #FFFFFF 2px 5px)';
+    // 今日は青、これまでは濃い色（モック1のグラフと同じ組み合わせ）。良し悪しは文で伝える
+    const TODAY_BAD = '#007FFF', TODAY_GOOD = '#007FFF', BASE_C = '#333333';
     // 発見の文面（案）：数字はすべて FIND から（App.disc。ホームと共通）。どのブロックから選ぶか・どう書くかは未決定（docs/04「ユーザーに見せる分析」）
     const f = FL[di];
     const disc = f.key === 'none' ? { topic: '-', say: '発見を出せるデータがまだありません。', metric: '', bars: [], more: '', theme: '-', goal: '-', ref: '' }
@@ -200,7 +201,7 @@ class Component extends DCLogic {
       disc, discPos: (di + 1) + '/' + FL.length,
       nextDisc: () => this.setState({ disc: (di + 1) % FL.length }),
       multi: FL.length > 1, isPhoto: photo, isDetail: !photo,
-      recTabs: [['photo', '写真だけ'], ['detail', '1打ごと']].map(([k, l]) => { const a = (k === 'photo') === photo; return { label: l, pressed: a ? 'true' : 'false', bg: a ? '#333333' : '#FFFFFF', fg: a ? '#FFFFFF' : '#333333', bd: '#333333', on: () => this.setState({ rec: k, disc: 0, goals: {} }) }; }),
+      recTabs: [['photo', '写真だけ'], ['detail', '1打ごと']].map(([k, l]) => { const a = (k === 'photo') === photo; return { label: l, pressed: a ? 'true' : 'false', bg: a ? '#333333' : 'transparent', fg: a ? '#FFE600' : '#333333', bd: '#333333', on: () => this.setState({ rec: k, disc: 0, goals: {} }) }; }),
       goalSet: !!goals[di] || savedGoalHere, goalUnset: !(goals[di] || savedGoalHere),
       setGoal: () => { App.set('goal', { theme: disc.theme, goal: disc.goal, why: RD.c + '（' + App.md(RD.d) + '）では、' + disc.say, rid: RD.id }); this.setState({ goals: { [di]: true } }); }, clearGoal: () => { App.set('goal', null); this.setState({ goals: {} }); },
       courseTitle: RD.c, dateTitle: App.ymdJ(RD.d), editHref: 'HoleInput.html?edit=' + encodeURIComponent(RD.id),

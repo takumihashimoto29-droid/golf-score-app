@@ -184,7 +184,7 @@
     disc(f, nPrev) {
       const p = (x) => x == null ? '-' : Math.round(x * 100) + '%';
       const bar = (l, v, c) => ({ l, t: p(v), w: v == null ? '0%' : (v * 100).toFixed(1) + '%', c });
-      const BAD = '#333333', GOOD = '#005FBF', BASE = '#B3B3B3';
+      const BAD = '#007FFF', GOOD = '#007FFF', BASE = '#333333'; // 今日は青・これまでは濃い色
       const B7 = 'これまで', prevL = nPrev ? 'これまでの' + nPrev + 'ラウンド' : '';
       const cmp = (a, b, hi, lo, eq) => b == null ? '' : a > b + 0.05 ? hi : a < b - 0.05 ? lo : eq;
       if (f.key === 'putt') {

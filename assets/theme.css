@@ -49,9 +49,9 @@ button:disabled { opacity: 1 !important; background: transparent !important; col
 [style*="overflow-y: auto"][style*="flex-direction: column"] > * { flex-shrink: 0; }
 
 /* 下のメニュー：黄色の地に太い線。いまの画面は上に太い棒 */
-nav[aria-label="メインメニュー"] a { border-top: 4px solid transparent; margin-top: -3px; }
-nav[aria-label="メインメニュー"] a[aria-current="page"] { border-top-color: #333333; }
-nav[aria-label="メインメニュー"] svg { stroke-width: 2.2; }
+nav[aria-label="メインメニュー"] a { font-weight: 700 !important; }
+nav[aria-label="メインメニュー"] a[aria-current="page"] { background: #333333; color: #FFE600 !important; }
+nav[aria-label="メインメニュー"] svg { stroke-width: 2.4; }
 
 /* 入力欄：角は 0、2px の濃い線。選択欄は端末の飾りを外して ▼ を描く */
 input[type="text"], input[type="date"], input[type="password"], input:not([type]), select, textarea { border-radius: 0 !important; border: 2px solid #333333 !important; background-color: #FFFFFF; color: #333333; }
@@ -63,8 +63,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 32px !import
 #dc-root [style*="font-size: 9px"], #dc-root [style*="font-size: 10px"] { font-size: 11px !important; }
 #dc-root [style*="opacity: 0.85"], #dc-root [style*="opacity: 0.9"], #dc-root [style*="opacity: 0.75"] { opacity: 1 !important; }
 
-/* 分析のタブは画面の端で切らずに折り返す。見出しは語の切れ目で折る */
-.seg[role="tablist"] { flex-wrap: wrap !important; overflow-x: visible; }
+/* 見出しは語の切れ目で折る */
 #dc-root h1 { word-break: keep-all; overflow-wrap: anywhere; }
 
 /* 戻るリンクは全画面で同じ形（矢印＋15px の太字・押せる高さ 44px） */
@@ -77,3 +76,11 @@ select { -webkit-appearance: none; appearance: none; padding-right: 32px !import
 .seg2 > button + button { border-left: 2px solid #333333 !important; }
 /* 下線タブの字の大きさをそろえる */
 .seg > button, .seg > a { font-size: 13px !important; }
+
+/* 2 択の切替：選んだほう（aria-pressed）を濃い色で塗る */
+.seg2 > button[aria-pressed="true"] { background: #333333 !important; color: #FFE600 !important; }
+.seg2 > button[aria-pressed="false"] { background: transparent !important; color: #333333 !important; }
+/* 下のメニューの未読の数：青い円（チャットの一覧と同じ） */
+nav[aria-label="メインメニュー"] span[style*="position: absolute"] { border-radius: 50% !important; background: #007FFF !important; color: #FFFFFF !important; min-width: 18px !important; height: 18px !important; font-size: 11px !important; }
+/* 選択欄（ラウンドの切替など）は入力欄と見分けるため、下線だけにして太字で出す */
+select { border: 0 !important; border-bottom: 3px solid #333333 !important; background-color: transparent !important; font-weight: 700 !important; font-size: 16px !important; padding-left: 0 !important; }
