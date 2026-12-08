@@ -53,12 +53,12 @@ a{color:#333333}
 <button type="button" onClick="{{r.pick}}" aria-pressed="{{r.pr}}" style="min-height: 40px; padding: 0 14px; border-radius: 0; border: 1px solid {{r.bd}}; background: {{r.bg}}; color: {{r.fg}}; font-family: var(--body); font-size: 13px; cursor: pointer">{{r.label}}</button>
 </sc-for>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
 <div style="flex: 0 0 auto; width: 144px; height: 144px; border-radius: 50%; background: #006CFF; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
 <span style="font-family: 'Changa One', var(--num); font-size: 40px; line-height: 1">{{kpiHero.value}}</span>
 <span style="font-size: 12px; font-weight: 700">{{kpiHero.label}}</span>
 </div>
-<dl style="flex: 1 1 240px; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); column-gap: 20px; background: #FFFFFF; padding: 4px 14px">
+<dl style="flex: 1 1 150px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); column-gap: 20px; background: #FFFFFF; padding: 4px 12px">
 <sc-for list="{{kpis}}" as="k" hint-placeholder-count="7">
 <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #DDDDDD">
 <dt style="font-size: 13px; color: #333333">{{k.label}}</dt>

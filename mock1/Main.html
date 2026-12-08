@@ -51,7 +51,7 @@ a{color:#333333}
 <div style="display: flex; align-items: flex-end; gap: 8px; height: 150px; border-bottom: 1px solid #DDDDDD">
 <sc-for list="{{chart}}" as="b" hint-placeholder-count="7">
 <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%">
-<span style="font-family: 'Changa One', var(--num); font-size: 15px; line-height: 1">{{b.s}}</span><div style="width: 70%; height: {{b.sh}}; background: #333333"></div>
+<span style="font-family: 'Changa One', var(--num); font-size: 15px; line-height: 1">{{b.s}}</span><div style="width: 70%; height: {{b.sh}}; background: {{b.c}}"></div>
 </div>
 </sc-for>
 </div>
@@ -122,7 +122,7 @@ class Component extends DCLogic {
         { label: 'パーオン率', value: pct(D.kpi.gir), unit: '%' },
         { label: 'Fwキープ率', value: pct(D.kpi.fw), unit: '%' }
       ],
-      chart: rs.map((r) => ({ s: r.s, p: r.p, md: md(r.d), sh: Math.max(4, (r.s - 60) / 30 * 110) + 'px', ph: (r.p / 40 * 110) + 'px' })),
+      chart: rs.map((r, i) => ({ c: i === rs.length - 1 ? '#006CFF' : '#333333', s: r.s, p: r.p, md: md(r.d), sh: Math.max(4, (r.s - 60) / 30 * 110) + 'px', ph: (r.p / 40 * 110) + 'px' })),
       list: rs.slice().reverse().map((r) => ({ ...r, md: md(r.d), href: 'Round.html?r=' + encodeURIComponent(r.id) })),
       hasCur: !!(App.current() && App.current().holes)
     };
