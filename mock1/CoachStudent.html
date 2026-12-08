@@ -58,7 +58,7 @@ a{color:#333333}
 <span style="font-family: 'Changa One', var(--num); font-size: 40px; line-height: 1">{{kpiHero.value}}</span>
 <span style="font-size: 12px; font-weight: 700">{{kpiHero.label}}</span>
 </div>
-<dl style="flex: 1 1 150px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); column-gap: 20px; background: #FFFFFF; padding: 4px 12px">
+<dl style="flex: 1 1 100%; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); column-gap: 20px; background: #FFFFFF; padding: 4px 14px">
 <sc-for list="{{kpis}}" as="k" hint-placeholder-count="7">
 <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #DDDDDD">
 <dt style="font-size: 13px; color: #333333">{{k.label}}</dt>
@@ -370,7 +370,7 @@ class Component extends DCLogic {
   const fwH = H.filter((h) => h.fw);
   const kpis = [
     ['平均スコア', B.stroke.v[0][0], 'f1'], ['平均パット', B.putting.v[0][0], 'f1'], ['パーオン率', B.gir.v[0][0], 'p'], ['Fwキープ率', B.fw.v[0][0], 'p'],
-    ['寄せワン率', B.putting.v[6][0], 'p'], ['1パット率', B.putting.v[2][0], 'p'], ['3パット率', B.putting.v[3][0], 'p'], ['18H換算 対PAR', B.stroke.v[7][0], 'd3']
+    ['寄せワン率', B.putting.v[6][0], 'p'], ['1パット率', B.putting.v[2][0], 'p'], ['3パット率', B.putting.v[3][0], 'p'], ['対PAR（18H換算）', B.stroke.v[7][0], 'd3']
   ].map(([label, v, f]) => ({ label, value: fmtv(v, f) }));
   if (tab === 'sum') {
     secs.push(raw('ラウンド推移（スコア・パット数）', '管理／分析⑵', ['日付','ゴルフ場','スコア','OUT','IN','パット','パーオン率','Fwキープ率'],
