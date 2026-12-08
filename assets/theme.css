@@ -62,3 +62,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 32px !import
 /* 小さすぎる字は 11px まで上げる。薄くした字も一色の濃さに戻す */
 #dc-root [style*="font-size: 9px"], #dc-root [style*="font-size: 10px"] { font-size: 11px !important; }
 #dc-root [style*="opacity: 0.85"], #dc-root [style*="opacity: 0.9"], #dc-root [style*="opacity: 0.75"] { opacity: 1 !important; }
+
+/* 分析のタブは画面の端で切らずに折り返す。見出しは語の切れ目で折る */
+.seg[role="tablist"] { flex-wrap: wrap !important; overflow-x: visible; }
+#dc-root h1 { word-break: keep-all; overflow-wrap: anywhere; }
