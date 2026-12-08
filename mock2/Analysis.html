@@ -129,11 +129,11 @@ a{color:#333333}
 <sc-for list="{{parDist}}" as="p" hint-placeholder-count="3">
 <div style="display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; justify-content: space-between"><span style="font-size: 13px; font-weight: 700">{{p.label}}</span><span style="font-size: 12px; color: #333333">{{p.n}}ホール</span></div>
-<div style="display: flex; height: 14px; border-radius: 0; overflow: hidden; background: #EEEEEE">
-<sc-for list="{{p.segs}}" as="g" hint-placeholder-count="4"><div style="width: {{g.w}}; background: {{g.c}}; border-right: 2px solid #FFFFFF; box-sizing: border-box"></div></sc-for>
+<div style="display: flex; height: 18px; border-radius: 0; overflow: hidden; background: #FFFFFF; border: 2px solid #333333; box-sizing: border-box">
+<sc-for list="{{p.segs}}" as="g" hint-placeholder-count="4"><div style="width: {{g.w}}; background: {{g.c}}; border-right: 2px solid #333333; box-sizing: border-box"></div></sc-for>
 </div>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; font-size: 12px; color: #333333">
-<sc-for list="{{p.segs}}" as="g" hint-placeholder-count="4"><span style="display: flex; flex-direction: column; gap: 2px"><span style="display: flex; align-items: center; gap: 4px; white-space: nowrap"><i aria-hidden="true" style="flex-shrink: 0; width: 10px; height: 10px; background: {{g.c}}"></i>{{g.l}}</span><b style="font-family: 'Changa One', var(--num); font-size: 16px; font-weight: 400">{{g.t}}</b></span></sc-for>
+<sc-for list="{{p.segs}}" as="g" hint-placeholder-count="4"><span style="display: flex; flex-direction: column; gap: 2px"><span style="display: flex; align-items: center; gap: 4px; white-space: nowrap"><i aria-hidden="true" style="flex-shrink: 0; width: 10px; height: 10px; background: {{g.c}}; border: 1px solid #333333"></i>{{g.l}}</span><b style="font-family: 'Changa One', var(--num); font-size: 16px; font-weight: 400">{{g.t}}</b></span></sc-for>
 </div>
 </div>
 </sc-for>
@@ -143,12 +143,12 @@ a{color:#333333}
 <sc-for list="{{holeZone}}" as="z" hint-placeholder-count="8">
 <div style="display: grid; grid-template-columns: 82px minmax(0, 1fr) 44px; gap: 8px; align-items: center; min-height: 26px">
 <span style="font-family: 'Changa One', var(--num); font-size: 14px">{{z.zone}} <span style="color: #333333; font-size: 12px">({{z.n}})</span></span>
-<div style="display: flex; height: 12px; border-radius: 0; overflow: hidden; background: #EEEEEE"><sc-for list="{{z.segs}}" as="g" hint-placeholder-count="5"><div style="width: {{g.w}}; background: {{g.c}}"></div></sc-for></div>
+<div style="display: flex; height: 16px; border-radius: 0; overflow: hidden; background: #FFFFFF; border: 2px solid #333333; box-sizing: border-box"><sc-for list="{{z.segs}}" as="g" hint-placeholder-count="5"><div style="width: {{g.w}}; background: {{g.c}}; border-right: 2px solid #333333; box-sizing: border-box"></div></sc-for></div>
 <span style="font-family: 'Changa One', var(--num); font-size: 15px; font-weight: 600; text-align: right">{{z.toPar}}</span>
 </div>
 </sc-for>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 11px; color: #333333">
-<sc-for list="{{zoneLegend}}" as="l" hint-placeholder-count="5"><span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 0; background: {{l.c}}"></span>{{l.l}}</span></sc-for>
+<sc-for list="{{zoneLegend}}" as="l" hint-placeholder-count="5"><span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 0; background: {{l.c}}; border: 1px solid #333333"></span>{{l.l}}</span></sc-for>
 </div>
 </section>
 </div>
@@ -335,7 +335,7 @@ class Component extends DCLogic {
     const sg = (x) => x == null ? '-' : (x > 0 ? '+' : '') + x.toFixed(2);
     const w = (x) => ((x || 0) * 100).toFixed(1) + '%';
     const T = [['habit','クセ'],['rec','推移'],['score','スコア'],['tee','ティー・パーオン'],['shot','ショット'],['appr','アプローチ'],['putt','パット']];
-    const C = { b: '#007FFF', p: '#333333', bo: '#CCE5FF', d: 'repeating-linear-gradient(45deg, #333333 0 2px, #FFFFFF 2px 5px)', t: 'repeating-linear-gradient(45deg, #333333 0 4px, #FFFFFF 4px 6px)' };
+    const C = { b: '#007FFF', p: '#333333', bo: '#FFFFFF', d: 'repeating-linear-gradient(45deg, #333333 0 2px, #FFFFFF 2px 5px)', t: 'repeating-linear-gradient(45deg, #333333 0 4px, #FFFFFF 4px 6px)' };
     const parCards = [3,4,5].map((p) => ({ label: 'PAR' + p, avg: fx(D.par[p].avg, 2), toPar: D.par[p].avg == null ? '-' : sg(D.par[p].avg - p) }));
     const parDist = [3,4,5].map((p) => {
       const s = D.par[p];

@@ -48,7 +48,7 @@ a{color:#333333}
 <span style="font-size: 12px; color: #333333; max-width: 380px; text-align: right">{{fixHint}}</span>
 </div>
 </div>
-<div class="seg seg-wrap" style="display: flex; flex-wrap: wrap; gap: 6px" aria-label="対象ラウンド">
+<div class="seg" style="display: flex; flex-wrap: wrap; gap: 6px" aria-label="対象ラウンド">
 <sc-for list="{{rounds}}" as="r" hint-placeholder-count="8">
 <button type="button" onClick="{{r.pick}}" aria-pressed="{{r.pr}}" style="min-height: 40px; padding: 0 14px; border-radius: 0; border: 1px solid {{r.bd}}; background: {{r.bg}}; color: {{r.fg}}; font-family: var(--body); font-size: 13px; cursor: pointer">{{r.label}}</button>
 </sc-for>

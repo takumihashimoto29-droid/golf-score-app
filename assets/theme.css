@@ -58,3 +58,7 @@ input[type="text"], input[type="date"], input[type="password"], input:not([type]
 select { -webkit-appearance: none; appearance: none; padding-right: 32px !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0h12L6 8z' fill='%23333333'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
 /* 折り返してよい切替（コーチ側の対象ラウンド） */
 .seg.seg-wrap { flex-wrap: wrap !important; overflow-x: visible; }
+
+/* 小さすぎる字は 11px まで上げる。薄くした字も一色の濃さに戻す */
+#dc-root [style*="font-size: 9px"], #dc-root [style*="font-size: 10px"] { font-size: 11px !important; }
+#dc-root [style*="opacity: 0.85"], #dc-root [style*="opacity: 0.9"], #dc-root [style*="opacity: 0.75"] { opacity: 1 !important; }
