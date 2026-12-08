@@ -20,7 +20,7 @@ a{color:#333333}
 <div style="width: 100%; max-width: 480px; margin: 0 auto; height: 100vh; height: 100dvh; box-sizing: border-box; background: #FFE600; color: #333333; font-family: var(--body); display: flex; flex-direction: column; overflow: hidden">
 <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding-bottom: 24px">
 <div style="padding: 20px 20px 0; display: flex; align-items: center; justify-content: space-between">
-<a href="Main.html" style="min-height: 44px; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>ホーム</a>
+<a href="Main.html" class="gsa-back" style="min-height: 44px; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>ホーム</a>
 <a href="{{editHref}}" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; text-decoration: none">入力を編集</a>
 </div>
 <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 2px">
@@ -47,8 +47,8 @@ a{color:#333333}
 <section style="margin: 0 20px; background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 0; padding: 14px 10px; display: flex; flex-direction: column; gap: 2px">
 <h2 style="margin: 0 4px 6px; font-size: 14px; font-weight: 700">{{card.title}}</h2>
 <sc-for list="{{card.rows}}" as="row" hint-placeholder-count="6">
-<div style="display: grid; grid-template-columns: 40px repeat(9, minmax(0, 1fr)) 38px; align-items: center; min-height: 32px; border-top: 1px solid #EEEEEE">
-<span style="font-size: 11px; color: #333333; font-weight: 700">{{row.label}}</span>
+<div style="display: grid; grid-template-columns: 44px repeat(9, minmax(0, 1fr)) 38px; align-items: center; min-height: 36px; border-top: 1px solid #DDDDDD">
+<span style="font-size: 12px; color: #333333; font-weight: 700">{{row.label}}</span>
 <sc-for list="{{row.cells}}" as="c" hint-placeholder-count="10">
 <span style="text-align: center; font-family: 'Changa One', var(--num); font-size: {{c.fs}}; font-weight: {{c.fw}}; color: {{c.fg}}">{{c.t}}</span>
 </sc-for>
@@ -104,17 +104,17 @@ class Component extends DCLogic {
     const fwH = H.filter((x) => x.fw), fwC = fwH.filter((x) => x.fw === 'C').length;
     const gir = H.filter(on).length;
     const avg = (a) => a.length ? (sum(a, (x) => x.pt) / a.length).toFixed(2) : '-';
-    const plain = (t) => ({ t, fs: '14px', fw: '500', fg: '#333333' });
+    const plain = (t) => ({ t, fs: '15px', fw: '500', fg: '#333333' });
     const mk = (part, title) => {
       const tot = (f) => sum(part, f);
       return { title, rows: [
-        { label: 'HOLE', cells: part.map((x) => ({ t: x.no, fs: '13px', fw: '600', fg: '#333333' })).concat([{ t: '計', fs: '13px', fw: '600', fg: '#333333' }]) },
+        { label: 'HOLE', cells: part.map((x) => ({ t: x.no, fs: '14px', fw: '600', fg: '#333333' })).concat([{ t: '計', fs: '14px', fw: '600', fg: '#333333' }]) },
         { label: 'PAR', cells: part.map((x) => plain(x.par)).concat([plain(tot((x) => x.par))]) },
         { label: 'SCORE', cells: part.map((x) => ({ t: x.sc, fs: '18px', fw: '700', fg: col(x.sc - x.par) })).concat([{ t: tot((x) => x.sc), fs: '18px', fw: '700', fg: '#333333' }]) },
         { label: '結果', cells: part.map((x) => ({ t: sym(x.sc - x.par), fs: '16px', fw: '700', fg: col(x.sc - x.par) })).concat([plain('')]) },
         { label: 'PT', cells: part.map((x) => plain(x.pt)).concat([plain(tot((x) => x.pt))]) },
         { label: 'FW', cells: part.map((x) => plain(x.fw ? (x.fw === 'OBorPN' ? 'OB' : x.fw) : '–')).concat([plain(part.filter((x) => x.fw === 'C').length)]) },
-        { label: 'GIR', cells: part.map((x) => ({ t: on(x) ? '●' : '·', fs: '13px', fw: '600', fg: on(x) ? '#333333' : '#B3B3B3' })).concat([plain(part.filter(on).length)]) }
+        { label: 'GIR', cells: part.map((x) => ({ t: on(x) ? '●' : '-', fs: '14px', fw: '600', fg: '#333333' })).concat([plain(part.filter(on).length)]) }
       ] };
     };
     const M = H.filter((x) => x.mv);

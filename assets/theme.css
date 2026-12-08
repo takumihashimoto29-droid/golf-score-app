@@ -66,3 +66,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 32px !import
 /* 分析のタブは画面の端で切らずに折り返す。見出しは語の切れ目で折る */
 .seg[role="tablist"] { flex-wrap: wrap !important; overflow-x: visible; }
 #dc-root h1 { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* 戻るリンクは全画面で同じ形（矢印＋15px の太字・押せる高さ 44px） */
+.gsa-back { font-size: 15px !important; font-weight: 700 !important; gap: 4px !important; min-height: 44px !important; align-self: flex-start; text-decoration: none !important; color: #333333 !important; }
+.gsa-back svg { width: 18px; height: 18px; stroke-width: 2.6; }

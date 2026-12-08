@@ -51,7 +51,7 @@ a{color:#333333}
 <div style="display: flex; align-items: flex-end; gap: 8px; height: 150px; border-bottom: 1px solid #DDDDDD">
 <sc-for list="{{chart}}" as="b" hint-placeholder-count="7">
 <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%">
-<span style="font-family: 'Changa One', var(--num); font-size: 15px; font-weight: 600">{{b.s}}</span>
+<span style="width: 100%; display: flex; gap: 2px; font-family: 'Changa One', var(--num); font-size: 13px; line-height: 1"><span style="flex: 1; text-align: center">{{b.s}}</span><span style="flex: 1; text-align: center; color: #005FBF">{{b.p}}</span></span>
 <div style="width: 100%; display: flex; align-items: flex-end; gap: 2px">
 <div style="flex: 1; height: {{b.sh}}; background: #333333; border-radius: 0"></div>
 <div style="flex: 1; height: {{b.ph}}; background: #007FFF; border-radius: 0"></div>
@@ -61,7 +61,7 @@ a{color:#333333}
 </div>
 <div style="display: flex; gap: 8px">
 <sc-for list="{{chart}}" as="b" hint-placeholder-count="7">
-<div style="flex: 1; text-align: center; font-size: 12px; color: #333333; line-height: 1.3">{{b.md}}<br>PT {{b.p}}</div>
+<div style="flex: 1; text-align: center; font-size: 12px; color: #333333; line-height: 1.3">{{b.md}}</div>
 </sc-for>
 </div>
 <div style="display: flex; gap: 16px; font-size: 12px; color: #333333"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; background: #333333; border-radius: 0"></span>スコア</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; background: #007FFF; border-radius: 0"></span>パット数</span></div>
