@@ -51,10 +51,10 @@ a{color:#333333}
 <div style="display: flex; align-items: flex-end; gap: 8px; height: 150px; border-bottom: 1px solid #DDDDDD">
 <sc-for list="{{chart}}" as="b" hint-placeholder-count="7">
 <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%">
-<span style="width: 100%; display: flex; gap: 2px; font-family: 'Changa One', var(--num); font-size: 13px; line-height: 1"><span style="flex: 1; text-align: center">{{b.s}}</span><span style="flex: 1; text-align: center; color: #005FBF">{{b.p}}</span></span>
+<span style="font-family: 'Changa One', var(--num); font-size: 15px; line-height: 1">{{b.s}}</span>
 <div style="width: 100%; display: flex; align-items: flex-end; gap: 2px">
 <div style="flex: 1; height: {{b.sh}}; background: #333333; border-radius: 0"></div>
-<div style="flex: 1; height: {{b.ph}}; background: #007FFF; border-radius: 0"></div>
+<div style="flex: 1; height: {{b.ph}}; background: #007FFF; border-radius: 0; color: #FFFFFF; font-family: 'Changa One', var(--num); font-size: 11px; line-height: 1; text-align: center; padding-top: 3px; box-sizing: border-box">{{b.p}}</div>
 </div>
 </div>
 </sc-for>

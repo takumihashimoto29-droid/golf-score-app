@@ -99,7 +99,7 @@ class Component extends DCLogic {
     const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
     const on = (x) => (x.sc - x.pt) <= x.par - 2;
     const sym = (d) => d <= -2 ? '◎' : d === -1 ? '〇' : d === 0 ? 'ー' : d === 1 ? '△' : d === 2 ? '▲' : '▢';
-    const col = (d) => d < 0 ? '#005FBF' : d === 0 ? '#333333' : '#333333';
+    const col = (d) => '#333333'; // 文字は一色。良し悪しは「結果」の記号で見せる
     const total = sum(H, (x) => x.sc), par = sum(H, (x) => x.par), tp = total - par;
     const fwH = H.filter((x) => x.fw), fwC = fwH.filter((x) => x.fw === 'C').length;
     const gir = H.filter(on).length;
@@ -111,7 +111,7 @@ class Component extends DCLogic {
         { label: 'HOLE', cells: part.map((x) => ({ t: x.no, fs: '14px', fw: '600', fg: '#333333' })).concat([{ t: '計', fs: '14px', fw: '600', fg: '#333333' }]) },
         { label: 'PAR', cells: part.map((x) => plain(x.par)).concat([plain(tot((x) => x.par))]) },
         { label: 'SCORE', cells: part.map((x) => ({ t: x.sc, fs: '18px', fw: '700', fg: col(x.sc - x.par) })).concat([{ t: tot((x) => x.sc), fs: '18px', fw: '700', fg: '#333333' }]) },
-        { label: '結果', cells: part.map((x) => ({ t: sym(x.sc - x.par), fs: '16px', fw: '700', fg: col(x.sc - x.par) })).concat([plain('')]) },
+        { label: '結果', cells: part.map((x) => ({ t: sym(x.sc - x.par), fs: '18px', fw: '900', fg: col(x.sc - x.par) })).concat([plain('')]) },
         { label: 'PT', cells: part.map((x) => plain(x.pt)).concat([plain(tot((x) => x.pt))]) },
         { label: 'FW', cells: part.map((x) => plain(x.fw ? (x.fw === 'OBorPN' ? 'OB' : x.fw) : '–')).concat([plain(part.filter((x) => x.fw === 'C').length)]) },
         { label: 'GIR', cells: part.map((x) => ({ t: on(x) ? '●' : '-', fs: '14px', fw: '600', fg: '#333333' })).concat([plain(part.filter(on).length)]) }

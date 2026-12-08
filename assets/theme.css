@@ -84,3 +84,7 @@ select { -webkit-appearance: none; appearance: none; padding-right: 32px !import
 nav[aria-label="メインメニュー"] span[style*="position: absolute"] { border-radius: 50% !important; background: #007FFF !important; color: #FFFFFF !important; min-width: 18px !important; height: 18px !important; font-size: 11px !important; }
 /* 選択欄（ラウンドの切替など）は入力欄と見分けるため、下線だけにして太字で出す */
 select { border: 0 !important; border-bottom: 3px solid #333333 !important; background-color: transparent !important; font-weight: 700 !important; font-size: 16px !important; padding-left: 0 !important; }
+/* 未読の数は濃い円（青い円は 144px と 92px の 2 段だけ） */
+nav[aria-label="メインメニュー"] span[style*="position: absolute"] { background: #333333 !important; color: #FFE600 !important; }
+nav[aria-label="メインメニュー"] a[aria-current="page"] span[style*="position: absolute"] { background: #FFE600 !important; color: #333333 !important; }
+.seg2 > button { padding: 0 10px !important; }

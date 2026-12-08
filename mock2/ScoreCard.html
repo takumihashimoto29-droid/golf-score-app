@@ -33,15 +33,15 @@ a{color:#333333}
 <h1 style="margin: 0; font-size: 22px; font-weight: 700">スコアカードを撮る</h1>
 <sc-if value="{{hasImg}}"><img src="{{img}}" alt="選んだスコアカードの写真" style="width: 100%; max-height: 320px; object-fit: contain; border-radius: 0; background: #333333"></sc-if>
 <sc-if value="{{noImg}}">
-<div role="img" aria-label="カード全体を枠に入れて撮る" style="height: 220px; border-radius: 0; background: #333333; display: flex; align-items: center; justify-content: center; position: relative">
-<div style="width: 82%; height: 64%; border: 3px solid #FFE600; border-radius: 0; box-sizing: border-box"></div>
+<div role="img" aria-label="カード全体を枠に入れて撮る" style="height: 150px; border-radius: 0; background: #333333; display: flex; align-items: center; justify-content: center; position: relative">
+
 <span style="position: absolute; bottom: 12px; font-size: 12px; color: #FFFFFF">カード全体を、まっすぐ・明るいところで</span>
 </div>
 </sc-if>
 <sc-if value="{{busy}}"><div role="status" style="background: #CCE5FF; color: #333333; border-radius: 0; padding: 10px 12px; font-size: 14px; font-weight: 700">{{busyText}}</div></sc-if>
 <sc-if value="{{hasErr}}"><div role="alert" style="background: #FFE600; color: #333333; border-radius: 0; padding: 10px 12px; font-size: 13px; line-height: 1.6; display: flex; flex-direction: column; gap: 8px"><span>{{err}}</span><sc-if value="{{canFallback}}"><button type="button" onClick="{{fallbackA}}" style="align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 0; border: 1px solid #333333; background: #FFFFFF; color: #333333; font-family: var(--body); font-size: 13px; font-weight: 700; cursor: pointer">端末内の読み取りで読み直す</button></sc-if></div></sc-if>
 <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px">
-<label style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 60px; border-radius: 0; font-family: var(--body); font-size: 17px; font-weight: 700; cursor: pointer; box-sizing: border-box; position: relative; overflow: hidden; border: 0; background: #333333; color: #FFFFFF">カメラで撮る<input type="file" accept="image/*" capture="environment" onChange="{{onPhoto}}" aria-label="カメラで撮る" style="position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer"></label>
+<label style="justify-self: center; align-self: center; display: flex; align-items: center; justify-content: center; text-align: center; width: 92px; height: 92px; border-radius: 50%; font-family: var(--body); font-size: 14px; line-height: 1.3; font-weight: 700; cursor: pointer; box-sizing: border-box; position: relative; overflow: hidden; border: 0; background: #007FFF; color: #FFFFFF">カメラで<br>撮る<input type="file" accept="image/*" capture="environment" onChange="{{onPhoto}}" aria-label="カメラで撮る" style="position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer"></label>
 <label style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 60px; border-radius: 0; font-family: var(--body); font-size: 17px; font-weight: 700; cursor: pointer; box-sizing: border-box; position: relative; overflow: hidden; border: 1px solid #333333; background: #FFFFFF; color: #333333">写真を選ぶ<input type="file" accept="image/*" onChange="{{onPhoto}}" aria-label="写真を選ぶ" style="position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer"></label>
 </div>
 <section aria-label="読み取り方法" style="background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 0; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
@@ -219,7 +219,7 @@ class Component extends DCLogic {
     const si = ST.findIndex((s) => s[0] === step);
     return {
       isShoot: step === 'shoot', isCheck: step === 'check', isSaved: step === 'saved',
-      steps: ST.map(([k, l], n) => ({ label: l, n: n + 1, cur: n === si ? 'step' : 'false', size: n === si ? '44px' : '32px', bg: n === si ? '#007FFF' : n < si ? '#333333' : '#FFFFFF', fg: n === si ? '#FFFFFF' : n < si ? '#FFE600' : '#333333', bd: n === si ? '#007FFF' : '#333333' })),
+      steps: ST.map(([k, l], n) => ({ label: l, n: n + 1, cur: n === si ? 'step' : 'false', size: '32px', bg: n <= si ? '#333333' : '#FFFFFF', fg: n <= si ? '#FFE600' : '#333333', bd: '#333333' })),
       gridCells: Array.from({ length: 50 }, (_, n) => n),
       undecided: ['写真での記録を、ラウンド中の入力の代わりにするか、ラウンド後のまとめ入力として足すか', '読み取る範囲：スコアとパットだけか、ホールの距離・手書きのメモや記号までか', '同伴者の行と、そのデータをどう扱うか', '写真だけのラウンドは分析できる範囲が狭いことを、ユーザー・コーチにどう見せるか'],
       hasImg: !!st.img, noImg: !st.img, img: st.img || '', busy: !!st.busy, busyText: st.busyText || '', hasErr: !!st.err, err: st.err || '',

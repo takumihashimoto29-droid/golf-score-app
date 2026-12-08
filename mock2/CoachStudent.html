@@ -37,7 +37,7 @@ a{color:#333333}
 <div style="font-size: 13px; color: #333333">{{scope}}</div>
 </div>
 <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
-<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
+<div style="display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: 8px">
 <div class="seg2" role="group" aria-label="表示方法" style="display: inline-flex">
 <sc-for list="{{vmodeOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pr}}" style="min-height: 40px; padding: 0 14px; border-radius: 0; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: var(--body); font-size: 13px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
 </div>

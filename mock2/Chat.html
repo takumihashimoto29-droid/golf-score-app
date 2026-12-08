@@ -49,7 +49,7 @@ a{color:#333333}
 <span style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: {{t.avBg}}; color: {{t.avFg}}; font-size: 20px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700">{{t.av}}</span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
 <span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.title}}</span><span style="flex-shrink: 0; font-size: 11px; color: #333333">{{t.time}}</span></span>
-<span style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><span style="font-size: 13px; color: #333333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.last}}</span><sc-if value="{{t.hasUnread}}" hint-placeholder-val="{{true}}"><span style="flex-shrink: 0; min-width: 28px; height: 28px; padding: 0 6px; box-sizing: border-box; border-radius: 50%; background: #007FFF; color: #FFFFFF; font-family: 'Changa One', var(--num); font-size: 16px; display: inline-flex; align-items: center; justify-content: center">{{t.unread}}</span></sc-if></span>
+<span style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><span style="font-size: 13px; color: #333333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.last}}</span><sc-if value="{{t.hasUnread}}" hint-placeholder-val="{{true}}"><span style="flex-shrink: 0; min-width: 28px; height: 28px; padding: 0 6px; box-sizing: border-box; border-radius: 50%; background: #333333; color: #FFE600; font-family: 'Changa One', var(--num); font-size: 16px; display: inline-flex; align-items: center; justify-content: center">{{t.unread}}</span></sc-if></span>
 </span>
 </button>
 </sc-for>
@@ -202,7 +202,7 @@ class Component extends DCLogic {
     const lastText = (last.who === 'me' ? 'あなた' : (P[last.who] || {}).name) + '：' + last.text;
     const sUnread = read.school ? 0 : 2, oUnread = read.official ? 0 : 1;
     const open = (v) => () => this.setState({ view: v, read: { ...read, [v]: true } });
-    const school = { av: 'ス', avBg: '#007FFF', avFg: '#FFFFFF', title: '[スクール名]', last: lastText, time: last.day === todayKey ? last.time : dayLabel(last.day).replace(/（.）/, ''), unread: sUnread, hasUnread: sUnread > 0, open: open('school') };
+    const school = { av: 'ス', avBg: '#333333', avFg: '#FFE600', title: '[スクール名]', last: lastText, time: last.day === todayKey ? last.time : dayLabel(last.day).replace(/（.）/, ''), unread: sUnread, hasUnread: sUnread > 0, open: open('school') };
     const official = { av: 'S', avBg: '#333333', avFg: '#FFFFFF', title: 'SHOT DATA 公式', last: 'アプリを更新しました', time: '11/10', unread: oUnread, hasUnread: oUnread > 0, open: open('official') };
     const groups = mode === 'school'
       ? [{ label: 'スクール', items: [school] }, { label: 'お知らせ', items: [official] }]
