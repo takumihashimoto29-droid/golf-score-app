@@ -336,7 +336,7 @@ class Component extends DCLogic {
     const sg = (x) => x == null ? '-' : (x > 0 ? '+' : '') + x.toFixed(2);
     const w = (x) => ((x || 0) * 100).toFixed(1) + '%';
     const T = [['habit','クセ'],['rec','推移'],['score','スコア'],['tee','ティー・パーオン'],['shot','ショット'],['appr','アプローチ'],['putt','パット']];
-    const C = { b: '#006CFF', p: '#333333', bo: '#FFFFFF', d: '#FFE600', t: 'repeating-linear-gradient(45deg, #333333 0 4px, #FFFFFF 4px 6px)' };
+    const C = { b: '#006CFF', p: '#333333', bo: '#FFFFFF', d: 'repeating-linear-gradient(90deg, #333333 0 2px, #FFFFFF 2px 5px)', t: 'repeating-linear-gradient(45deg, #333333 0 4px, #FFFFFF 4px 6px)' };
     // いちばん打数を落としている PAR だけを青で塗り、見せ場にする（他は青の線だけ）
     const worstPar = [3,4,5].filter((p) => D.par[p].avg != null).sort((a, b) => (D.par[b].avg - b) - (D.par[a].avg - a))[0];
     const parCards = [3,4,5].map((p) => ({ label: 'PAR' + p, avg: fx(D.par[p].avg, 2), toPar: D.par[p].avg == null ? '-' : sg(D.par[p].avg - p), bg: p === worstPar ? '#006CFF' : 'transparent', fg: p === worstPar ? '#FFFFFF' : '#333333', bd: p === worstPar ? '#006CFF' : 'transparent' }));

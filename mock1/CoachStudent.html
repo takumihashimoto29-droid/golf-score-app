@@ -58,6 +58,7 @@ a{color:#333333}
 <span style="font-family: 'Changa One', var(--num); font-size: 40px; line-height: 1">{{kpiHero.value}}</span>
 <span style="font-size: 12px; font-weight: 700">{{kpiHero.label}}</span>
 </div>
+<dl style="flex: 1 1 150px; min-width: 0; margin: 0; background: #FFFFFF; padding: 4px 12px"><sc-for list="{{kpiSide}}" as="k" hint-placeholder-count="3"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #DDDDDD"><dt style="font-size: 13px; color: #333333">{{k.label}}</dt><dd style="margin: 0; font-family: 'Changa One', var(--num); font-size: 24px; line-height: 1.1">{{k.value}}</dd></div></sc-for></dl>
 <dl style="flex: 1 1 100%; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); column-gap: 20px; background: #FFFFFF; padding: 4px 14px">
 <sc-for list="{{kpis}}" as="k" hint-placeholder-count="7">
 <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #DDDDDD">
@@ -443,7 +444,7 @@ class Component extends DCLogic {
       '36px 48px 40px 48px 36px 52px 40px 68px 100px minmax(200px, 2fr) 120px 110px 100px minmax(170px, 1.5fr) 50px 50px', { full: true, minw: 1400 }));
   }
   return {
-    kpiHero: kpis[0], kpis: kpis.slice(1), secs,
+    kpiHero: kpis[0], kpiSide: kpis.slice(1, 4), kpis: kpis.slice(4), secs,
     showHolesHint: tab === 'holes' && sel === 'all',
     rounds: [{ k: 'all', label: '全ラウンド' }].concat(R.map((r, i) => ({ k: i, label: md(r.d) + ' ' + r.c }))).map((x) => { const s = x.k === sel; return { label: x.label, pr: s ? 'true' : 'false', bg: s ? '#333333' : '#FFFFFF', fg: s ? '#FFFFFF' : '#333333', bd: s ? '#333333' : '#333333', pick: () => setSel(x.k) }; }),
     tabs: [['sum','サマリー'],['dist','距離'],['club','使用クラブ'],['lie','ライ状況'],['appr','アプローチ'],['putt','パッティング'],['line','パッティングライン'],['fw','Fwキープとスコア'],['holes','ホール別データ']].map(([k, l]) => { const s = k === tab; return { label: l, sel: s ? 'true' : 'false', bg: s ? '#333333' : 'transparent', fg: s ? '#FFFFFF' : '#333333', pick: () => setTab(k) }; }),

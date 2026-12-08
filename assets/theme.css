@@ -51,7 +51,7 @@ button:disabled { opacity: 1 !important; background: transparent !important; col
 /* 下のメニュー：黄色の地に太い線。いまの画面は上に太い棒 */
 nav[aria-label="メインメニュー"] a { font-weight: 700 !important; }
 nav[aria-label="メインメニュー"] a[aria-current="page"] { background: #333333; color: #FFE600 !important; }
-nav[aria-label="メインメニュー"] svg { stroke-width: 2.4; }
+nav[aria-label="メインメニュー"] svg { stroke-width: 3; width: 24px; height: 24px; }
 
 /* 入力欄：角は 0、2px の濃い線。選択欄は端末の飾りを外して ▼ を描く */
 input[type="text"], input[type="date"], input[type="password"], input:not([type]), select, textarea { border-radius: 0 !important; border: 2px solid #333333 !important; background-color: #FFFFFF; color: #333333; }
