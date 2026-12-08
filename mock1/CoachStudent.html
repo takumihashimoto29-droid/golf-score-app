@@ -6,23 +6,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>生徒の分析（コーチ）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Changa+One&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-a{color:#1D5A3A}a:hover{color:#123D27}
+a{color:#333333}
 </style>
 <link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/theme.css">
 </head>
 <body>
 <div id="dc-root"></div>
 <template id="dc-tpl">
-<div style="min-height: 100vh; box-sizing: border-box; background: #F4F3EE; color: #17211B; font-family: 'Zen Kaku Gothic New', sans-serif">
-<header style="background: #17211B; color: #FFFFFF">
+<div style="min-height: 100vh; box-sizing: border-box; background: #FFE600; color: #333333; font-family: var(--body)">
+<header style="background: #333333; color: #FFFFFF">
 <div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; min-height: 60px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
 <div style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
-<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: 0.06em">SHOT DATA <span style="font-weight: 500; opacity: 0.8">for Coach</span></span>
+<span style="font-family: 'Changa One', var(--num); font-size: 22px; font-weight: 400">SHOT DATA <span style="font-weight: 500; opacity: 0.8">for Coach</span></span>
 <nav aria-label="コーチメニュー" style="display: flex; gap: 4px">
-<a href="CoachHome.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; color: #FFFFFF; font-size: 14px; text-decoration: none; border-bottom: 2px solid #9FC3AE">生徒一覧</a>
+<a href="CoachHome.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; color: #FFFFFF; font-size: 14px; text-decoration: none; border-bottom: 2px solid #7FBFFF">生徒一覧</a>
 </nav>
 </div>
 <span style="font-size: 14px">担当コーチ</span>
@@ -33,52 +34,52 @@ a{color:#1D5A3A}a:hover{color:#123D27}
 <div style="display: flex; flex-direction: column; gap: 4px">
 <a href="CoachHome.html" style="font-size: 13px; text-decoration: none; min-height: 28px; display: inline-flex; align-items: center">‹ 生徒一覧</a>
 <h1 style="margin: 0; font-size: 26px; font-weight: 700">見本 太郎（架空） さんの分析</h1>
-<div style="font-size: 13px; color: #5A635D">{{scope}}</div>
+<div style="font-size: 13px; color: #333333">{{scope}}</div>
 </div>
 <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
 <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
-<div role="group" aria-label="表示方法" style="display: flex; gap: 4px; background: #E8E6DE; padding: 4px; border-radius: 12px">
-<sc-for list="{{vmodeOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" style="min-height: 40px; padding: 0 14px; border-radius: 9px; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
+<div role="group" aria-label="表示方法" style="display: flex; gap: 4px; background: #DDDDDD; padding: 4px; border-radius: 0">
+<sc-for list="{{vmodeOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" style="min-height: 40px; padding: 0 14px; border-radius: 0; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: var(--body); font-size: 13px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
 </div>
-<div role="group" aria-label="計算方法" style="display: flex; gap: 4px; background: #E8E6DE; padding: 4px; border-radius: 12px">
-<sc-for list="{{fixOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" style="min-height: 40px; padding: 0 14px; border-radius: 9px; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
+<div role="group" aria-label="計算方法" style="display: flex; gap: 4px; background: #DDDDDD; padding: 4px; border-radius: 0">
+<sc-for list="{{fixOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" style="min-height: 40px; padding: 0 14px; border-radius: 0; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: var(--body); font-size: 13px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
 </div>
 </div>
-<span style="font-size: 12px; color: #5A635D; max-width: 380px; text-align: right">{{fixHint}}</span>
+<span style="font-size: 12px; color: #333333; max-width: 380px; text-align: right">{{fixHint}}</span>
 </div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px" aria-label="対象ラウンド">
 <sc-for list="{{rounds}}" as="r" hint-placeholder-count="8">
-<button type="button" onClick="{{r.pick}}" style="min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid {{r.bd}}; background: {{r.bg}}; color: {{r.fg}}; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 13px; cursor: pointer">{{r.label}}</button>
+<button type="button" onClick="{{r.pick}}" style="min-height: 40px; padding: 0 14px; border-radius: 0; border: 1px solid {{r.bd}}; background: {{r.bg}}; color: {{r.fg}}; font-family: var(--body); font-size: 13px; cursor: pointer">{{r.label}}</button>
 </sc-for>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px">
 <sc-for list="{{kpis}}" as="k" hint-placeholder-count="8">
-<div style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 12px; color: #5A635D">{{k.label}}</span>
-<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 600; line-height: 1.1">{{k.value}}</span>
+<div style="background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; color: #333333">{{k.label}}</span>
+<span style="font-family: 'Changa One', var(--num); font-size: 28px; font-weight: 600; line-height: 1.1">{{k.value}}</span>
 </div>
 </sc-for>
 </div>
-<div role="tablist" aria-label="分析カテゴリ" style="display: flex; flex-wrap: wrap; gap: 4px; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; padding: 4px">
+<div role="tablist" aria-label="分析カテゴリ" style="display: flex; flex-wrap: wrap; gap: 4px; background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 0; padding: 4px">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="9">
-<button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 9px; border: 0; background: {{t.bg}}; color: {{t.fg}}; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer">{{t.label}}</button>
+<button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 0; border: 0; background: {{t.bg}}; color: {{t.fg}}; font-family: var(--body); font-size: 14px; font-weight: 700; cursor: pointer">{{t.label}}</button>
 </sc-for>
 </div>
 <sc-if value="{{showHolesHint}}" hint-placeholder-val="{{false}}">
-<div style="background: #FFFFFF; border: 1px dashed #9AA39D; border-radius: 14px; padding: 32px; text-align: center; font-size: 14px; color: #5A635D">上の対象ラウンドから1ラウンドを選ぶと、ホールごとの入力データを表示します。</div>
+<div style="background: #FFFFFF; border: 1px dashed #B3B3B3; border-radius: 0; padding: 32px; text-align: center; font-size: 14px; color: #333333">上の対象ラウンドから1ラウンドを選ぶと、ホールごとの入力データを表示します。</div>
 </sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
 <sc-for list="{{secs}}" as="s" hint-placeholder-count="4">
-<section style="flex: {{s.flex}}; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 700">{{s.title}}</h2><span style="font-size: 11px; color: #5A635D">{{s.ref}}</span></div>
-<sc-if value="{{s.hasNote}}" hint-placeholder-val="{{false}}"><div style="font-size: 12px; line-height: 1.6; color: {{s.noteFg}}; background: {{s.noteBg}}; border-radius: 8px; padding: 8px 10px">{{s.note}}</div></sc-if>
+<section style="flex: {{s.flex}}; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 0; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 700">{{s.title}}</h2><span style="font-size: 11px; color: #333333">{{s.ref}}</span></div>
+<sc-if value="{{s.hasNote}}" hint-placeholder-val="{{false}}"><div style="font-size: 12px; line-height: 1.6; color: {{s.noteFg}}; background: {{s.noteBg}}; border-radius: 0; padding: 8px 10px">{{s.note}}</div></sc-if>
 <sc-if value="{{s.showTable}}" hint-placeholder-val="{{true}}">
 <div style="overflow-x: auto">
 <div style="display: grid; grid-template-columns: {{s.cols}}; min-width: {{s.minw}}">
-<sc-for list="{{s.head}}" as="hd" hint-placeholder-count="5"><span style="padding: 6px 8px; font-size: 11px; font-weight: 700; color: #5A635D; text-align: {{hd.al}}; white-space: nowrap; border-bottom: 1px solid #E2E0D8">{{hd.t}}</span></sc-for>
+<sc-for list="{{s.head}}" as="hd" hint-placeholder-count="5"><span style="padding: 6px 8px; font-size: 11px; font-weight: 700; color: #333333; text-align: {{hd.al}}; white-space: nowrap; border-bottom: 1px solid #DDDDDD">{{hd.t}}</span></sc-for>
 <sc-for list="{{s.rows}}" as="r" hint-placeholder-count="6">
-<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="5"><span style="padding: 6px 8px; border-bottom: 1px solid #F0EFEA; text-align: {{c.al}}; font-weight: {{c.fw}}; background: {{c.bg}}; color: {{c.fg}}; font-family: {{c.ff}}; font-size: {{c.fs}}; white-space: nowrap">{{c.t}}</span></sc-for>
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="5"><span style="padding: 6px 8px; border-bottom: 1px solid #EEEEEE; text-align: {{c.al}}; font-weight: {{c.fw}}; background: {{c.bg}}; color: {{c.fg}}; font-family: {{c.ff}}; font-size: {{c.fs}}; white-space: nowrap">{{c.t}}</span></sc-for>
 </sc-for>
 </div>
 </div>
@@ -89,7 +90,7 @@ a{color:#1D5A3A}a:hover{color:#123D27}
 <div style="display: grid; grid-template-columns: minmax(64px, {{s.lw}}) minmax(150px, 1fr); gap: 10px; align-items: center">
 <span style="font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{cr.label}}</span>
 <div style="display: flex; flex-direction: column; gap: 3px">
-<sc-for list="{{cr.bars}}" as="b" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 8px"><div style="flex: 1; height: 12px; border-radius: 6px; background: #EEEDE7; overflow: hidden"><div style="width: {{b.w}}; height: 100%; border-radius: 6px; background: {{b.c}}"></div></div><span style="width: 64px; flex-shrink: 0; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 600; color: {{b.tc}}">{{b.t}}</span></div></sc-for>
+<sc-for list="{{cr.bars}}" as="b" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 8px"><div style="flex: 1; height: 12px; border-radius: 0; background: #EEEEEE; overflow: hidden"><div style="width: {{b.w}}; height: 100%; border-radius: 0; background: {{b.c}}"></div></div><span style="width: 64px; flex-shrink: 0; text-align: right; font-family: 'Changa One', var(--num); font-size: 14px; font-weight: 600; color: {{b.tc}}">{{b.t}}</span></div></sc-for>
 </div>
 </div>
 </sc-for>
@@ -100,14 +101,14 @@ a{color:#1D5A3A}a:hover{color:#123D27}
 <sc-for list="{{s.crows}}" as="cr" hint-placeholder-count="5">
 <div style="display: grid; grid-template-columns: minmax(64px, {{s.lw}}) minmax(120px, 1fr) 64px; gap: 10px; align-items: center">
 <span style="font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{cr.label}}</span>
-<div style="display: flex; height: 16px; border-radius: 8px; overflow: hidden; background: #EEEDE7"><sc-for list="{{cr.segs}}" as="g" hint-placeholder-count="3"><div title="{{g.title}}" style="width: {{g.w}}; height: 100%; background: {{g.c}}"></div></sc-for></div>
-<span style="text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; color: #5A635D; white-space: nowrap">{{cr.n}}</span>
+<div style="display: flex; height: 16px; border-radius: 0; overflow: hidden; background: #EEEEEE"><sc-for list="{{cr.segs}}" as="g" hint-placeholder-count="3"><div title="{{g.title}}" style="width: {{g.w}}; height: 100%; background: {{g.c}}"></div></sc-for></div>
+<span style="text-align: right; font-family: 'Changa One', var(--num); font-size: 13px; color: #333333; white-space: nowrap">{{cr.n}}</span>
 </div>
 </sc-for>
 </div>
 </sc-if>
 <sc-if value="{{s.hasLegend}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; color: #5A635D; padding-top: 4px"><sc-for list="{{s.legend}}" as="lg" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{lg.c}}"></span>{{lg.l}}</span></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; color: #333333; padding-top: 4px"><sc-for list="{{s.legend}}" as="lg" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 0; background: {{lg.c}}"></span>{{lg.l}}</span></sc-for></div>
 </sc-if>
 </section>
 </sc-for>
@@ -305,18 +306,18 @@ class Component extends DCLogic {
     n: (x) => String(x), p: (x) => (x * 100).toFixed(1) + '%', f1: (x) => x.toFixed(1), f2: (x) => x.toFixed(2), f3: (x) => x.toFixed(3),
     m: (x) => x.toFixed(2) + 'm', d3: (x) => (x > 0 ? '+' : '') + x.toFixed(3), x: (x) => (Number.isInteger(x) ? (x > 0 ? '+' : '') + x : x.toFixed(2))
   };
-  const fmtv = (x, f) => x === undefined ? '／' : (x === null || Number.isNaN(x)) ? '—' : F[f](x);
-  const cell = (t, o) => ({ t, al: (o && o.al) || 'right', fw: (o && o.b) ? '700' : '500', bg: (o && o.bg) || 'transparent', fg: (o && o.fg) || (t === '—' || t === '／' ? '#9AA39D' : '#17211B'), ff: (o && o.ff) || NUMF, fs: (o && o.fs) || '15px' });
+  const fmtv = (x, f) => x === undefined ? '／' : (x === null || Number.isNaN(x)) ? '-' : F[f](x);
+  const cell = (t, o) => ({ t, al: (o && o.al) || 'right', fw: (o && o.b) ? '700' : '500', bg: (o && o.bg) || 'transparent', fg: (o && o.fg) || (t === '-' || t === '／' ? '#B3B3B3' : '#333333'), ff: (o && o.ff) || NUMF, fs: (o && o.fs) || '15px' });
   const lab = (t, o) => cell(t, { al: 'left', ff: TXTF, fs: '13px', ...(o || {}) });
-  const heatOf = (x, mx) => { if (!x || !mx) return {}; const a = Math.min(1, x / mx); return { bg: 'rgba(29,90,58,' + (0.08 + a * 0.62).toFixed(2) + ')', fg: a > 0.6 ? '#FFFFFF' : '#17211B' }; };
-  const PAL = { s1: '#1D5A3A', s2: '#7FB394', neg: '#2B5B87', pos: '#B4541A' };
+  const heatOf = (x, mx) => { if (!x || !mx) return {}; const a = Math.min(1, x / mx); return { bg: 'rgba(0,127,255,' + (0.08 + a * 0.62).toFixed(2) + ')', fg: a > 0.6 ? '#FFFFFF' : '#333333' }; };
+  const PAL = { s1: '#333333', s2: '#4DA6FF', neg: '#005FBF', pos: '#333333' };
   const num = (x) => typeof x === 'number' && !Number.isNaN(x);
   const barsC = (labels, series, o) => {
     o = o || {};
     const sc = series.map((se) => { const vals = se.values.filter(num); const mx = se.max != null ? se.max : Math.max(0.0001, ...vals.map((v) => Math.abs(v - (se.base || 0)))); return { ...se, mx }; });
-    const rows = labels.map((lb, i) => ({ label: lb, bars: sc.map((se) => { const x = se.values[i]; if (!num(x)) return { w: '0%', c: 'transparent', t: '—', tc: '#9AA39D', ok: false, val: null };
+    const rows = labels.map((lb, i) => ({ label: lb, bars: sc.map((se) => { const x = se.values[i]; if (!num(x)) return { w: '0%', c: 'transparent', t: '-', tc: '#B3B3B3', ok: false, val: null };
       const base = se.base || 0; const ratio = Math.max(0, Math.min(1, Math.abs(x - base) / ((se.max != null ? se.max - base : se.mx) || 1)));
-      return { w: (ratio * 100).toFixed(1) + '%', c: se.signed ? (x < 0 ? PAL.neg : PAL.pos) : (se.color || PAL.s1), t: F[se.fmt](x), tc: '#17211B', ok: true, val: x }; }) }))
+      return { w: (ratio * 100).toFixed(1) + '%', c: se.signed ? (x < 0 ? PAL.neg : PAL.pos) : (se.color || PAL.s1), t: F[se.fmt](x), tc: '#333333', ok: true, val: x }; }) }))
       .filter((r) => !o.skipEmpty || r.bars.some((b) => b.ok && (!o.skipZero || b.val !== 0)));
     return { kind: 'bars', rows, legend: series.length > 1 || o.legend ? series.map((se) => ({ l: se.name + (se.signed ? '（青＝良い／橙＝悪い）' : ''), c: se.signed ? PAL.pos : (se.color || PAL.s1) })) : [], lw: o.lw || '110px' };
   };
@@ -341,12 +342,12 @@ class Component extends DCLogic {
     }).filter(Boolean);
     const ch = (vmode === 'chart' && o.chart) ? o.chart : null;
     const note = o.note || '';
-    return { title, ref: ref ? 'シート：' + ref : '', note, hasNote: !!note, noteBg: o.add ? '#E7EEF5' : '#FBEFE6', noteFg: o.add ? '#1F3F5E' : '#6B3410',
+    return { title, ref: ref ? 'シート：' + ref : '', note, hasNote: !!note, noteBg: o.add ? '#CCE5FF' : '#FFE600', noteFg: o.add ? '#005FBF' : '#333333',
       head: [{ t: o.corner || '', al: 'left' }].concat(b.cols.map((c) => ({ t: c, al: 'right' }))), rows: rows.map((cells) => ({ cells })),
       cols: (o.first || '150px') + ' repeat(' + b.cols.length + ', minmax(64px, 1fr))', flex: o.full ? '1 1 100%' : (o.narrow ? '1 1 300px' : '1 1 460px'), minw: (o.minw || 0) + 'px',
       showTable: !ch, isBars: !!ch && ch.kind === 'bars', isStack: !!ch && ch.kind === 'stack', crows: ch ? ch.rows : [], legend: ch ? ch.legend : [], hasLegend: !!ch && ch.legend.length > 0, lw: ch ? ch.lw : '110px' };
   };
-  const raw = (title, ref, head, rows, cols, o) => ({ title, ref: ref ? 'シート：' + ref : '', note: (o && o.note) || '', hasNote: !!(o && o.note), noteBg: '#FBEFE6', noteFg: '#6B3410', showTable: !(o && o.chart && vmode === 'chart'), isBars: !!(o && o.chart && vmode === 'chart'), isStack: false, crows: (o && o.chart && vmode === 'chart') ? o.chart.rows : [], legend: (o && o.chart && vmode === 'chart') ? o.chart.legend : [], hasLegend: !!(o && o.chart && vmode === 'chart' && o.chart.legend.length), lw: (o && o.chart) ? o.chart.lw : '110px', head: head.map((h, i) => ({ t: h, al: i === 0 ? 'left' : 'right' })), rows: rows.map((cells) => ({ cells })), cols, flex: (o && o.full) ? '1 1 100%' : '1 1 460px', minw: ((o && o.minw) || 0) + 'px' });
+  const raw = (title, ref, head, rows, cols, o) => ({ title, ref: ref ? 'シート：' + ref : '', note: (o && o.note) || '', hasNote: !!(o && o.note), noteBg: '#FFE600', noteFg: '#333333', showTable: !(o && o.chart && vmode === 'chart'), isBars: !!(o && o.chart && vmode === 'chart'), isStack: false, crows: (o && o.chart && vmode === 'chart') ? o.chart.rows : [], legend: (o && o.chart && vmode === 'chart') ? o.chart.legend : [], hasLegend: !!(o && o.chart && vmode === 'chart' && o.chart.legend.length), lw: (o && o.chart) ? o.chart.lw : '110px', head: head.map((h, i) => ({ t: h, al: i === 0 ? 'left' : 'right' })), rows: rows.map((cells) => ({ cells })), cols, flex: (o && o.full) ? '1 1 100%' : '1 1 460px', minw: ((o && o.minw) || 0) + 'px' });
   const NOTE = fix ? {
     zoneStrokes: '修正：3打目の列は、シートでは2打目の残り距離で分類されていたため、3打目の残り距離で集計しています。',
     lieMiss: '修正：3打目ミスの「平均比」は、シートでは −1 で計算されていたため、3打目ミスの値（−2）にそろえています。',
@@ -367,17 +368,17 @@ class Component extends DCLogic {
   ].map(([label, v, f]) => ({ label, value: fmtv(v, f) }));
   if (tab === 'sum') {
     secs.push(raw('ラウンド推移（スコア・パット数）', '管理／分析⑵', ['日付','ゴルフ場','スコア','OUT','IN','パット','パーオン率','Fwキープ率'],
-      R.map((r, i) => { const hi = sel === i ? { bg: '#E4EEE7' } : {}; const f = r.h.filter((h) => h.fw); const s = (fn) => r.h.reduce((a, h) => a + fn(h), 0);
+      R.map((r, i) => { const hi = sel === i ? { bg: '#CCE5FF' } : {}; const f = r.h.filter((h) => h.fw); const s = (fn) => r.h.reduce((a, h) => a + fn(h), 0);
         return [lab(md(r.d), hi), lab(r.c, hi), cell(String(s((h) => h.score)), { b: true, ...hi }), cell(String(r.h.slice(0, 9).reduce((a, h) => a + h.score, 0)), hi), cell(String(r.h.slice(9).reduce((a, h) => a + h.score, 0)), hi), cell(String(s((h) => h.putts)), hi), cell(F.p(r.h.filter((h) => h.on).length / 18), hi), cell(F.p(f.filter((h) => h.fw === 'C').length / f.length), hi)]; }),
       '60px minmax(150px, 2fr) repeat(6, minmax(64px, 1fr))', { full: true, minw: 680, chart: barsC(R.map((r) => md(r.d) + ' ' + r.c), [{ name: 'スコア（60〜90）', values: R.map((r) => r.h.reduce((a, h) => a + h.score, 0)), base: 60, max: 90, fmt: 'n' }, { name: 'パット数', values: R.map((r) => r.h.reduce((a, h) => a + h.putts, 0)), base: 0, max: 40, fmt: 'n', color: PAL.s2 }], { lw: '210px', legend: true }) }));
     secs.push(card('パッティングデータ', '分析 A2', B.putting, { narrow: true, first: 'minmax(170px, 2fr)' }));
     secs.push(card('平均ストローク／18ホール換算', '分析 E2', B.stroke, { narrow: true, first: 'minmax(190px, 2fr)', boldRows: [7] }));
-    secs.push(card('各スコア獲得率', '分析 A11', B.scoreRates, { narrow: true, note: NOTE.scoreRates, chart: stackC(['PAR3','PAR4','PAR5'], [['バーディー','#2B5B87'],['パー','#1D5A3A'],['ボギー','#E0A36E'],['ダボ以上','#B4541A']].map(([n, c], i) => ({ name: n, color: c, values: rowv(B.scoreRates, i) })), { lw: '60px' }) }));
-    secs.push(card('Fwキープ率', '分析 E14', B.fw, { narrow: true, chart: stackC(['ティーショット'], [['左(L)','#7FA8C9',1],['Fwキープ','#1D5A3A',0],['右(R)','#E0A36E',2],['OB/PN','#B4541A',3]].map(([n, c, i]) => ({ name: n, color: c, values: [B.fw.v[i][0]] })), { lw: '100px', nOf: () => fwH.length + '回' }) }));
+    secs.push(card('各スコア獲得率', '分析 A11', B.scoreRates, { narrow: true, note: NOTE.scoreRates, chart: stackC(['PAR3','PAR4','PAR5'], [['バーディー','#005FBF'],['パー','#333333'],['ボギー','#BFBFBF'],['ダボ以上','#333333']].map(([n, c], i) => ({ name: n, color: c, values: rowv(B.scoreRates, i) })), { lw: '60px' }) }));
+    secs.push(card('Fwキープ率', '分析 E14', B.fw, { narrow: true, chart: stackC(['ティーショット'], [['左(L)','#7FBFFF',1],['Fwキープ','#333333',0],['右(R)','#BFBFBF',2],['OB/PN','#333333',3]].map(([n, c, i]) => ({ name: n, color: c, values: [B.fw.v[i][0]] })), { lw: '100px', nOf: () => fwH.length + '回' }) }));
     secs.push(card('パーオン率＆外す方向（傾向）', '分析 E20／分析⑵', B.gir, { narrow: true, boldRows: [0] }));
     const g = B.girGrid; const gm = Math.max(0.01, ...g.grid.flatMap((r) => r.c.filter((x) => x != null)));
     secs.push(raw('外す方向（グリーン図）', '分析 E23〜E30 を配置', ['', '左', '中央', '右'],
-      g.grid.map((r) => [lab(r.l, { b: true })].concat(r.c.map((x) => x == null ? cell('グリーン', { fg: '#5A635D', al: 'center', ff: TXTF, fs: '12px' }) : cell(F.p(x), { al: 'center', ...heatOf(x, gm) })))),
+      g.grid.map((r) => [lab(r.l, { b: true })].concat(r.c.map((x) => x == null ? cell('グリーン', { fg: '#333333', al: 'center', ff: TXTF, fs: '12px' }) : cell(F.p(x), { al: 'center', ...heatOf(x, gm) })))),
       '80px repeat(3, minmax(70px, 1fr))', { minw: 320 }));
     if (sel !== 'all') {
       secs.push(card('結果まとめ（OUT／IN／TOTAL）', 'ラウンドシート 22〜25行', B.roundSum, { narrow: true }));
@@ -385,7 +386,7 @@ class Component extends DCLogic {
     }
   }
   if (tab === 'dist') {
-    secs.push(card('距離別×ホール結果', '分析 I2', B.holeResult, { heat: true, corner: 'ホール距離', note: NOTE.holeResult, chart: stackC(B.holeResult.rows, [['-1以下','#2B5B87'],['0','#1D5A3A'],['+1','#E0A36E'],['+2','#B4541A'],['+3以上','#6E2F0C']].map(([n, c], j) => ({ name: n, color: c, values: col(B.holeResult, j) })), { skipEmpty: true, lw: '96px', nOf: (i) => B.holeResult.v[i].reduce((a, b) => a + b, 0) + 'H' }) }));
+    secs.push(card('距離別×ホール結果', '分析 I2', B.holeResult, { heat: true, corner: 'ホール距離', note: NOTE.holeResult, chart: stackC(B.holeResult.rows, [['-1以下','#005FBF'],['0','#333333'],['+1','#BFBFBF'],['+2','#333333'],['+3以上','#333333']].map(([n, c], j) => ({ name: n, color: c, values: col(B.holeResult, j) })), { skipEmpty: true, lw: '96px', nOf: (i) => B.holeResult.v[i].reduce((a, b) => a + b, 0) + 'H' }) }));
     secs.push(card('距離別×平均スコア', '分析 H49', B.holeZoneScore, { corner: 'ホール距離', narrow: true, skipEmpty: true, chart: barsC(B.holeZoneScore.rows, [{ name: '平均対PAR', values: col(B.holeZoneScore, 1), signed: true, fmt: 'd3' }], { skipEmpty: true, lw: '96px', legend: true }) }));
     secs.push(card('機会×グリーンオン数(率)', '分析 H17', B.zoneOn, { corner: '残り距離', full: true, minw: 640, chart: barsC(ZSL(B.zoneOn), [{ name: '2打目ON率', values: col(B.zoneOn, 2), max: 1, fmt: 'p' }, { name: '3打目ON率', values: col(B.zoneOn, 5), max: 1, fmt: 'p', color: PAL.s2 }], { skipEmpty: true, lw: '150px' }) }));
     secs.push(card('距離別×平均打数', '分析 I33', B.zoneStrokes, { corner: '残り距離', note: NOTE.zoneStrokes, chart: barsC(B.zoneStrokes.rows, [{ name: '2打目から', values: col(B.zoneStrokes, 0), fmt: 'f3' }, { name: '3打目から', values: col(B.zoneStrokes, 1), fmt: 'f3', color: PAL.s2 }], { skipEmpty: true, lw: '96px' }) }));
@@ -397,7 +398,7 @@ class Component extends DCLogic {
   if (tab === 'club') {
     secs.push(card('番手別×ショット成功率(2打目)', '分析 Q2', B.clubSuccess, { corner: '使用クラブ', first: '90px', chart: barsC(B.clubSuccess.rows, [{ name: 'Total', values: col(B.clubSuccess, 3), max: 1, fmt: 'p' }], { skipEmpty: true, lw: '60px', legend: true }) }));
     secs.push(card('番手別×1stパット距離(m)', '分析 P17', B.clubPutt, { corner: '使用クラブ', first: '90px', narrow: true, chart: barsC(B.clubPutt.rows, [{ name: '2打目ON', values: col(B.clubPutt, 0), fmt: 'm' }, { name: '3打目ON', values: col(B.clubPutt, 1), fmt: 'm', color: PAL.s2 }], { skipEmpty: true, lw: '60px' }) }));
-    secs.push(card('使用頻度', '分析 A29', B.clubUse, { corner: 'クラブ', first: '90px', narrow: true, chart: stackC(B.clubUse.rows, [['1打目','#1D5A3A'],['2打目','#6FA486'],['3打目','#C9DDCF']].map(([n, c], j) => ({ name: n, color: c, values: col(B.clubUse, j) })), { skipEmpty: true, lw: '60px', nOf: (i) => B.clubUse.v[i].reduce((a, b) => a + (b || 0), 0) + '回' }) }));
+    secs.push(card('使用頻度', '分析 A29', B.clubUse, { corner: 'クラブ', first: '90px', narrow: true, chart: stackC(B.clubUse.rows, [['1打目','#333333'],['2打目','#3399FF'],['3打目','#CCE5FF']].map(([n, c], j) => ({ name: n, color: c, values: col(B.clubUse, j) })), { skipEmpty: true, lw: '60px', nOf: (i) => B.clubUse.v[i].reduce((a, b) => a + (b || 0), 0) + '回' }) }));
   }
   if (tab === 'lie') {
     secs.push(card('機会×グリーンオン率', '分析 V2', B.lieOn, { narrow: true, chart: barsC(['Fw','ラフ','バンカー'], [{ name: '2打目ON率', values: rowv(B.lieOn, 1), max: 1, fmt: 'p' }, { name: '3打目ON率', values: rowv(B.lieOn, 3), max: 1, fmt: 'p', color: PAL.s2 }], { lw: '70px' }) }));
@@ -417,12 +418,12 @@ class Component extends DCLogic {
   }
   if (tab === 'putt') {
     secs.push(card('距離別×パット機会', '分析 AH2', B.puttChance, { corner: '1stパット距離', first: '110px', note: NOTE.putt, chart: barsC(B.puttChance.rows, [{ name: '1stパット回数', values: col(B.puttChance, 0), fmt: 'n' }], { skipEmpty: true, skipZero: true, lw: '90px', legend: true }) }));
-    secs.push(card('距離別×パット率', '分析 AH34', B.puttRate, { corner: '1stパット距離', first: '110px', note: NOTE.putt, chart: stackC(B.puttRate.rows, [['1パット','#1D5A3A'],['2パット','#9FC3AE'],['3パット','#B4541A']].map(([n, c], j) => ({ name: n, color: c, values: col(B.puttRate, j) })), { skipEmpty: true, lw: '90px', nOf: (i) => B.puttChance.v[i][0] + '回' }) }));
+    secs.push(card('距離別×パット率', '分析 AH34', B.puttRate, { corner: '1stパット距離', first: '110px', note: NOTE.putt, chart: stackC(B.puttRate.rows, [['1パット','#333333'],['2パット','#7FBFFF'],['3パット','#333333']].map(([n, c], j) => ({ name: n, color: c, values: col(B.puttRate, j) })), { skipEmpty: true, lw: '90px', nOf: (i) => B.puttChance.v[i][0] + '回' }) }));
   }
   if (tab === 'line') {
-    secs.push(card('ライン別×パッティング分析', '分析 AN2', B.line9, { corner: 'ライン', first: '120px', chart: stackC(B.line9.rows, [['ショート','#9AA39D',0],['ジャスト','#1D5A3A',2],['オーバー','#E0A36E',1]].map(([n, c, j]) => ({ name: n, color: c, values: col(B.line9, j) })), { skipEmpty: true, lw: '110px' }) }));
-    secs.push(card('ライン別×パット数', '分析 AN14', B.linePutts, { corner: 'ライン', first: '120px', note: NOTE.linePutts, chart: stackC(B.linePutts.rows, [['1パット','#1D5A3A'],['2パット','#9FC3AE'],['3パット','#B4541A']].map(([n, c], j) => ({ name: n, color: c, values: col(B.linePutts, j) })), { skipEmpty: true, lw: '110px' }) }));
-    secs.push(card('ライン別×パッティングデータ', '分析 AN26', B.lineData, { corner: '', first: '100px', full: true, chart: stackC(B.lineData.rows, [['ショート','#9AA39D',1],['ジャスト','#1D5A3A',3],['オーバー','#E0A36E',2]].map(([n, c, j]) => ({ name: n, color: c, values: col(B.lineData, j) })), { lw: '90px', nOf: (i) => '1P ' + fmtv(B.lineData.v[i][0], 'p') }) }));
+    secs.push(card('ライン別×パッティング分析', '分析 AN2', B.line9, { corner: 'ライン', first: '120px', chart: stackC(B.line9.rows, [['ショート','#B3B3B3',0],['ジャスト','#333333',2],['オーバー','#BFBFBF',1]].map(([n, c, j]) => ({ name: n, color: c, values: col(B.line9, j) })), { skipEmpty: true, lw: '110px' }) }));
+    secs.push(card('ライン別×パット数', '分析 AN14', B.linePutts, { corner: 'ライン', first: '120px', note: NOTE.linePutts, chart: stackC(B.linePutts.rows, [['1パット','#333333'],['2パット','#7FBFFF'],['3パット','#333333']].map(([n, c], j) => ({ name: n, color: c, values: col(B.linePutts, j) })), { skipEmpty: true, lw: '110px' }) }));
+    secs.push(card('ライン別×パッティングデータ', '分析 AN26', B.lineData, { corner: '', first: '100px', full: true, chart: stackC(B.lineData.rows, [['ショート','#B3B3B3',1],['ジャスト','#333333',3],['オーバー','#BFBFBF',2]].map(([n, c, j]) => ({ name: n, color: c, values: col(B.lineData, j) })), { lw: '90px', nOf: (i) => '1P ' + fmtv(B.lineData.v[i][0], 'p') }) }));
   }
   if (tab === 'fw') {
     secs.push(card('Fwキープとスコアに関するデータ', '分析 AT1', B.fwScore, { first: 'minmax(260px, 3fr)', full: true, boldRows: [4, 7, 10, 13], note: NOTE.fwScore, minw: 560 }));
@@ -430,7 +431,7 @@ class Component extends DCLogic {
   if (tab === 'holes' && sel !== 'all') {
     const sh = (s, full) => s.dist == null && !s.club ? '' : [s.dist != null ? s.dist + 'y' : '', s.club || '', full && s.type ? s.type.replace(' shot', '') : '', full && s.typeResult ? (s.typeResult.includes('成功') ? '成功' : '失敗') : '', s.result ? '→' + s.result : ''].filter(Boolean).join(' ');
     secs.push(raw('ホール別データ（' + R[sel].c + ' ' + md(R[sel].d) + '）', 'ラウンドシート 4〜21行', ['H','距離','PAR','スコア','PT','1打目','FW','1打目結果','外した方向','2打目','3打目','4打目','5打目','1stパット','2nd','3rd'],
-      H.map((h) => { const col = h.AW < 0 ? '#2B5B87' : h.AW > 0 ? '#B4541A' : '#17211B';
+      H.map((h) => { const col = h.AW < 0 ? '#005FBF' : h.AW > 0 ? '#333333' : '#333333';
         return [lab(String(h.no), { b: true }), cell(String(h.yd)), cell(String(h.par)), cell(String(h.score), { b: true, fg: col }), cell(String(h.putts)), lab(h.teeClub || ''), lab(h.fw || ''), lab(h.teeResult || ''), lab(h.missV ? h.missV + '・' + h.missH : ''), lab(sh(h.s2, true)), lab(sh(h.s3)), lab(sh(h.s4)), lab(sh(h.s5)),
           lab(h.AI == null ? '' : h.AI + 'm ' + (h.pt1.slope || '') + ' ' + (h.pt1.break || '') + ' ' + (h.pt1.result || '')), cell(h.pt2 == null ? '' : h.pt2 + 'm'), cell(h.pt3 == null ? '' : h.pt3 + 'm')]; }),
       '36px 48px 40px 48px 36px 52px 40px 68px 100px minmax(200px, 2fr) 120px 110px 100px minmax(170px, 1.5fr) 50px 50px', { full: true, minw: 1400 }));
@@ -438,10 +439,10 @@ class Component extends DCLogic {
   return {
     kpis, secs,
     showHolesHint: tab === 'holes' && sel === 'all',
-    rounds: [{ k: 'all', label: '全ラウンド' }].concat(R.map((r, i) => ({ k: i, label: md(r.d) + ' ' + r.c }))).map((x) => { const s = x.k === sel; return { label: x.label, bg: s ? '#17211B' : '#FFFFFF', fg: s ? '#FFFFFF' : '#17211B', bd: s ? '#17211B' : '#D6D3C9', pick: () => setSel(x.k) }; }),
-    tabs: [['sum','サマリー'],['dist','距離'],['club','使用クラブ'],['lie','ライ状況'],['appr','アプローチ'],['putt','パッティング'],['line','パッティングライン'],['fw','Fwキープとスコア'],['holes','ホール別データ']].map(([k, l]) => { const s = k === tab; return { label: l, sel: s ? 'true' : 'false', bg: s ? '#1D5A3A' : 'transparent', fg: s ? '#FFFFFF' : '#17211B', pick: () => setTab(k) }; }),
-    vmodeOpts: [['chart', 'グラフ'], ['table', '表']].map(([k, l]) => ({ label: l, bg: k === vmode ? '#FFFFFF' : 'transparent', fg: k === vmode ? '#17211B' : '#5A635D', pick: () => setVmode(k) })),
-    fixOpts: [[true, '修正後の計算'], [false, 'シートの式どおり']].map(([v, l]) => ({ label: l, bg: v === fix ? '#FFFFFF' : 'transparent', fg: v === fix ? '#17211B' : '#5A635D', pick: () => setFix(v) })),
+    rounds: [{ k: 'all', label: '全ラウンド' }].concat(R.map((r, i) => ({ k: i, label: md(r.d) + ' ' + r.c }))).map((x) => { const s = x.k === sel; return { label: x.label, bg: s ? '#333333' : '#FFFFFF', fg: s ? '#FFFFFF' : '#333333', bd: s ? '#333333' : '#333333', pick: () => setSel(x.k) }; }),
+    tabs: [['sum','サマリー'],['dist','距離'],['club','使用クラブ'],['lie','ライ状況'],['appr','アプローチ'],['putt','パッティング'],['line','パッティングライン'],['fw','Fwキープとスコア'],['holes','ホール別データ']].map(([k, l]) => { const s = k === tab; return { label: l, sel: s ? 'true' : 'false', bg: s ? '#333333' : 'transparent', fg: s ? '#FFFFFF' : '#333333', pick: () => setTab(k) }; }),
+    vmodeOpts: [['chart', 'グラフ'], ['table', '表']].map(([k, l]) => ({ label: l, bg: k === vmode ? '#FFFFFF' : 'transparent', fg: k === vmode ? '#333333' : '#333333', pick: () => setVmode(k) })),
+    fixOpts: [[true, '修正後の計算'], [false, 'シートの式どおり']].map(([v, l]) => ({ label: l, bg: v === fix ? '#FFFFFF' : 'transparent', fg: v === fix ? '#333333' : '#333333', pick: () => setFix(v) })),
     fixHint: fix ? 'スプレッドシートの式で見つかった不具合を直した値です。差分がある表には注記があります。' : 'スプレッドシートの分析シートと同じ式で計算した値です。',
     scope: sel === 'all' ? '全' + nR + 'ラウンド · ' + H.length + 'ホール · ' + md(R[0].d) + '〜' + md(R[R.length - 1].d) : R[sel].c + ' · ' + R[sel].d.replace(/-/g, '/')
   };

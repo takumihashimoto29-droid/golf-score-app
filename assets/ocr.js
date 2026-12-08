@@ -1,4 +1,4 @@
-/* ocr.js — スコアカードの写真から PAR・スコア・パットを読み取る（端末の中だけで処理。写真はどこにも送らない）
+/* ocr.js - スコアカードの写真から PAR・スコア・パットを読み取る（端末の中だけで処理。写真はどこにも送らない）
    手順：白黒にする → 傾きを直す → 表の罫線を見つけてマス目に分ける → マスごとに数字を読む（Tesseract.js）
          → 行の並びから「PAR」「スコア」「パット」の行を決める → 合計（OUT・IN）で答え合わせ
    読めなかったマスは null で返し、確認画面で直してもらう。 */
@@ -203,7 +203,7 @@
     while (holes.length < 18) holes.push({ par: null, sc: null, pt: null });
     const nRead = holes.filter((x) => x.sc != null).length + holes.filter((x) => x.pt != null).length;
     say('読み取りました');
-    return { holes, angle: ang, note: '写真から読み取りました（スコア・パット 36マス中' + nRead + 'マス）。' + notes.join('、') + '。空欄（—）は読めなかった所です。必ず写真と見比べて直してください。', debug: res };
+    return { holes, angle: ang, note: '写真から読み取りました（スコア・パット 36マス中' + nRead + 'マス）。' + notes.join('、') + '。空欄（-）は読めなかった所です。必ず写真と見比べて直してください。', debug: res };
   }
   window.App = window.App || {};
   window.App.readCard = readCard;

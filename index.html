@@ -7,45 +7,48 @@
 <title>SHOT DATA モック</title>
 <meta name="description" content="ゴルフスコア解析アプリのモック（試作）。データはすべて架空です。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Changa+One&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css">
 <style>
-  :root { --bg: #F4F3EE; --ink: #17211B; --sub: #5A635D; --line: #E2E0D8; --green: #1D5A3A; --pale: #E4EEE7; --warn: #B4541A; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Zen Kaku Gothic New', sans-serif; }
-  main { max-width: 880px; margin: 0 auto; padding: 32px 16px 48px; display: flex; flex-direction: column; gap: 20px; }
-  .brand { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; letter-spacing: .12em; color: var(--sub); }
-  h1 { margin: 2px 0 6px; font-size: 26px; }
-  p { margin: 0; line-height: 1.7; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-  .card h2 { margin: 0; font-size: 20px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-  .tag { font-size: 12px; font-weight: 700; color: var(--green); background: var(--pale); border-radius: 10px; padding: 2px 8px; }
-  .card p { font-size: 14px; color: #3B443E; }
+  body { margin: 0; }
+  main { max-width: 960px; margin: 0 auto; padding: 28px 16px 56px; display: flex; flex-direction: column; gap: 28px; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; }
+  .brand { font-family: 'Changa One', var(--num); font-size: 22px; line-height: 1; }
+  h1 { margin: 10px 0 10px; font-size: 34px; line-height: 1.15; }
+  p { margin: 0; line-height: 1.75; font-size: 15px; }
+  .ball { width: 112px; height: 112px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Changa One', var(--num); font-size: 30px; line-height: .9; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 16px; }
+  .card { background: #fff; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .card h2 { margin: 0; font-size: 26px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .card h2 small { font-family: var(--body); font-size: 14px; font-weight: 700; }
   .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  a.btn { min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 16px; text-align: center; padding: 6px 8px; }
-  a.btn small { font-size: 11px; font-weight: 500; opacity: .85; }
-  a.primary { background: var(--green); color: #fff; }
-  a.secondary { border: 1px solid var(--green); color: var(--green); background: #fff; }
-  details { font-size: 13px; color: var(--sub); }
-  details ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.8; }
-  details a { color: var(--green); }
-  button.reset { align-self: flex-start; min-height: 40px; border: 0; background: transparent; color: var(--warn); font: inherit; font-size: 13px; cursor: pointer; padding: 0; text-decoration: underline; }
-  .note { background: #fff; border: 1px dashed #C9A27E; border-radius: 14px; padding: 14px 16px; font-size: 13px; color: #3B443E; line-height: 1.7; }
-  .note b { color: #6B3410; }
-  .msg { font-size: 12px; color: var(--green); min-height: 1em; }
+  a.btn { min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; font-weight: 700; font-size: 16px; text-align: center; padding: 6px 8px; }
+  a.btn small { font-size: 12px; font-weight: 400; }
+  a.primary { background: var(--ink); color: var(--yellow); }
+  a.secondary { background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); }
+  details { font-size: 14px; }
+  summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+  details ul { margin: 0; padding-left: 18px; line-height: 2; }
+  button.reset { align-self: flex-start; min-height: 44px; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; padding: 0; text-decoration: underline; }
+  .note { background: #fff; padding: 18px 20px; font-size: 14px; line-height: 1.8; }
+  .msg { font-size: 13px; min-height: 1em; }
 </style>
 </head>
 <body>
 <main>
-  <div>
-    <div class="brand">SHOT DATA</div>
-    <h1>ゴルフスコア解析アプリ モック</h1>
-    <p>「あなたのポケットにいつでもゴルフのレッスンプロ」を目指す試作です。スマホで開いて、そのまま操作できます。</p>
+  <div class="top">
+    <div>
+      <div class="brand">SHOT DATA</div>
+      <h1>ゴルフスコア解析アプリ モック</h1>
+      <p>あなたのポケットに、いつでもゴルフのレッスンプロ。その試作です。スマホで開いて、そのまま操作できます。</p>
+    </div>
+    <div class="ball" aria-hidden="true">2<br>MOCKS</div>
   </div>
 
   <div class="grid">
     <section class="card">
-      <h2>モック1 <span class="tag">最初の案</span></h2>
+      <h2>モック1 <small>最初の案</small></h2>
       <p>ラウンド履歴が並ぶホーム、ホール入力、ラウンド結果、マイ分析、チャット。コーチ側は生徒一覧と、スプレッドシートの分析を全部載せた生徒の分析。</p>
       <div class="btns">
         <a class="btn primary" href="mock1/Main.html">ユーザー側<small>スマホ</small></a>
@@ -60,7 +63,7 @@
     </section>
 
     <section class="card">
-      <h2>モック2 <span class="tag">今の案</span></h2>
+      <h2>モック2 <small>今の案</small></h2>
       <p>開いたら1つだけ（今日の発見／次の練習のお題／ラウンド中）のホーム、スコアカードを撮って記録、たまるほど増える分析、自分のクセ。</p>
       <div class="btns">
         <a class="btn primary" href="mock2/Main.html">ユーザー側<small>スマホ</small></a>
@@ -76,7 +79,7 @@
   </div>
 
   <div class="note">
-    <b>データについて</b>　最初に入っている8ラウンドと見本のコース名・日付・スコア・人名はすべて<b>架空</b>です。実在のコース・人・記録とは関係ありません。<br>
+    <b>データについて</b><br>最初に入っている8ラウンドと見本のコース名・日付・スコア・人名はすべて<b>架空</b>です。実在のコース・人・記録とは関係ありません。<br>
     入力したラウンドやメッセージは、<b>この端末のブラウザの中（localStorage）だけ</b>に保存されます。どこにも送信しません。コーチ側の画面も、同じ端末に保存したデータを表示します（生徒とコーチのつなぎ方は未決定）。<br>
     スコアカードの写真の読み取りは、標準では端末の中で行い、写真はどこにも送りません。自分の Anthropic の API キーを入れたときだけ、Claude で読む方法も選べます（写真は Anthropic にだけ送り、キーはこの端末のブラウザにだけ保存）。
   </div>

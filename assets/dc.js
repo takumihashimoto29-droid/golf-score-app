@@ -1,4 +1,4 @@
-/* dc.js — Design アーティファクトの画面形式（{{名前}}・<sc-for>・<sc-if>・renderVals）を
+/* dc.js : Design アーティファクトの画面形式（{{名前}}・<sc-for>・<sc-if>・renderVals）を
    ブラウザ単体で動かすための小さな実行環境。外部ライブラリは使わない。
    使い方：ページに <template id="dc-tpl">…</template> を置き、class Component extends DCLogic {...} を定義して DC.mount(Component)。 */
 (function () {

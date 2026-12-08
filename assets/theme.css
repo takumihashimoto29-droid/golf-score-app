@@ -1,0 +1,31 @@
+/* theme.css: 見た目の決まり（全画面共通）
+   黄色の地に平らな色面。影・ぼかし・グラデーションは使わない。角は 0 か真円だけ。文字色は #333333 の一色。
+   見出し（和文）はコーポレート・ロゴ Bold（サブセット）、欧文・数字の見出しは Changa One、本文は端末の和文ゴシック。
+   分析の数字・表・グラフは、白の平らな面の上に置いて読みやすさを優先する。 */
+@font-face {
+  font-family: 'Corporate Logo';
+  src: url('fonts/corporate-logo-bold-subset.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --yellow: #ffe600;
+  --blue: #007fff;
+  --blue-text: #005fbf;
+  --ink: #333333;
+  --white: #ffffff;
+  --line: #dddddd;
+  --body: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif;
+  --head: 'Corporate Logo', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', sans-serif;
+  --num: 'Changa One', 'Corporate Logo', 'Hiragino Sans', sans-serif;
+}
+html, body { background: var(--yellow); color: var(--ink); }
+body { font-family: var(--body); }
+#dc-root { background: var(--yellow); }
+h1, h2, h3 { font-family: var(--head) !important; font-weight: 700 !important; letter-spacing: 0; }
+/* Changa One は 1 つの太さだけ。太字の合成はしない */
+[style*="Changa One"] { font-weight: 400 !important; font-synthesis: none; }
+button, input, select, textarea { font-family: inherit; }
+a { color: var(--ink); }
+*:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+button:disabled { opacity: .45; }

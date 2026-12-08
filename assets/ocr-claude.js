@@ -1,4 +1,4 @@
-/* ocr-claude.js — スコアカードの写真を Claude（Anthropic の API）で読む（読み取り方法 B）
+/* ocr-claude.js - スコアカードの写真を Claude（Anthropic の API）で読む（読み取り方法 B）
    ・API キーは使う人が画面に入れ、その端末のブラウザ（localStorage）にだけ保存する。リポジトリやページにキーは入っていない
    ・写真とキーを送る先は https://api.anthropic.com だけ
    ・返す形は ocr.js（方法 A）と同じ { holes:[{par,sc,pt}×18], note }。読めないマスは null */
@@ -89,7 +89,7 @@
     const nRead = holes.filter((x) => x.sc != null).length + holes.filter((x) => x.pt != null).length;
     say('読み取りました');
     return { holes, usage: u, costYen: cost, model: m.id,
-      note: 'Claude（' + m.label.replace(/（.*/, '') + '）で読み取りました（スコア・パット 36マス中' + nRead + 'マス、今回の費用 約' + fmtYen(cost) + '）。' + (notes.length ? notes.join('、') + '。' : '') + '空欄（—）は読めなかった所です。必ず写真と見比べて直してください。' };
+      note: 'Claude（' + m.label.replace(/（.*/, '') + '）で読み取りました（スコア・パット 36マス中' + nRead + 'マス、今回の費用 約' + fmtYen(cost) + '）。' + (notes.length ? notes.join('、') + '。' : '') + '空欄（-）は読めなかった所です。必ず写真と見比べて直してください。' };
   }
 
   window.App = window.App || {};

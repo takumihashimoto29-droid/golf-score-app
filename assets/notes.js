@@ -1,10 +1,10 @@
-/* notes.js — モック2の付箋（元のキャンバスの付箋。決まったこと・まだ決まっていないこと・将来の案）
+/* notes.js : モック2の付箋（元のキャンバスの付箋。決まったこと・まだ決まっていないこと・将来の案）
    ・人名、実在の店・ゴルフ場、実データの数字は抜くか言い換えてある
    ・ユーザー側の画面にはユーザー側の付箋、コーチ側の画面にはコーチ側の付箋
    ・広い画面：画面の右に付箋の列（たためる）。スマホ幅：右端の「付箋」タブを押すと開く（操作の邪魔をしない） */
 (function () {
   'use strict';
-  const C = { orange: '#FBE3C8', gray: '#E9E7E1', teal: '#D4ECE7', purple: '#E8DFF4', green: '#DCEFD8', blue: '#DCE8F6' };
+  const C = { orange: '#FFFFFF', gray: '#EEEEEE', teal: '#CCE5FF', purple: '#FFFFFF', green: '#FFFFFF', blue: '#CCE5FF' };
   const U = [
     ['orange', '【入力項目】\n決定：4・5打目も入力・分析の対象／6打目以上は不要\n検討中：ドライバーの弾道、ウェッジ（番手かロフトか）、2・3パット目の記録項目 → ホール入力上部の「検討中の入力項目」で表示を切替できる\n課題：カートや移動中でも入力しやすいこと（将来は音声入力・スマートウォッチも）'],
     ['orange', '【データ連携】\n決定：個人利用は連携なし／スクール利用は連携必須（コーチは全項目を閲覧）\nモック：ホームとチャットの「モック表示」で両方を切替\n未定：生徒とスクールのつなぎ方'],
@@ -31,14 +31,14 @@
 
   const css = document.createElement('style');
   css.textContent = [
-    '.gsa-nt-tab{position:fixed;right:0;top:42%;z-index:50;writing-mode:vertical-rl;min-width:32px;padding:12px 6px;border:1px solid #C9A27E;border-right:0;border-radius:10px 0 0 10px;background:#FBE3C8;color:#6B3410;font:700 12px "Zen Kaku Gothic New",sans-serif;letter-spacing:.1em;cursor:pointer;box-shadow:-2px 2px 8px rgba(0,0,0,.12)}',
-    '.gsa-nt{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(360px,88vw);display:flex;flex-direction:column;background:#F4F3EE;border-left:1px solid #E2E0D8;box-shadow:-4px 0 16px rgba(0,0,0,.14);font-family:"Zen Kaku Gothic New",sans-serif;color:#17211B}',
+    '.gsa-nt-tab{position:fixed;right:0;top:42%;z-index:50;writing-mode:vertical-rl;width:22px;padding:10px 0;border:0;border-radius:0;background:#333333;color:#ffe600;font:700 11px var(--body,sans-serif);letter-spacing:.05em;cursor:pointer}',
+    '.gsa-nt{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(360px,88vw);display:flex;flex-direction:column;background:#ffe600;border-left:3px solid #333333;font-family:var(--body,sans-serif);color:#333333}',
     '.gsa-nt[hidden]{display:none}',
-    '.gsa-nt-h{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid #E2E0D8}',
-    '.gsa-nt-h b{font-size:14px}.gsa-nt-h small{display:block;font-size:11px;font-weight:400;color:#5A635D}',
-    '.gsa-nt-x{flex-shrink:0;white-space:nowrap;padding:0 10px;min-width:44px;min-height:40px;border:1px solid #1D5A3A;border-radius:10px;background:#fff;color:#1D5A3A;font:700 13px "Zen Kaku Gothic New",sans-serif;cursor:pointer}',
+    '.gsa-nt-h{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:3px solid #333333}',
+    '.gsa-nt-h b{font-size:15px;font-family:var(--head,sans-serif)}.gsa-nt-h small{display:block;font-size:12px;font-weight:400;color:#333333}',
+    '.gsa-nt-x{flex-shrink:0;white-space:nowrap;padding:0 10px;min-width:44px;min-height:40px;border:0;border-radius:0;background:#333333;color:#ffe600;font:700 13px var(--body,sans-serif);cursor:pointer}',
     '.gsa-nt-l{flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:12px}',
-    '.gsa-nt-n{margin:0;padding:12px 14px;border-radius:4px;font-size:13px;line-height:1.65;white-space:pre-wrap;box-shadow:0 1px 3px rgba(0,0,0,.12)}'
+    '.gsa-nt-n{margin:0;padding:12px 14px;border-radius:0;font-size:13px;line-height:1.7;white-space:pre-wrap;color:#333333}'
   ].join('');
   document.head.appendChild(css);
 

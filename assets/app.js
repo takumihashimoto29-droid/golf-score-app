@@ -1,4 +1,4 @@
-/* app.js — 端末内（localStorage）の保存・読み出しと、保存したラウンドから各画面の数値を作る計算。
+/* app.js - 端末内（localStorage）の保存・読み出しと、保存したラウンドから各画面の数値を作る計算。
    計算の本体は engine.js（分析シートの式）。ここは engine の結果を画面用にまとめるだけ。
    保存の形式：ラウンド＝{ id, c: コース名, d: 'YYYY-MM-DD', src: 'hole'|'photo', h: [18ホール] }
    ホール＝{ no, yd, par, score, putts, teeClub, fw, teeResult, missV, missH, s2..s5, pt1, pt2, pt3, p3TeeDist } */
@@ -182,9 +182,9 @@
     },
     // 「今日の発見」の文面（案）。数字はすべて finds() から。比べる相手は「これまで」（対象より前のラウンド）
     disc(f, nPrev) {
-      const p = (x) => x == null ? '—' : Math.round(x * 100) + '%';
+      const p = (x) => x == null ? '-' : Math.round(x * 100) + '%';
       const bar = (l, v, c) => ({ l, t: p(v), w: v == null ? '0%' : (v * 100).toFixed(1) + '%', c });
-      const BAD = '#B4541A', GOOD = '#2B5B87', BASE = '#9AA39D';
+      const BAD = '#333333', GOOD = '#005FBF', BASE = '#B3B3B3';
       const B7 = 'これまで', prevL = nPrev ? 'これまでの' + nPrev + 'ラウンド' : '';
       const cmp = (a, b, hi, lo, eq) => b == null ? '' : a > b + 0.05 ? hi : a < b - 0.05 ? lo : eq;
       if (f.key === 'putt') {

@@ -1,6 +1,6 @@
-html,body{margin:0;background:#E8E6DE}
+html,body{margin:0;background:#ffe600}
 *{-webkit-tap-highlight-color:transparent}
 button{touch-action:manipulation}
 button:disabled{opacity:.45;cursor:default}
 .gsa-top{display:none}
-@media (min-width:600px){.gsa-top{display:inline-flex;align-items:center;position:fixed;left:12px;bottom:12px;z-index:50;min-height:36px;padding:0 12px;border-radius:18px;background:#17211B;color:#fff;font:700 12px 'Zen Kaku Gothic New',sans-serif;text-decoration:none;opacity:.85}}
+@media (min-width:600px){.gsa-top{display:inline-flex;align-items:center;position:fixed;left:12px;bottom:12px;z-index:50;min-height:40px;padding:0 14px;border-radius:0;background:#333333;color:#ffe600;font:700 13px 'Hiragino Sans','Noto Sans JP','Yu Gothic UI',sans-serif;text-decoration:none}}
