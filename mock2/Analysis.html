@@ -36,7 +36,7 @@ a{color:#333333}
 <div style="display: flex; flex-direction: column">
 <sc-for list="{{milestones}}" as="m" hint-placeholder-count="5">
 <div style="display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 30px; border-top: 1px solid #EEEEEE; font-size: 13px">
-<span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: {{m.dotBg}}; border: 1px solid {{m.dotBd}}; color: #FFFFFF; font-size: 11px; display: inline-flex; align-items: center; justify-content: center">{{m.mark}}</span>
+<span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 0; background: {{m.dotBg}}; border: 1px solid {{m.dotBd}}; color: #FFFFFF; font-size: 11px; display: inline-flex; align-items: center; justify-content: center">{{m.mark}}</span>
 <span style="color: {{m.fg}}">{{m.label}}</span>
 <span style="font-size: 12px; font-weight: 700; color: {{m.stFg}}">{{m.state}}</span>
 </div>
@@ -158,7 +158,7 @@ a{color:#333333}
 <sc-if value="{{isTee}}" hint-placeholder-val="{{false}}">
 <div style="display: flex; flex-direction: column; gap: 14px">
 <section style="margin: 0 20px; background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 0; padding: 16px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 15px; font-weight: 700">FWキープ率</h2><span style="font-family: 'Changa One', var(--num); font-size: 32px; font-weight: 600">{{fwPct}}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 15px; font-weight: 700">Fwキープ率</h2><span style="font-family: 'Changa One', var(--num); font-size: 32px; font-weight: 600">{{fwPct}}</span></div>
 <div style="display: flex; height: 36px; border-radius: 0; overflow: hidden">
 <sc-for list="{{fwSegs}}" as="g" hint-placeholder-count="4"><div style="width: {{g.w}}; background: {{g.c}}; color: {{g.fg}}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; overflow: hidden; white-space: nowrap">{{g.inner}}</div></sc-for>
 </div>
@@ -176,7 +176,7 @@ a{color:#333333}
 </div>
 </section>
 <section style="margin: 0 20px; background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 0; padding: 16px; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-size: 15px; font-weight: 700">FWキープ × パーオン ＝ 平均スコア</h2>
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">Fwキープ × パーオン ＝ 平均スコア</h2>
 <div style="display: grid; grid-template-columns: minmax(0, 1fr) 70px 70px; gap: 0; font-size: 13px">
 <span style="padding: 8px 0; color: #333333; font-size: 12px"></span><span style="padding: 8px 0; text-align: right; color: #333333; font-size: 12px; font-weight: 700">PAR4</span><span style="padding: 8px 0; text-align: right; color: #333333; font-size: 12px; font-weight: 700">PAR5</span>
 <sc-for list="{{fwGirRows}}" as="r" hint-placeholder-count="4">
@@ -393,7 +393,7 @@ class Component extends DCLogic {
       lockSub: 'いま一番少ない「' + X.lineMin.name + '」は' + X.lineMin.n + 'ホール分',
       tabs: T.map(([id, label]) => { const sel = id === tab; return { label, sel: sel ? 'true' : 'false', bg: sel ? '#333333' : '#FFFFFF', fg: sel ? '#FFFFFF' : '#333333', bd: sel ? '#333333' : '#333333', pick: () => this.setState({ tab: id }) }; }),
       isHabit: tab === 'habit', isRec: tab === 'rec',
-      recKpis: [{ label: '平均スコア', value: fx(k.avgScore, 1), unit: '' }, { label: '平均パット数', value: fx(k.avgPutts, 1), unit: '/R' }, { label: 'パーオン率', value: k.gir == null ? '-' : Math.round(k.gir * 100), unit: '%' }, { label: 'FWキープ率', value: k.fwKeep == null ? '-' : Math.round(k.fwKeep * 100), unit: '%' }],
+      recKpis: [{ label: '平均スコア', value: fx(k.avgScore, 1), unit: '' }, { label: '平均パット数', value: fx(k.avgPutts, 1), unit: '/R' }, { label: 'パーオン率', value: k.gir == null ? '-' : Math.round(k.gir * 100), unit: '%' }, { label: 'Fwキープ率', value: k.fwKeep == null ? '-' : Math.round(k.fwKeep * 100), unit: '%' }],
       recChart: RS.map((x) => ({ s: x.s, p: x.p, md: md(x.d), sh: Math.max(4, (x.s - 60) / 30 * 110) + 'px', ph: (x.p / 40 * 110) + 'px' })),
       recList: RS.slice().reverse().map((x) => ({ ...x, md: md(x.d), href: 'Round.html?r=' + encodeURIComponent(x.id) })), isScore: tab === 'score', isTee: tab === 'tee', isShot: tab === 'shot', isAppr: tab === 'appr', isPutt: tab === 'putt',
       parCards, parDist,
@@ -403,7 +403,7 @@ class Component extends DCLogic {
       fwPct: pct(k.fwKeep),
       fwSegs: [['L', '左', '#006CFF', '#333333'], ['C', 'センター', '#333333', '#FFFFFF'], ['R', '右', '#006CFF', '#333333'], ['OBorPN', 'OB/PN', '#333333', '#FFFFFF']].map(([key, l, c, fgc]) => ({ l, t: pct(D.fwSplit[key]), w: w(D.fwSplit[key]), c, fg: fgc, inner: D.fwSplit[key] > 0.1 ? l : '' })),
       girPct: pct(k.gir), missN: D.miss.n, missGrid,
-      fwGirRows: [row('FWキープ ＋ パーオン', 'C_ON'), row('FWキープ ＋ 非パーオン', 'C_X'), row('FW外し ＋ パーオン', 'X_ON'), row('FW外し ＋ 非パーオン', 'X_X')],
+      fwGirRows: [row('Fwキープ ＋ パーオン', 'C_ON'), row('Fwキープ ＋ 非パーオン', 'C_X'), row('FW外し ＋ パーオン', 'X_ON'), row('FW外し ＋ 非パーオン', 'X_X')],
       p3On: f2(fg['3_ON'].avg), p3Off: f2(fg['3_X'].avg),
       clubRows: D.club2.map((c) => ({ club: c.club, n: c.n, full: pct(c.full), ctrl: pct(c.ctrl), trbl: pct(c.trbl), total: pct(c.total) })),
       shotZone: D.shotZone.map((z) => ({ zone: z.zone, n: z.n2, w: w(z.on2), on: pct(z.on2), st: z.strokes2 == null ? '-' : z.strokes2.toFixed(1) })),

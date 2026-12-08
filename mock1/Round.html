@@ -126,7 +126,7 @@ class Component extends DCLogic {
       out: sum(H.slice(0, 9), (x) => x.sc), inn: sum(H.slice(9), (x) => x.sc), putts: sum(H, (x) => x.pt),
       stats: [
         { label: 'パーオン率', value: Math.round(gir / 18 * 100) + '%', sub: gir + ' / 18ホール' },
-        { label: 'FWキープ率', value: fwH.length ? Math.round(fwC / fwH.length * 100) + '%' : '-', sub: fwC + ' / ' + fwH.length + 'ホール（PAR3除く）' },
+        { label: 'Fwキープ率', value: fwH.length ? Math.round(fwC / fwH.length * 100) + '%' : '-', sub: fwC + ' / ' + fwH.length + 'ホール（PAR3除く）' },
         { label: '1パット', value: H.filter((x) => x.pt === 1).length, sub: '1Hあたり ' + (sum(H, (x) => x.pt) / 18).toFixed(2) + ' パット' },
         { label: '3パット以上', value: H.filter((x) => x.pt >= 3).length, sub: 'ホール' }
       ],

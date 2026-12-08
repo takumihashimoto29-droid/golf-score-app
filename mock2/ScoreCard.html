@@ -33,9 +33,9 @@ a{color:#333333}
 <h1 style="margin: 0; font-size: 22px; font-weight: 700">スコアカードを撮る</h1>
 <sc-if value="{{hasImg}}"><img src="{{img}}" alt="選んだスコアカードの写真" style="width: 100%; max-height: 320px; object-fit: contain; border-radius: 0; background: #333333"></sc-if>
 <sc-if value="{{noImg}}">
-<div role="img" aria-label="カード全体を枠に入れて撮る" style="height: 150px; border-radius: 0; background: #333333; display: flex; align-items: center; justify-content: center; position: relative">
+<div role="img" aria-label="カード全体を枠に入れて撮る" style="height: 150px; border-radius: 0; background: #FFFFFF; border: 2px solid #333333; box-sizing: border-box; display: flex; align-items: center; justify-content: center; position: relative">
 
-<span style="position: absolute; bottom: 12px; font-size: 12px; color: #FFFFFF">カード全体を、まっすぐ・明るいところで</span>
+<span style="position: absolute; bottom: 12px; font-size: 13px; font-weight: 700; color: #333333">カード全体を、まっすぐ・明るいところで</span>
 </div>
 </sc-if>
 <sc-if value="{{busy}}"><div role="status" style="background: #CCE5FF; color: #333333; border-radius: 0; padding: 10px 12px; font-size: 14px; font-weight: 700">{{busyText}}</div></sc-if>
