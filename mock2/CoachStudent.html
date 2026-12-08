@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>生徒の分析（コーチ）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D5A3A}a:hover{color:#123D27}
+</style>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="min-height: 100vh; box-sizing: border-box; background: #F4F3EE; color: #17211B; font-family: 'Zen Kaku Gothic New', sans-serif">
+<header style="background: #17211B; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; min-height: 60px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: 0.06em">SHOT DATA <span style="font-weight: 500; opacity: 0.8">for Coach</span></span>
+<nav aria-label="コーチメニュー" style="display: flex; gap: 4px">
+<a href="CoachHome.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; color: #FFFFFF; font-size: 14px; text-decoration: none; border-bottom: 2px solid #9FC3AE">生徒一覧</a>
+</nav>
+</div>
+<span style="font-size: 14px">担当コーチ</span>
+</div>
+</header>
+<main style="max-width: 1280px; margin: 0 auto; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<a href="CoachHome.html" style="font-size: 13px; text-decoration: none; min-height: 28px; display: inline-flex; align-items: center">‹ 生徒一覧</a>
+<h1 style="margin: 0; font-size: 26px; font-weight: 700">見本 太郎（架空） さんの分析</h1>
+<div style="font-size: 13px; color: #5A635D">{{scope}}</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
+<div role="group" aria-label="表示方法" style="display: flex; gap: 4px; background: #E8E6DE; padding: 4px; border-radius: 12px">
+<sc-for list="{{vmodeOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" style="min-height: 40px; padding: 0 14px; border-radius: 9px; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
+</div>
+<div role="group" aria-label="計算方法" style="display: flex; gap: 4px; background: #E8E6DE; padding: 4px; border-radius: 12px">
+<sc-for list="{{fixOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" style="min-height: 40px; padding: 0 14px; border-radius: 9px; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
+</div>
+</div>
+<span style="font-size: 12px; color: #5A635D; max-width: 380px; text-align: right">{{fixHint}}</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px" aria-label="対象ラウンド">
+<sc-for list="{{rounds}}" as="r" hint-placeholder-count="8">
+<button type="button" onClick="{{r.pick}}" style="min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid {{r.bd}}; background: {{r.bg}}; color: {{r.fg}}; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 13px; cursor: pointer">{{r.label}}</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="8">
+<div style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; color: #5A635D">{{k.label}}</span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 600; line-height: 1.1">{{k.value}}</span>
+</div>
+</sc-for>
+</div>
+<div role="tablist" aria-label="分析カテゴリ" style="display: flex; flex-wrap: wrap; gap: 4px; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; padding: 4px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="9">
+<button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="min-height: 44px; padding: 0 16px; border-radius: 9px; border: 0; background: {{t.bg}}; color: {{t.fg}}; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{showHolesHint}}" hint-placeholder-val="{{false}}">
+<div style="background: #FFFFFF; border: 1px dashed #9AA39D; border-radius: 14px; padding: 32px; text-align: center; font-size: 14px; color: #5A635D">上の対象ラウンドから1ラウンドを選ぶと、ホールごとの入力データを表示します。</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<sc-for list="{{secs}}" as="s" hint-placeholder-count="4">
+<section style="flex: {{s.flex}}; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 700">{{s.title}}</h2><span style="font-size: 11px; color: #5A635D">{{s.ref}}</span></div>
+<sc-if value="{{s.hasNote}}" hint-placeholder-val="{{false}}"><div style="font-size: 12px; line-height: 1.6; color: {{s.noteFg}}; background: {{s.noteBg}}; border-radius: 8px; padding: 8px 10px">{{s.note}}</div></sc-if>
+<sc-if value="{{s.showTable}}" hint-placeholder-val="{{true}}">
+<div style="overflow-x: auto">
+<div style="display: grid; grid-template-columns: {{s.cols}}; min-width: {{s.minw}}">
+<sc-for list="{{s.head}}" as="hd" hint-placeholder-count="5"><span style="padding: 6px 8px; font-size: 11px; font-weight: 700; color: #5A635D; text-align: {{hd.al}}; white-space: nowrap; border-bottom: 1px solid #E2E0D8">{{hd.t}}</span></sc-for>
+<sc-for list="{{s.rows}}" as="r" hint-placeholder-count="6">
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="5"><span style="padding: 6px 8px; border-bottom: 1px solid #F0EFEA; text-align: {{c.al}}; font-weight: {{c.fw}}; background: {{c.bg}}; color: {{c.fg}}; font-family: {{c.ff}}; font-size: {{c.fs}}; white-space: nowrap">{{c.t}}</span></sc-for>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{s.isBars}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{s.crows}}" as="cr" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: {{s.lw}} minmax(0, 1fr); gap: 10px; align-items: center">
+<span style="font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{cr.label}}</span>
+<div style="display: flex; flex-direction: column; gap: 3px">
+<sc-for list="{{cr.bars}}" as="b" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 8px"><div style="flex: 1; height: 12px; border-radius: 6px; background: #EEEDE7; overflow: hidden"><div style="width: {{b.w}}; height: 100%; border-radius: 6px; background: {{b.c}}"></div></div><span style="width: 64px; flex-shrink: 0; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 600; color: {{b.tc}}">{{b.t}}</span></div></sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{s.isStack}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{s.crows}}" as="cr" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: {{s.lw}} minmax(0, 1fr) 64px; gap: 10px; align-items: center">
+<span style="font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{cr.label}}</span>
+<div style="display: flex; height: 16px; border-radius: 8px; overflow: hidden; background: #EEEDE7"><sc-for list="{{cr.segs}}" as="g" hint-placeholder-count="3"><div title="{{g.title}}" style="width: {{g.w}}; height: 100%; background: {{g.c}}"></div></sc-for></div>
+<span style="text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; color: #5A635D; white-space: nowrap">{{cr.n}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{s.hasLegend}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11px; color: #5A635D; padding-top: 4px"><sc-for list="{{s.legend}}" as="lg" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{lg.c}}"></span>{{lg.l}}</span></sc-for></div>
+</sc-if>
+</section>
+</sc-for>
+</div>
+</main>
+</div>
+</template>
+<script src="../assets/dc.js"></script>
+<script src="../assets/seed.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/app.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    // 端末内に保存したラウンド（App.rounds）。コーチ側も同じ端末のデータを表示する（生徒との連携の方法は未決定）
+    const RAW = App.rounds();
+    const st = this.state || {};
+    const sel = st.sel ?? 'all';
+    const tab = st.tab || 'sum';
+    const fix = st.fix ?? true;
+    const vmode = st.vmode || 'chart';
+    return this.build(RAW, sel, tab, fix, vmode, (k) => this.setState({ sel: k }), (k) => this.setState({ tab: k }), (v) => this.setState({ fix: v }), (v) => this.setState({ vmode: v }));
+  }
+  engine(RAW, sel, fix) {
+  const ZS = ['0-15yd','15-30yd','30-50yd','50-70yd','70-90yd','90-110yd','110-130yd','130-150yd','150-170yd','170-190yd','190-210yd','210-230yd','230yd以上'];
+  const zS = (d) => { if (d == null) return null; const L = [15,30,50,70,90,110,130,150,170,190,210,230]; for (let i = 0; i < L.length; i++) if (d <= L[i]) return ZS[i]; return ZS[12]; };
+  const PE = [0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10,11,12,13,14,15,17,19,21];
+  const PZ = PE.map((e, i) => i === 0 ? '0.5m以内' : PE[i - 1] + '-' + e + 'm').concat(['21m以上']);
+  const zP = (d) => { if (d == null) return null; for (let i = 0; i < PE.length; i++) if (d <= PE[i]) return PZ[i]; return PZ[PZ.length - 1]; };
+  const HZ = []; for (let lim = 100; lim <= 650; lim += 50) HZ.push((lim === 100 ? 0 : lim - 50) + '-' + lim + 'yd');
+  const zH = (d) => { if (d == null) return null; for (let lim = 100, i = 0; lim <= 650; lim += 50, i++) if (d <= lim) return HZ[i]; return null; };
+  const symOf = (d) => d <= -2 ? '◎' : d === -1 ? '〇' : d === 0 ? 'ー' : d === 1 ? '△' : d === 2 ? '▲' : d === 3 ? '▢' : (fix ? '▢' : null);
+  const R = RAW.map((r) => ({ c: r.c, d: r.d, h: r.h.map((x) => {
+    const h = { ...x, s2: x.s2 || {}, s3: x.s3 || {}, s4: x.s4 || {}, s5: x.s5 || {}, pt1: x.pt1 || {} };
+    h.on = (h.score - h.putts) <= h.par - 2; h.M = h.s2.result === 'Go'; h.N = h.s3.result === 'Go';
+    h.R = zS(h.s2.dist); h.X = zS(h.s3.dist); h.AA = zS(h.s4.dist); h.AE = zS(h.s5.dist); h.O4 = h.s4.result === 'Go'; h.O5 = h.s5.result === 'Go'; h.AD = h.s4.result || null; h.AI = h.pt1.dist == null ? null : h.pt1.dist;
+    h.AJ = h.AI == null ? (fix ? null : '0.5m以内') : zP(h.AI); h.AO = zP(h.pt2); h.AQ = zP(h.pt3);
+    h.AV = zH(h.yd); h.AW = h.score - h.par; h.E = symOf(h.AW);
+    h.AR = h.teeResult || null; h.AS = h.s2.result || null; h.AT = h.s3.result || null;
+    return h; }) }));
+  const RS = sel === 'all' ? R : [R[sel]];
+  const H = RS.flatMap((r) => r.h);
+  const nR = RS.length;
+  const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
+  const cnt = (a, f) => a.filter(f).length;
+  const div = (a, b) => b ? a / b : null;
+  const avgOf = (a, f) => a.length ? sum(a, f) / a.length : null;
+  const W = (f) => H.filter(f);
+  const allAvg = avgOf(H, (h) => h.score);
+  const B = {};
+  // パッティングデータ
+  const nonOn = W((h) => !h.on), onH = W((h) => h.on);
+  B.putting = { rows: ['パット数（1R平均）','1H当たりのPT数','1パット率','3パット率（3以上）','パーオン時＝平均PT数','非パーオン時＝平均PT数','寄せワン率'], cols: ['値'],
+    fmt: ['f1','f2','p','p','f2','f2','p'],
+    v: [[div(sum(H, (h) => h.putts), nR)], [avgOf(RS, (r) => avgOf(r.h, (h) => h.putts))], [div(cnt(H, (h) => h.putts === 1), H.length)], [div(cnt(H, (h) => h.putts >= 3), H.length)],
+      [div(sum(onH, (h) => h.putts), onH.length)], [div(sum(nonOn, (h) => h.putts), nonOn.length)], [div(cnt(nonOn, (h) => h.score <= h.par && h.putts <= 1), nonOn.length)]] };
+  // 平均ストローク
+  const pAvg = (p) => { const P = W((h) => h.par === p); return avgOf(P, (h) => h.score); };
+  const p3 = pAvg(3), p4 = pAvg(4), p5 = pAvg(5);
+  const c3 = p3 == null ? null : (p3 - 3) * 4, c4 = p4 == null ? null : (p4 - 4) * 10, c5 = p5 == null ? null : (p5 - 5) * 4;
+  B.stroke = { rows: ['全体平均（1R）','PAR3平均','PAR4平均','PAR5平均','18ホール換算 PAR3（×4H）','18ホール換算 PAR4（×10H）','18ホール換算 PAR5（×4H）','18ホール換算 全体'], cols: ['値'],
+    fmt: ['f2','f3','f3','f3','d3','d3','d3','d3'],
+    v: [[avgOf(RS, (r) => sum(r.h, (h) => h.score))], [p3], [p4], [p5], [c3], [c4], [c5], [(c3 == null || c4 == null || c5 == null) ? null : c3 + c4 + c5]] };
+  // 各スコア獲得率（列=PAR3/4/5）
+  const rateP = (p, f) => { const P = W((h) => h.par === p); return div(cnt(P, f), P.length); };
+  B.scoreRates = { rows: ['バーディー率','パー率','ボギー率','ダボ以上率'], cols: ['PAR3','PAR4','PAR5'], fmt: ['p','p','p','p'],
+    v: [[3,4,5].map((p) => rateP(p, (h) => h.score === p - 1)), [3,4,5].map((p) => rateP(p, (h) => h.score === p)), [3,4,5].map((p) => rateP(p, (h) => h.score === p + 1)),
+      [3,4,5].map((p) => rateP(p, (h) => h.score >= (p === 3 && !fix ? 4 : p + 2)))] };
+  // Fwキープ率
+  const F = W((h) => h.fw);
+  B.fw = { rows: ['Fwキープ','左方向(L)','右方向(R)','OB or PN'], cols: ['割合'], fmt: ['p','p','p','p'], v: ['C','L','R','OBorPN'].map((k) => [div(cnt(F, (h) => h.fw === k), F.length)]) };
+  // パーオン率＆外す方向
+  const MO = W((h) => h.missV);
+  const DIR = [['右手前','short','right'],['真ん中手前','short','center'],['左手前','short','left'],['センター右','just','right'],['センター左','just','left'],['右奥','over','right'],['真ん中奥','over','center'],['左奥','over','left']];
+  B.gir = { rows: ['パーオン率'].concat(DIR.map((d) => d[0])), cols: ['割合'], fmt: Array(9).fill('p'),
+    v: [[div(onH.length, H.length)]].concat(DIR.map(([, v, z]) => [div(cnt(MO, (h) => h.missV === v && h.missH === z), MO.length)])) };
+  B.girGrid = { n: MO.length, grid: [['over','奥'],['just','センター'],['short','手前']].map(([v, l]) => ({ l, c: ['left','center','right'].map((z) => (v === 'just' && z === 'center') ? null : div(cnt(MO, (h) => h.missV === v && h.missH === z), MO.length)) })) };
+  // 使用頻度
+  const UC = [['DR','DR'],['4W','4W'],['4U','4U'],['4i','4i'],['5i','5i'],['6i','6i'],['7i','7i'],['8i','8i'],['9i','9i'],['PW','PW'],['AW','AW'],['SW','SW'],['LW','LW'],['Putter','PT']];
+  B.clubUse = { rows: UC.map((c) => c[0]), cols: ['１打目','２打目','３打目'], fmt: Array(14).fill('n'),
+    v: UC.map(([l, c]) => [l === 'Putter' ? undefined : cnt(H, (h) => h.teeClub === c), l === 'DR' ? undefined : cnt(H, (h) => h.s2.club === c), l === 'DR' ? undefined : cnt(H, (h) => h.s3.club === c)]) };
+  // 距離別×ホール結果
+  const SY = fix ? [['〇',(h) => h.AW <= -1],['ー',(h) => h.E === 'ー'],['△',(h) => h.E === '△'],['▲',(h) => h.E === '▲'],['▢',(h) => h.AW >= 3]] : [['〇',(h) => h.E === '〇'],['ー',(h) => h.E === 'ー'],['△',(h) => h.E === '△'],['▲',(h) => h.E === '▲'],['▢',(h) => h.E === '▢']];
+  B.holeResult = { rows: HZ, cols: ['-1以下','0','＋1','＋2','＋3(以上)'], fmt: Array(12).fill('n'), v: HZ.map((z) => SY.map(([, f]) => cnt(H, (h) => h.AV === z && f(h)))) };
+  // 機会×グリーンオン数(率)
+  B.zoneOn = { rows: ZS, cols: ['機会','2打目ON数','2打目ON率','機会','3打目ON数','3打目ON率'], colfmt: ['n','n','p','n','n','p'],
+    v: ZS.map((z) => { const a = cnt(H, (h) => h.R === z), b = cnt(H, (h) => h.R === z && h.M), c = cnt(H, (h) => h.X === z), d = cnt(H, (h) => h.X === z && h.N); return [a, b, div(b, a), c, d, div(d, c)]; }) };
+  // 距離別×平均打数
+  B.zoneStrokes = { rows: ZS, cols: ['2打目','3打目'], colfmt: ['f3','f3'],
+    v: ZS.map((z) => { const A = W((h) => h.R === z), X3 = fix ? W((h) => h.X === z) : A; return [A.length ? avgOf(A, (h) => h.score) - 1 : null, X3.length ? avgOf(X3, (h) => h.score) - 2 : null]; }) };
+  // 距離別×1stパット距離
+  const avgAI = (f) => { const A = W((h) => f(h)); const s = sum(A, (h) => h.AI || 0); return A.length ? s / A.length : null; };
+  B.zonePutt = { rows: ZS, cols: ['2打目','3打目'], colfmt: ['m','m'], v: ZS.map((z) => [avgAI((h) => h.R === z && h.M), avgAI((h) => h.X === z && h.N)]) };
+  // 距離別×平均スコア
+  B.holeZoneScore = { rows: HZ, cols: ['スコア','平均対PAR'], colfmt: ['f3','d3'], v: HZ.map((z) => { const A = W((h) => h.AV === z); return [avgOf(A, (h) => h.score), avgOf(A, (h) => h.AW)]; }) };
+  // 番手別×ショット成功率(2打目)
+  const CL = ['4W','4U','4i','5i','6i','7i','8i','9i','PW','AW','SW','LW'];
+  const sr = (c, t, ok) => { const A = W((h) => h.s2.club === c && h.s2.type === t); return div(cnt(A, (h) => h.s2.typeResult === ok), A.length); };
+  B.clubSuccess = { rows: CL, cols: ['Full shot','Ctrl shot','Trbl shot','Total'], colfmt: ['p','p','p','p'],
+    v: CL.map((c) => { const A = W((h) => h.s2.club === c); return [sr(c, 'full shot', 'full成功_On'), sr(c, 'ctrl shot', 'ctrl成功orGto30yd以内'), sr(c, 'trbl shot', 'trbl成功_脱出'), div(cnt(A, (h) => (h.s2.typeResult || '').includes('成功')), A.length)]; }) };
+  B.clubPutt = { rows: CL, cols: ['2打目','3打目'], colfmt: ['m','m'], v: CL.map((c) => [avgAI((h) => h.s2.club === c && h.M), avgAI((h) => h.s3.club === c && h.N)]) };
+  // ライ状況
+  const LI = ['Fw','Rh','Bk'];
+  B.lieOn = { rows: ['機会(2打)','2打目ON率','機会(3打)','3打目ON率'], cols: ['Fw','ラフ','バンカー'], fmt: ['n','p','n','p'],
+    v: [LI.map((k) => cnt(H, (h) => h.AR === k)), LI.map((k) => div(cnt(H, (h) => h.AR === k && h.M), cnt(H, (h) => h.AR === k))), LI.map((k) => cnt(H, (h) => h.AS === k)), LI.map((k) => div(cnt(H, (h) => h.AS === k && h.N), cnt(H, (h) => h.AS === k)))] };
+  const m2 = LI.map((k) => { const A = W((h) => h.AR === k && !h.M); return A.length ? avgOf(A, (h) => h.score) - 1 : null; });
+  const m3 = LI.map((k) => { const A = W((h) => h.AS === k && !h.N); return A.length ? avgOf(A, (h) => h.score) - 2 : null; });
+  const df = (x) => x == null || allAvg == null ? null : x - allAvg;
+  B.lieMiss = { rows: ['2打目ミス','平均比','3打目ミス','平均比'], cols: ['Fw','ラフ','バンカー'], fmt: ['f3','d3','f3','d3'], v: [m2, m2.map(df), m3, m3.map((x) => x == null ? null : (fix ? df(x) : df(x + 1)))] };
+  const a2 = LI.map((k) => avgOf(W((h) => h.AR === k), (h) => h.score)), a3 = LI.map((k) => avgOf(W((h) => h.AS === k), (h) => h.score));
+  B.lieContrib = { rows: ['2打目平均','全体平均','貢献度','3打目平均','全体平均','貢献度'], cols: ['Fw','ラフ','バンカー'], fmt: ['f3','f3','d3','f3','f3','d3'],
+    v: [a2, LI.map(() => allAvg), a2.map(df), a3, LI.map(() => allAvg), a3.map(df)] };
+  B.liePutt = { rows: ['機会(2打)','2打目(m)','機会(3打)','3打目(m)'], cols: ['Fw','ラフ','バンカー'], fmt: ['n','m','n','m'],
+    v: [LI.map((k) => cnt(H, (h) => h.AR === k && h.M)), LI.map((k) => avgAI((h) => h.AR === k && h.M)), LI.map((k) => cnt(H, (h) => h.AS === k && h.N)), LI.map((k) => avgAI((h) => h.AS === k && h.N))] };
+  // アプローチ
+  const Z5 = ZS.slice(0, 5);
+  const ap = (zk, ok, bugDen) => {
+    const base = (z) => W((h) => h[zk] === z && !h.on && h[ok]);
+    return [Z5.map((z) => avgAI((h) => h[zk] === z && !h.on && h[ok])),
+      Z5.map((z) => div(cnt(base(z), (h) => h.AI != null && h.AI <= 2.5), base(z).length)),
+      Z5.map((z, i) => div(cnt(base(z), (h) => h.AI != null && h.AI > 5), (bugDen && !fix && i >= 2) ? base(Z5[0]).length : base(z).length)),
+      Z5.map((z) => div(cnt(base(z), (h) => h.putts === 1), base(z).length))];
+  };
+  B.approach2 = { rows: ['平均距離','2.5m以内','5m以上','寄せワン'], cols: Z5, fmt: ['m','p','p','p'], v: ap('R', 'M', false) };
+  B.approach3 = { rows: ['平均距離','2.5m以内','5m以上','寄せワン'], cols: Z5, fmt: ['m','p','p','p'], v: ap('X', 'N', true) };
+  const BIN = PZ.slice(0, 20);
+  const bins = (zk, ok) => BIN.map((b, i) => Z5.map((z) => cnt(H, (h) => h[zk] === z && !h.on && h[ok] && h.AI != null && h.AI > (i === 0 ? -Infinity : PE[i - 1]) && h.AI <= PE[i])));
+  B.apBins2 = { rows: BIN, cols: Z5, fmt: Array(20).fill('n'), v: bins('R', 'M') };
+  B.apBins3 = { rows: BIN, cols: Z5, fmt: Array(20).fill('n'), v: bins('X', 'N') };
+  // 4・5打目（追加：シート未定義。2・3打目と同じ計算式を適用）
+  B.zoneOn45 = { rows: ZS, cols: ['機会','4打目ON数','4打目ON率','機会','5打目ON数','5打目ON率'], colfmt: ['n','n','p','n','n','p'],
+    v: ZS.map((z) => { const a = cnt(H, (h) => h.AA === z), b = cnt(H, (h) => h.AA === z && h.O4), c = cnt(H, (h) => h.AE === z), d = cnt(H, (h) => h.AE === z && h.O5); return [a, b, div(b, a), c, d, div(d, c)]; }) };
+  B.zoneStrokes45 = { rows: ZS, cols: ['4打目','5打目'], colfmt: ['f3','f3'],
+    v: ZS.map((z) => { const A = W((h) => h.AA === z), C5 = W((h) => h.AE === z); return [A.length ? avgOf(A, (h) => h.score) - 3 : null, C5.length ? avgOf(C5, (h) => h.score) - 4 : null]; }) };
+  B.zonePutt45 = { rows: ZS, cols: ['4打目','5打目'], colfmt: ['m','m'], v: ZS.map((z) => [avgAI((h) => h.AA === z && h.O4), avgAI((h) => h.AE === z && h.O5)]) };
+  B.approach4 = { rows: ['平均距離','2.5m以内','5m以上','寄せワン'], cols: Z5, fmt: ['m','p','p','p'], v: ap('AA', 'O4', false) };
+  B.approach5 = { rows: ['平均距離','2.5m以内','5m以上','寄せワン'], cols: Z5, fmt: ['m','p','p','p'], v: ap('AE', 'O5', false) };
+  B.lieOn45 = { rows: ['機会(4打)','4打目ON率','機会(5打)','5打目ON率'], cols: ['Fw','ラフ','バンカー'], fmt: ['n','p','n','p'],
+    v: [LI.map((k) => cnt(H, (h) => h.AT === k)), LI.map((k) => div(cnt(H, (h) => h.AT === k && h.O4), cnt(H, (h) => h.AT === k))), LI.map((k) => cnt(H, (h) => h.AD === k)), LI.map((k) => div(cnt(H, (h) => h.AD === k && h.O5), cnt(H, (h) => h.AD === k)))] };
+  B.shotCount45 = { n4: cnt(H, (h) => h.s4.dist != null || h.s4.club || h.s4.result), n5: cnt(H, (h) => h.s5.dist != null || h.s5.club || h.s5.result) };
+  // バンカーからの平均打数
+  const bkBase = [3,4,5].map((p) => avgOf(W((h) => h.par === p && h.AR !== 'Bk' && h.AS !== 'Bk' && h.AT !== 'Bk'), (h) => h.score));
+  const bk = (key, p) => avgOf(W((h) => h[key] === 'Bk' && h.par === p), (h) => h.score);
+  const b1 = [3,4,5].map((p) => bk('AR', p)), b2 = [3,4,5].map((p) => p === 3 ? undefined : bk('AS', p)), b3 = [3,4,5].map((p) => p === 3 ? undefined : bk('AT', p));
+  const dd = (a) => a.map((x, i) => x == null ? x : (bkBase[i] == null ? null : x - bkBase[i]));
+  B.bunker = { rows: ['全体平均（バンカーなし）','1打目がバンカー','2打目がバンカー','3打目がバンカー','差(1打目)','差(2打目)','差(3打目)'], cols: ['PAR3','PAR4','PAR5'], fmt: ['f3','f3','f3','f3','d3','d3','d3'],
+    v: [bkBase, b1, b2, b3, dd(b1), dd(b2), dd(b3)] };
+  // パッティング
+  const ajDen = fix ? cnt(H, (h) => h.AJ != null) : H.length;
+  B.puttChance = { rows: PZ, cols: ['1st PT','1st PT(％)','2nd PT','3rd PT'], colfmt: ['n','p','n','n'],
+    v: PZ.map((z) => { const a = cnt(H, (h) => h.AJ === z); return [a, div(a, ajDen), cnt(H, (h) => h.AO === z), cnt(H, (h) => h.AQ === z)]; }) };
+  B.puttRate = { rows: PZ, cols: ['1st PT率','2nd PT率','3rd PT率','平均PT数'], colfmt: ['p','p','p','f2'],
+    v: PZ.map((z) => { const A = W((h) => h.AJ === z); return [div(cnt(A, (h) => h.putts === 1), A.length), div(cnt(A, (h) => h.putts === 2), A.length), div(cnt(A, (h) => h.putts === 3), A.length), avgOf(A, (h) => h.putts)]; }) };
+  const COMB = []; ['平ら','上り','下り'].forEach((s) => ['真っすぐ','スライス','フック'].forEach((b) => COMB.push([s, b])));
+  B.line9 = { rows: COMB.map(([s, b]) => s + '×' + b), cols: ['ショート','オーバー','ジャスト'], colfmt: ['p','p','p'],
+    v: COMB.map(([s, b]) => { const A = W((h) => h.pt1.slope === s && h.pt1.break === b); return ['short','over','just'].map((r) => div(cnt(A, (h) => h.pt1.result === r), A.length)); }) };
+  B.linePutts = { rows: COMB.map(([s, b]) => s + '×' + b), cols: ['１パット','２パット','３パット'], colfmt: ['p','p','p'],
+    v: COMB.map(([s, b]) => { const A = W((h) => h.pt1.slope === s && h.pt1.break === b); const A3 = (!fix && s === '上り' && b === 'スライス') ? W((h) => h.pt1.slope === '上り' && h.pt1.break === '真っすぐ') : A; return [div(cnt(A, (h) => h.putts === 1), A.length), div(cnt(A, (h) => h.putts === 2), A.length), div(cnt(A3, (h) => h.putts >= 3), A3.length)]; }) };
+  const LD = [['上り','slope'],['下り','slope'],['平ら','slope'],['スライス','break'],['フック','break'],['真っすぐ','break']];
+  B.lineData = { rows: LD.map((x) => x[0]), cols: ['1パット率','ショート率','オーバー率','ジャスト率'], colfmt: ['p','p','p','p'],
+    v: LD.map(([v, k]) => { const A = W((h) => h.pt1[k] === v); return [div(cnt(A, (h) => h.putts === 1), A.length)].concat(['short','over','just'].map((r) => div(cnt(A, (h) => h.pt1.result === r), A.length))); }) };
+  // Fwキープとスコア
+  const fa = (p, fw, on) => avgOf(W((h) => h.par === p && (fw == null || ((h.fw === 'C') === fw)) && h.on === on), (h) => h.score);
+  const sub = (a, b) => (a == null || b == null) ? null : a - b;
+  const P45 = (f) => [undefined, f(4), f(5)];
+  const fwOn = (p) => fa(p, true, true), fwOff = (p) => fa(p, true, false), nfOn = (p) => fa(p, false, true), nfOff = (p) => fa(p, false, false);
+  B.fwScore = { rows: ['パーオン＝平均スコア','非パーオン＝平均スコア','Fw×パーオン＝平均スコア','Fw×非パーオン＝平均スコア','(Fw)非パーオン − パーオン時の差','非Fw×パーオン＝平均スコア','非Fw×非パーオン＝平均スコア','(非FW)非パーオン − パーオン時の差','パーオン×Fw＝平均スコア','パーオン×非Fw＝平均スコア','(パーオン)Fw − 非Fw＝スコア差','非パーオン×Fw＝平均スコア','非パーオン×非Fw＝平均スコア','(非パーオン)Fw − 非Fw＝スコア差'],
+    cols: ['PAR3','PAR4','PAR5'], fmt: ['f3','f3','f3','f3','d3','f3','f3','d3','f3','f3','d3','f3','f3','d3'],
+    v: [[fa(3, null, true), undefined, undefined], [fa(3, null, false), undefined, undefined], P45(fwOn), P45(fwOff), P45((p) => sub(fwOff(p), fwOn(p))), P45(nfOn), P45(nfOff), P45((p) => sub(nfOff(p), nfOn(p))),
+      P45(fwOn), P45(nfOn), P45((p) => fix ? sub(fwOn(p), nfOn(p)) : sub(nfOn(p), fwOn(p))), P45(fwOff), P45(nfOff), P45((p) => fix ? sub(fwOff(p), nfOff(p)) : sub(nfOff(p), fwOff(p)))] };
+  // ラウンドシート 結果まとめ（22〜25行）
+  const OUT = H.slice(0, 9), IN = H.slice(9, 18);
+  B.roundSum = { rows: ['距離','PAR','スコア','PT数'], cols: ['OUT','IN','TOTAL'], fmt: ['n','n','n','n'],
+    v: [(h) => h.yd, (h) => h.par, (h) => h.score, (h) => h.putts].map((f) => [sum(OUT, f), sum(IN, f), sum(H, f)]) };
+  const oN = cnt(H, (h) => h.missV), pN = cnt(H, (h) => h.missH), amN = cnt(H, (h) => h.pt1.result);
+  B.roundRates = { rows: ['Fwキープ（C／L／R／OB・PN）','パーオン ON／非ON','2nd ON／3rd ON','外した縦 手前／奥／センター','外した横 左／右／中央','1stパット ショート／オーバー／ジャスト','対PAR ／ 1Hあたりパット'],
+    cols: ['①','②','③','④'], fmt: ['p','p','p','p','p','p','x'],
+    v: [['C','L','R','OBorPN'].map((k) => div(cnt(F, (h) => h.fw === k), F.length)),
+      [div(onH.length, H.length), div(nonOn.length, H.length), undefined, undefined],
+      [div(cnt(H, (h) => h.M), H.length), div(cnt(H, (h) => h.N), H.length), undefined, undefined],
+      ['short','over','just'].map((k) => div(cnt(H, (h) => h.missV === k), oN)).concat([undefined]),
+      ['left','right','center'].map((k) => div(cnt(H, (h) => h.missH === k), pN)).concat([undefined]),
+      ['short','over','just'].map((k) => div(cnt(H, (h) => h.pt1.result === k), amN)).concat([undefined]),
+      [sum(H, (h) => h.AW), div(sum(H, (h) => h.putts), H.length), undefined, undefined]] };
+  return { R, H, nR, B };
+}
+
+
+  build(RAW, sel, tab, fix, vmode, setSel, setTab, setFix, setVmode) {
+  const E = this.engine(RAW, sel, fix);
+  const { R, H, nR, B } = E;
+  const NUMF = "'Barlow Condensed', sans-serif", TXTF = "'Zen Kaku Gothic New', sans-serif";
+  const md = (d) => { const p = d.split('-'); return Number(p[1]) + '/' + Number(p[2]); };
+  const F = {
+    n: (x) => String(x), p: (x) => (x * 100).toFixed(1) + '%', f1: (x) => x.toFixed(1), f2: (x) => x.toFixed(2), f3: (x) => x.toFixed(3),
+    m: (x) => x.toFixed(2) + 'm', d3: (x) => (x > 0 ? '+' : '') + x.toFixed(3), x: (x) => (Number.isInteger(x) ? (x > 0 ? '+' : '') + x : x.toFixed(2))
+  };
+  const fmtv = (x, f) => x === undefined ? '／' : (x === null || Number.isNaN(x)) ? '—' : F[f](x);
+  const cell = (t, o) => ({ t, al: (o && o.al) || 'right', fw: (o && o.b) ? '700' : '500', bg: (o && o.bg) || 'transparent', fg: (o && o.fg) || (t === '—' || t === '／' ? '#9AA39D' : '#17211B'), ff: (o && o.ff) || NUMF, fs: (o && o.fs) || '15px' });
+  const lab = (t, o) => cell(t, { al: 'left', ff: TXTF, fs: '13px', ...(o || {}) });
+  const heatOf = (x, mx) => { if (!x || !mx) return {}; const a = Math.min(1, x / mx); return { bg: 'rgba(29,90,58,' + (0.08 + a * 0.62).toFixed(2) + ')', fg: a > 0.6 ? '#FFFFFF' : '#17211B' }; };
+  const PAL = { s1: '#1D5A3A', s2: '#7FB394', neg: '#2B5B87', pos: '#B4541A' };
+  const num = (x) => typeof x === 'number' && !Number.isNaN(x);
+  const barsC = (labels, series, o) => {
+    o = o || {};
+    const sc = series.map((se) => { const vals = se.values.filter(num); const mx = se.max != null ? se.max : Math.max(0.0001, ...vals.map((v) => Math.abs(v - (se.base || 0)))); return { ...se, mx }; });
+    const rows = labels.map((lb, i) => ({ label: lb, bars: sc.map((se) => { const x = se.values[i]; if (!num(x)) return { w: '0%', c: 'transparent', t: '—', tc: '#9AA39D', ok: false, val: null };
+      const base = se.base || 0; const ratio = Math.max(0, Math.min(1, Math.abs(x - base) / ((se.max != null ? se.max - base : se.mx) || 1)));
+      return { w: (ratio * 100).toFixed(1) + '%', c: se.signed ? (x < 0 ? PAL.neg : PAL.pos) : (se.color || PAL.s1), t: F[se.fmt](x), tc: '#17211B', ok: true, val: x }; }) }))
+      .filter((r) => !o.skipEmpty || r.bars.some((b) => b.ok && (!o.skipZero || b.val !== 0)));
+    return { kind: 'bars', rows, legend: series.length > 1 || o.legend ? series.map((se) => ({ l: se.name + (se.signed ? '（青＝良い／橙＝悪い）' : ''), c: se.signed ? PAL.pos : (se.color || PAL.s1) })) : [], lw: o.lw || '110px' };
+  };
+  const stackC = (labels, segs, o) => {
+    o = o || {};
+    const rows = labels.map((lb, i) => { const vals = segs.map((g) => num(g.values[i]) ? g.values[i] : 0); const tot = vals.reduce((a, b) => a + b, 0);
+      return { label: lb, n: o.nOf ? o.nOf(i) : '', empty: tot === 0, segs: segs.map((g, j) => ({ w: tot ? (vals[j] / tot * 100).toFixed(1) + '%' : '0%', c: g.color, title: g.name + ' ' + (tot ? Math.round(vals[j] / tot * 100) + '%' : '') })) }; })
+      .filter((r) => !(o.skipEmpty && r.empty));
+    return { kind: 'stack', rows, legend: segs.map((g) => ({ l: g.name, c: g.color })), lw: o.lw || '110px' };
+  };
+  const col = (b, j) => b.v.map((r) => r[j]);
+  const rowv = (b, i) => b.v[i];
+  const card = (title, ref, b, o) => {
+    o = o || {};
+    const mx = o.heat ? Math.max(1, ...b.v.flat().filter((x) => typeof x === 'number')) : 0;
+    const rows = b.v.map((row, i) => {
+      if (o.skipEmpty && row.every((x) => x === null || x === 0 || x === undefined)) return null;
+      return [lab(b.rows[i], { b: o.boldRows && o.boldRows.includes(i) })].concat(row.map((x, j) => {
+        const f = b.colfmt ? b.colfmt[j] : b.fmt[i];
+        return cell(fmtv(x, f), o.heat && typeof x === 'number' ? heatOf(x, mx) : {});
+      }));
+    }).filter(Boolean);
+    const ch = (vmode === 'chart' && o.chart) ? o.chart : null;
+    const note = o.note || '';
+    return { title, ref: ref ? 'シート：' + ref : '', note, hasNote: !!note, noteBg: o.add ? '#E7EEF5' : '#FBEFE6', noteFg: o.add ? '#1F3F5E' : '#6B3410',
+      head: [{ t: o.corner || '', al: 'left' }].concat(b.cols.map((c) => ({ t: c, al: 'right' }))), rows: rows.map((cells) => ({ cells })),
+      cols: (o.first || '150px') + ' repeat(' + b.cols.length + ', minmax(64px, 1fr))', flex: o.full ? '1 1 100%' : (o.narrow ? '1 1 300px' : '1 1 460px'), minw: (o.minw || 0) + 'px',
+      showTable: !ch, isBars: !!ch && ch.kind === 'bars', isStack: !!ch && ch.kind === 'stack', crows: ch ? ch.rows : [], legend: ch ? ch.legend : [], hasLegend: !!ch && ch.legend.length > 0, lw: ch ? ch.lw : '110px' };
+  };
+  const raw = (title, ref, head, rows, cols, o) => ({ title, ref: ref ? 'シート：' + ref : '', note: (o && o.note) || '', hasNote: !!(o && o.note), noteBg: '#FBEFE6', noteFg: '#6B3410', showTable: !(o && o.chart && vmode === 'chart'), isBars: !!(o && o.chart && vmode === 'chart'), isStack: false, crows: (o && o.chart && vmode === 'chart') ? o.chart.rows : [], legend: (o && o.chart && vmode === 'chart') ? o.chart.legend : [], hasLegend: !!(o && o.chart && vmode === 'chart' && o.chart.legend.length), lw: (o && o.chart) ? o.chart.lw : '110px', head: head.map((h, i) => ({ t: h, al: i === 0 ? 'left' : 'right' })), rows: rows.map((cells) => ({ cells })), cols, flex: (o && o.full) ? '1 1 100%' : '1 1 460px', minw: ((o && o.minw) || 0) + 'px' });
+  const NOTE = fix ? {
+    zoneStrokes: '修正：3打目の列は、シートでは2打目の残り距離で分類されていたため、3打目の残り距離で集計しています。',
+    lieMiss: '修正：3打目ミスの「平均比」は、シートでは −1 で計算されていたため、3打目ミスの値（−2）にそろえています。',
+    approach3: '修正：「5m以上」の30-50yd・50-70yd・70-90ydは、シートでは分母が0-15ydになっていたため直しています。',
+    putt: '修正：パット0（チップイン）のホールが「0.5m以内」に入っていたため除外しています。',
+    linePutts: '修正：上り×スライスの3パット率は、シートでは上り×真っすぐを参照していたため直しています。',
+    scoreRates: '修正：PAR3のダボ以上率は、シートでは4打以上（ボギーを含む）で数えていたため、5打以上で集計しています。',
+    fwScore: '修正：（パーオン）（非パーオン）の「Fw − 非Fw」は、シートでは 非Fw − Fw で計算されていたため、ラベルどおりにしています。',
+    holeResult: '修正：「−1以下」にイーグル以下、「＋3(以上)」に＋4以上も含めています（シートでは〇・▢のみ）。'
+  } : {};
+  const secs = [];
+  const NOTE45 = '追加：コーチのご要望（4・5打目も分析の対象に）を受けて、2・3打目と同じ計算式を当てはめた表です（シートには無い表のため要確認）。このデータでは4打目 ' + B.shotCount45.n4 + '件・5打目 ' + B.shotCount45.n5 + '件。';
+  const ZSL = (b) => b.rows.map((z, i) => z + '（' + ((b.v[i][0] || 0) + (b.v[i][3] || 0)) + '回）');
+  const fwH = H.filter((h) => h.fw);
+  const kpis = [
+    ['平均スコア', B.stroke.v[0][0], 'f1'], ['平均パット', B.putting.v[0][0], 'f1'], ['パーオン率', B.gir.v[0][0], 'p'], ['Fwキープ率', B.fw.v[0][0], 'p'],
+    ['寄せワン率', B.putting.v[6][0], 'p'], ['1パット率', B.putting.v[2][0], 'p'], ['3パット率', B.putting.v[3][0], 'p'], ['18H換算 対PAR', B.stroke.v[7][0], 'd3']
+  ].map(([label, v, f]) => ({ label, value: fmtv(v, f) }));
+  if (tab === 'sum') {
+    secs.push(raw('ラウンド推移（スコア・パット数）', '管理／分析⑵', ['日付','ゴルフ場','スコア','OUT','IN','パット','パーオン率','Fwキープ率'],
+      R.map((r, i) => { const hi = sel === i ? { bg: '#E4EEE7' } : {}; const f = r.h.filter((h) => h.fw); const s = (fn) => r.h.reduce((a, h) => a + fn(h), 0);
+        return [lab(md(r.d), hi), lab(r.c, hi), cell(String(s((h) => h.score)), { b: true, ...hi }), cell(String(r.h.slice(0, 9).reduce((a, h) => a + h.score, 0)), hi), cell(String(r.h.slice(9).reduce((a, h) => a + h.score, 0)), hi), cell(String(s((h) => h.putts)), hi), cell(F.p(r.h.filter((h) => h.on).length / 18), hi), cell(F.p(f.filter((h) => h.fw === 'C').length / f.length), hi)]; }),
+      '60px minmax(150px, 2fr) repeat(6, minmax(64px, 1fr))', { full: true, minw: 680, chart: barsC(R.map((r) => md(r.d) + ' ' + r.c), [{ name: 'スコア（60〜90）', values: R.map((r) => r.h.reduce((a, h) => a + h.score, 0)), base: 60, max: 90, fmt: 'n' }, { name: 'パット数', values: R.map((r) => r.h.reduce((a, h) => a + h.putts, 0)), base: 0, max: 40, fmt: 'n', color: PAL.s2 }], { lw: '210px', legend: true }) }));
+    secs.push(card('パッティングデータ', '分析 A2', B.putting, { narrow: true, first: 'minmax(170px, 2fr)' }));
+    secs.push(card('平均ストローク／18ホール換算', '分析 E2', B.stroke, { narrow: true, first: 'minmax(190px, 2fr)', boldRows: [7] }));
+    secs.push(card('各スコア獲得率', '分析 A11', B.scoreRates, { narrow: true, note: NOTE.scoreRates, chart: stackC(['PAR3','PAR4','PAR5'], [['バーディー','#2B5B87'],['パー','#1D5A3A'],['ボギー','#E0A36E'],['ダボ以上','#B4541A']].map(([n, c], i) => ({ name: n, color: c, values: rowv(B.scoreRates, i) })), { lw: '60px' }) }));
+    secs.push(card('Fwキープ率', '分析 E14', B.fw, { narrow: true, chart: stackC(['ティーショット'], [['左(L)','#7FA8C9',1],['Fwキープ','#1D5A3A',0],['右(R)','#E0A36E',2],['OB/PN','#B4541A',3]].map(([n, c, i]) => ({ name: n, color: c, values: [B.fw.v[i][0]] })), { lw: '100px', nOf: () => fwH.length + '回' }) }));
+    secs.push(card('パーオン率＆外す方向（傾向）', '分析 E20／分析⑵', B.gir, { narrow: true, boldRows: [0] }));
+    const g = B.girGrid; const gm = Math.max(0.01, ...g.grid.flatMap((r) => r.c.filter((x) => x != null)));
+    secs.push(raw('外す方向（グリーン図）', '分析 E23〜E30 を配置', ['', '左', '中央', '右'],
+      g.grid.map((r) => [lab(r.l, { b: true })].concat(r.c.map((x) => x == null ? cell('グリーン', { fg: '#5A635D', al: 'center', ff: TXTF, fs: '12px' }) : cell(F.p(x), { al: 'center', ...heatOf(x, gm) })))),
+      '80px repeat(3, minmax(70px, 1fr))', { minw: 320 }));
+    if (sel !== 'all') {
+      secs.push(card('結果まとめ（OUT／IN／TOTAL）', 'ラウンドシート 22〜25行', B.roundSum, { narrow: true }));
+      secs.push(card('結果まとめの比率', 'ラウンドシート 22〜25行', B.roundRates, { first: 'minmax(220px, 2fr)', minw: 520 }));
+    }
+  }
+  if (tab === 'dist') {
+    secs.push(card('距離別×ホール結果', '分析 I2', B.holeResult, { heat: true, corner: 'ホール距離', note: NOTE.holeResult, chart: stackC(B.holeResult.rows, [['-1以下','#2B5B87'],['0','#1D5A3A'],['+1','#E0A36E'],['+2','#B4541A'],['+3以上','#6E2F0C']].map(([n, c], j) => ({ name: n, color: c, values: col(B.holeResult, j) })), { skipEmpty: true, lw: '96px', nOf: (i) => B.holeResult.v[i].reduce((a, b) => a + b, 0) + 'H' }) }));
+    secs.push(card('距離別×平均スコア', '分析 H49', B.holeZoneScore, { corner: 'ホール距離', narrow: true, skipEmpty: true, chart: barsC(B.holeZoneScore.rows, [{ name: '平均対PAR', values: col(B.holeZoneScore, 1), signed: true, fmt: 'd3' }], { skipEmpty: true, lw: '96px', legend: true }) }));
+    secs.push(card('機会×グリーンオン数(率)', '分析 H17', B.zoneOn, { corner: '残り距離', full: true, minw: 640, chart: barsC(ZSL(B.zoneOn), [{ name: '2打目ON率', values: col(B.zoneOn, 2), max: 1, fmt: 'p' }, { name: '3打目ON率', values: col(B.zoneOn, 5), max: 1, fmt: 'p', color: PAL.s2 }], { skipEmpty: true, lw: '150px' }) }));
+    secs.push(card('距離別×平均打数', '分析 I33', B.zoneStrokes, { corner: '残り距離', note: NOTE.zoneStrokes, chart: barsC(B.zoneStrokes.rows, [{ name: '2打目から', values: col(B.zoneStrokes, 0), fmt: 'f3' }, { name: '3打目から', values: col(B.zoneStrokes, 1), fmt: 'f3', color: PAL.s2 }], { skipEmpty: true, lw: '96px' }) }));
+    secs.push(card('距離別×1stパット距離', '分析 M33', B.zonePutt, { corner: '残り距離', chart: barsC(B.zonePutt.rows, [{ name: '2打目ON', values: col(B.zonePutt, 0), fmt: 'm' }, { name: '3打目ON', values: col(B.zonePutt, 1), fmt: 'm', color: PAL.s2 }], { skipEmpty: true, lw: '96px' }) }));
+    secs.push(card('機会×グリーンオン数(率)（4・5打目）', '', B.zoneOn45, { corner: '残り距離', full: true, minw: 640, add: true, note: NOTE45, chart: barsC(ZSL(B.zoneOn45), [{ name: '4打目ON率', values: col(B.zoneOn45, 2), max: 1, fmt: 'p' }, { name: '5打目ON率', values: col(B.zoneOn45, 5), max: 1, fmt: 'p', color: PAL.s2 }], { skipEmpty: true, lw: '150px' }) }));
+    secs.push(card('距離別×平均打数（4・5打目）', '', B.zoneStrokes45, { corner: '残り距離', add: true, note: NOTE45, chart: barsC(B.zoneStrokes45.rows, [{ name: '4打目から', values: col(B.zoneStrokes45, 0), fmt: 'f3' }, { name: '5打目から', values: col(B.zoneStrokes45, 1), fmt: 'f3', color: PAL.s2 }], { skipEmpty: true, lw: '96px' }) }));
+    secs.push(card('距離別×1stパット距離（4・5打目）', '', B.zonePutt45, { corner: '残り距離', add: true, note: NOTE45, chart: barsC(B.zonePutt45.rows, [{ name: '4打目ON', values: col(B.zonePutt45, 0), fmt: 'm' }, { name: '5打目ON', values: col(B.zonePutt45, 1), fmt: 'm', color: PAL.s2 }], { skipEmpty: true, lw: '96px' }) }));
+  }
+  if (tab === 'club') {
+    secs.push(card('番手別×ショット成功率(2打目)', '分析 Q2', B.clubSuccess, { corner: '使用クラブ', first: '90px', chart: barsC(B.clubSuccess.rows, [{ name: 'Total', values: col(B.clubSuccess, 3), max: 1, fmt: 'p' }], { skipEmpty: true, lw: '60px', legend: true }) }));
+    secs.push(card('番手別×1stパット距離(m)', '分析 P17', B.clubPutt, { corner: '使用クラブ', first: '90px', narrow: true, chart: barsC(B.clubPutt.rows, [{ name: '2打目ON', values: col(B.clubPutt, 0), fmt: 'm' }, { name: '3打目ON', values: col(B.clubPutt, 1), fmt: 'm', color: PAL.s2 }], { skipEmpty: true, lw: '60px' }) }));
+    secs.push(card('使用頻度', '分析 A29', B.clubUse, { corner: 'クラブ', first: '90px', narrow: true, chart: stackC(B.clubUse.rows, [['1打目','#1D5A3A'],['2打目','#6FA486'],['3打目','#C9DDCF']].map(([n, c], j) => ({ name: n, color: c, values: col(B.clubUse, j) })), { skipEmpty: true, lw: '60px', nOf: (i) => B.clubUse.v[i].reduce((a, b) => a + (b || 0), 0) + '回' }) }));
+  }
+  if (tab === 'lie') {
+    secs.push(card('機会×グリーンオン率', '分析 V2', B.lieOn, { narrow: true, chart: barsC(['Fw','ラフ','バンカー'], [{ name: '2打目ON率', values: rowv(B.lieOn, 1), max: 1, fmt: 'p' }, { name: '3打目ON率', values: rowv(B.lieOn, 3), max: 1, fmt: 'p', color: PAL.s2 }], { lw: '70px' }) }));
+    secs.push(card('ミス後の平均打数', '分析 V9', B.lieMiss, { narrow: true, note: NOTE.lieMiss, chart: barsC(['Fw（2打目）','ラフ（2打目）','バンカー（2打目）','Fw（3打目）','ラフ（3打目）','バンカー（3打目）'], [{ name: 'ミス後の平均比', values: rowv(B.lieMiss, 1).concat(rowv(B.lieMiss, 3)), signed: true, fmt: 'd3' }], { lw: '120px', legend: true }) }));
+    secs.push(card('スコア貢献度', '分析 V16', B.lieContrib, { narrow: true, chart: barsC(['Fw（2打目）','ラフ（2打目）','バンカー（2打目）','Fw（3打目）','ラフ（3打目）','バンカー（3打目）'], [{ name: 'スコア貢献度', values: rowv(B.lieContrib, 2).concat(rowv(B.lieContrib, 5)), signed: true, fmt: 'd3' }], { lw: '120px', legend: true }) }));
+    secs.push(card('平均1stパット距離', '分析 W25', B.liePutt, { narrow: true, chart: barsC(['Fw','ラフ','バンカー'], [{ name: '2打目ON時', values: rowv(B.liePutt, 1), fmt: 'm' }, { name: '3打目ON時', values: rowv(B.liePutt, 3), fmt: 'm', color: PAL.s2 }], { lw: '70px' }) }));
+    secs.push(card('機会×グリーンオン率（4・5打目）', '', B.lieOn45, { narrow: true, add: true, note: NOTE45, chart: barsC(['Fw','ラフ','バンカー'], [{ name: '4打目ON率', values: rowv(B.lieOn45, 1), max: 1, fmt: 'p' }, { name: '5打目ON率', values: rowv(B.lieOn45, 3), max: 1, fmt: 'p', color: PAL.s2 }], { lw: '70px' }) }));
+  }
+  if (tab === 'appr') {
+    secs.push(card('パーオン外し×100yd以内ショット（2打目）', '分析 AA2', B.approach2, { corner: '2打目', first: '100px', chart: barsC(B.approach2.cols, [{ name: '2.5m以内', values: rowv(B.approach2, 1), max: 1, fmt: 'p' }, { name: '寄せワン', values: rowv(B.approach2, 3), max: 1, fmt: 'p', color: PAL.s2 }], { lw: '70px' }) }));
+    secs.push(card('パーオン外し×100yd以内ショット（3打目）', '分析 AA8', B.approach3, { corner: '3打目', first: '100px', note: NOTE.approach3, chart: barsC(B.approach3.cols, [{ name: '2.5m以内', values: rowv(B.approach3, 1), max: 1, fmt: 'p' }, { name: '寄せワン', values: rowv(B.approach3, 3), max: 1, fmt: 'p', color: PAL.s2 }], { lw: '70px' }) }));
+    secs.push(card('パーオン外し×100yd以内ショット（4打目）', '', B.approach4, { corner: '4打目', first: '100px', add: true, note: NOTE45, chart: barsC(B.approach4.cols, [{ name: '2.5m以内', values: rowv(B.approach4, 1), max: 1, fmt: 'p' }, { name: '寄せワン', values: rowv(B.approach4, 3), max: 1, fmt: 'p', color: PAL.s2 }], { lw: '70px' }) }));
+    secs.push(card('パーオン外し×100yd以内ショット（5打目）', '', B.approach5, { corner: '5打目', first: '100px', add: true, note: NOTE45, chart: barsC(B.approach5.cols, [{ name: '2.5m以内', values: rowv(B.approach5, 1), max: 1, fmt: 'p' }, { name: '寄せワン', values: rowv(B.approach5, 3), max: 1, fmt: 'p', color: PAL.s2 }], { lw: '70px' }) }));
+    secs.push(card('(パーオン外し)100yd以内ショット×1stパット距離（2打目）', '分析 AA14', B.apBins2, { heat: true, corner: '1stパット', first: '100px' }));
+    secs.push(card('(パーオン外し)100yd以内ショット×1stパット距離（3打目）', '分析 AA36', B.apBins3, { heat: true, corner: '1stパット', first: '100px' }));
+    secs.push(card('バンカーからの平均打数', '分析 AA58', B.bunker, { first: 'minmax(190px, 2fr)', narrow: true }));
+  }
+  if (tab === 'putt') {
+    secs.push(card('距離別×パット機会', '分析 AH2', B.puttChance, { corner: '1stパット距離', first: '110px', note: NOTE.putt, chart: barsC(B.puttChance.rows, [{ name: '1stパット回数', values: col(B.puttChance, 0), fmt: 'n' }], { skipEmpty: true, skipZero: true, lw: '90px', legend: true }) }));
+    secs.push(card('距離別×パット率', '分析 AH34', B.puttRate, { corner: '1stパット距離', first: '110px', note: NOTE.putt, chart: stackC(B.puttRate.rows, [['1パット','#1D5A3A'],['2パット','#9FC3AE'],['3パット','#B4541A']].map(([n, c], j) => ({ name: n, color: c, values: col(B.puttRate, j) })), { skipEmpty: true, lw: '90px', nOf: (i) => B.puttChance.v[i][0] + '回' }) }));
+  }
+  if (tab === 'line') {
+    secs.push(card('ライン別×パッティング分析', '分析 AN2', B.line9, { corner: 'ライン', first: '120px', chart: stackC(B.line9.rows, [['ショート','#9AA39D',0],['ジャスト','#1D5A3A',2],['オーバー','#E0A36E',1]].map(([n, c, j]) => ({ name: n, color: c, values: col(B.line9, j) })), { skipEmpty: true, lw: '110px' }) }));
+    secs.push(card('ライン別×パット数', '分析 AN14', B.linePutts, { corner: 'ライン', first: '120px', note: NOTE.linePutts, chart: stackC(B.linePutts.rows, [['1パット','#1D5A3A'],['2パット','#9FC3AE'],['3パット','#B4541A']].map(([n, c], j) => ({ name: n, color: c, values: col(B.linePutts, j) })), { skipEmpty: true, lw: '110px' }) }));
+    secs.push(card('ライン別×パッティングデータ', '分析 AN26', B.lineData, { corner: '', first: '100px', full: true, chart: stackC(B.lineData.rows, [['ショート','#9AA39D',1],['ジャスト','#1D5A3A',3],['オーバー','#E0A36E',2]].map(([n, c, j]) => ({ name: n, color: c, values: col(B.lineData, j) })), { lw: '90px', nOf: (i) => '1P ' + fmtv(B.lineData.v[i][0], 'p') }) }));
+  }
+  if (tab === 'fw') {
+    secs.push(card('Fwキープとスコアに関するデータ', '分析 AT1', B.fwScore, { first: 'minmax(260px, 3fr)', full: true, boldRows: [4, 7, 10, 13], note: NOTE.fwScore, minw: 560 }));
+  }
+  if (tab === 'holes' && sel !== 'all') {
+    const sh = (s, full) => s.dist == null && !s.club ? '' : [s.dist != null ? s.dist + 'y' : '', s.club || '', full && s.type ? s.type.replace(' shot', '') : '', full && s.typeResult ? (s.typeResult.includes('成功') ? '成功' : '失敗') : '', s.result ? '→' + s.result : ''].filter(Boolean).join(' ');
+    secs.push(raw('ホール別データ（' + R[sel].c + ' ' + md(R[sel].d) + '）', 'ラウンドシート 4〜21行', ['H','距離','PAR','スコア','PT','1打目','FW','1打目結果','外した方向','2打目','3打目','4打目','5打目','1stパット','2nd','3rd'],
+      H.map((h) => { const col = h.AW < 0 ? '#2B5B87' : h.AW > 0 ? '#B4541A' : '#17211B';
+        return [lab(String(h.no), { b: true }), cell(String(h.yd)), cell(String(h.par)), cell(String(h.score), { b: true, fg: col }), cell(String(h.putts)), lab(h.teeClub || ''), lab(h.fw || ''), lab(h.teeResult || ''), lab(h.missV ? h.missV + '・' + h.missH : ''), lab(sh(h.s2, true)), lab(sh(h.s3)), lab(sh(h.s4)), lab(sh(h.s5)),
+          lab(h.AI == null ? '' : h.AI + 'm ' + (h.pt1.slope || '') + ' ' + (h.pt1.break || '') + ' ' + (h.pt1.result || '')), cell(h.pt2 == null ? '' : h.pt2 + 'm'), cell(h.pt3 == null ? '' : h.pt3 + 'm')]; }),
+      '36px 48px 40px 48px 36px 52px 40px 68px 100px minmax(200px, 2fr) 120px 110px 100px minmax(170px, 1.5fr) 50px 50px', { full: true, minw: 1400 }));
+  }
+  return {
+    kpis, secs,
+    showHolesHint: tab === 'holes' && sel === 'all',
+    rounds: [{ k: 'all', label: '全ラウンド' }].concat(R.map((r, i) => ({ k: i, label: md(r.d) + ' ' + r.c }))).map((x) => { const s = x.k === sel; return { label: x.label, bg: s ? '#17211B' : '#FFFFFF', fg: s ? '#FFFFFF' : '#17211B', bd: s ? '#17211B' : '#D6D3C9', pick: () => setSel(x.k) }; }),
+    tabs: [['sum','サマリー'],['dist','距離'],['club','使用クラブ'],['lie','ライ状況'],['appr','アプローチ'],['putt','パッティング'],['line','パッティングライン'],['fw','Fwキープとスコア'],['holes','ホール別データ']].map(([k, l]) => { const s = k === tab; return { label: l, sel: s ? 'true' : 'false', bg: s ? '#1D5A3A' : 'transparent', fg: s ? '#FFFFFF' : '#17211B', pick: () => setTab(k) }; }),
+    vmodeOpts: [['chart', 'グラフ'], ['table', '表']].map(([k, l]) => ({ label: l, bg: k === vmode ? '#FFFFFF' : 'transparent', fg: k === vmode ? '#17211B' : '#5A635D', pick: () => setVmode(k) })),
+    fixOpts: [[true, '修正後の計算'], [false, 'シートの式どおり']].map(([v, l]) => ({ label: l, bg: v === fix ? '#FFFFFF' : 'transparent', fg: v === fix ? '#17211B' : '#5A635D', pick: () => setFix(v) })),
+    fixHint: fix ? 'スプレッドシートの式で見つかった不具合を直した値です。差分がある表には注記があります。' : 'スプレッドシートの分析シートと同じ式で計算した値です（バンカーの表で、シートが空のセルを0として引き算している箇所は空欄にしています）。',
+    scope: sel === 'all' ? '全' + nR + 'ラウンド · ' + H.length + 'ホール · ' + md(R[0].d) + '〜' + md(R[R.length - 1].d) : R[sel].c + ' · ' + R[sel].d.replace(/-/g, '/')
+  };
+}
+
+}
+DC.mount(Component);
+</script>
+</body>
+</html>

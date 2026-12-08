@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>チャット</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D5A3A}a:hover{color:#123D27}
+</style>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="width: 100%; max-width: 480px; margin: 0 auto; height: 100vh; height: 100dvh; box-sizing: border-box; background: #F4F3EE; color: #17211B; font-family: 'Zen Kaku Gothic New', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{true}}">
+<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-bottom: 16px">
+<div style="padding: 28px 20px 0; display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 26px; font-weight: 700">チャット</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="font-size: 11px; color: #5A635D">モック表示</span>
+<div role="group" aria-label="利用形態の表示切替" style="display: flex; gap: 4px; background: #E8E6DE; padding: 3px; border-radius: 10px">
+<sc-for list="{{modeOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" style="min-height: 32px; padding: 0 12px; border-radius: 8px; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
+</div>
+<div role="group" aria-label="入口の表示切替" style="display: flex; gap: 4px; background: #E8E6DE; padding: 3px; border-radius: 10px">
+<sc-for list="{{fromOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" style="min-height: 32px; padding: 0 12px; border-radius: 8px; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
+</div>
+</div>
+</div>
+<sc-if value="{{showPersonalNote}}" hint-placeholder-val="{{false}}">
+<div style="margin: 0 20px; background: #FFFFFF; border: 1px dashed #C9A27E; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 14px; font-weight: 700">個人利用には、コーチとのチャットがありません</span><span style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 11px; border: 1px dashed #C9A27E; background: #FBEFE6; color: #6B3410; font-size: 11px; font-weight: 700">未決定</span></div>
+<span style="font-size: 13px; line-height: 1.7; color: #3B443E">ラウンド結果の「コーチに聞く」は、スクール利用のときの動きです。個人利用でこのボタンをどうするか（出さない・AIに聞く など）は決まっていません。</span>
+</div>
+</sc-if>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<section style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; padding: 0 20px; font-size: 12px; font-weight: 700; color: #5A635D; letter-spacing: 0.04em">{{g.label}}</h2>
+<div style="margin: 0 20px; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; overflow: hidden">
+<sc-for list="{{g.items}}" as="t" hint-placeholder-count="1">
+<button type="button" onClick="{{t.open}}" style="width: 100%; min-height: 72px; padding: 12px 16px; border: 0; border-bottom: 1px solid #EEEDE7; background: #FFFFFF; display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer; font-family: 'Zen Kaku Gothic New', sans-serif; color: #17211B">
+<span style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 22px; background: {{t.avBg}}; color: {{t.avFg}}; display: inline-flex; align-items: center; justify-content: center; font-weight: 700">{{t.av}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.title}}</span><span style="flex-shrink: 0; font-size: 11px; color: #5A635D">{{t.time}}</span></span>
+<span style="display: flex; justify-content: space-between; gap: 8px; align-items: center"><span style="font-size: 13px; color: #5A635D; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.last}}</span><sc-if value="{{t.hasUnread}}" hint-placeholder-val="{{true}}"><span style="flex-shrink: 0; min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: #B4541A; color: #FFFFFF; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">{{t.unread}}</span></sc-if></span>
+</span>
+</button>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isSchoolRoom}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<div style="flex-shrink: 0; padding: 16px 12px 10px; display: flex; align-items: center; gap: 6px; background: #FFFFFF; border-bottom: 1px solid #E2E0D8">
+<button type="button" onClick="{{back}}" aria-label="チャット一覧に戻る" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1D5A3A; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<div style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">[スクール名]</span><span style="font-size: 12px; color: #5A635D">スクールからの連絡</span></div>
+</div>
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 12px 12px 16px; display: flex; flex-direction: column-reverse; gap: 8px; background: #EDECE6">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="6">
+<sc-if value="{{it.isSep}}" hint-placeholder-val="{{false}}">
+<div style="align-self: center; margin: 8px 0 4px; padding: 3px 12px; border-radius: 12px; background: rgba(23,33,27,0.08); color: #3B443E; font-size: 11px">{{it.label}}</div>
+</sc-if>
+<sc-if value="{{it.isOther}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; gap: 8px; align-items: flex-start; margin-top: {{it.mt}}">
+<div style="width: 36px; flex-shrink: 0">
+<sc-if value="{{it.showHead}}" hint-placeholder-val="{{true}}"><span style="width: 36px; height: 36px; border-radius: 18px; background: {{it.avBg}}; color: {{it.avFg}}; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">{{it.av}}</span></sc-if>
+</div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<sc-if value="{{it.showHead}}" hint-placeholder-val="{{true}}"><span style="font-size: 11px; color: #3B443E">{{it.name}}</span></sc-if>
+<div style="display: flex; align-items: flex-end; gap: 6px">
+<div style="max-width: 230px; padding: 9px 12px; border-radius: 16px; border-top-left-radius: {{it.corner}}; background: #FFFFFF; color: #17211B; font-size: 14px; line-height: 1.6; white-space: pre-wrap; word-break: break-word">{{it.text}}</div>
+<span style="flex-shrink: 0; font-size: 10px; color: #5A635D">{{it.time}}</span>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{it.isMe}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; margin-top: {{it.mt}}">
+<sc-if value="{{it.hasAtt}}" hint-placeholder-val="{{false}}">
+<div style="width: 250px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #D6D3C9; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; font-weight: 700; color: #1D5A3A">{{it.att.title}}</span>
+<span style="font-size: 13px; line-height: 1.6">{{it.att.body}}</span>
+<span style="font-size: 12px; color: #5A635D">{{it.att.theme}}</span>
+<button type="button" onClick="{{goalToggle}}" aria-pressed="{{goalPressed}}" style="margin-top: 4px; min-height: 44px; border-radius: 10px; border: 1px solid #1D5A3A; background: {{goalBg}}; color: {{goalFg}}; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer">{{goalLabel}}</button>
+</div>
+</sc-if>
+<div style="display: flex; justify-content: flex-end; align-items: flex-end; gap: 6px">
+<span style="flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; font-size: 10px; color: #5A635D; line-height: 1.4"><span>{{it.read}}</span><span>{{it.time}}</span></span>
+<div style="max-width: 250px; padding: 9px 12px; border-radius: 16px; border-top-right-radius: {{it.corner}}; background: #B4E39C; color: #17211B; font-size: 14px; line-height: 1.6; white-space: pre-wrap; word-break: break-word">{{it.text}}</div>
+</div>
+</div>
+</sc-if>
+</sc-for>
+</div>
+<sc-if value="{{hasPending}}" hint-placeholder-val="{{false}}">
+<div style="flex-shrink: 0; padding: 10px 12px 0; background: #FFFFFF; border-top: 1px solid #E2E0D8; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 12px; color: #5A635D">ラウンド結果から添付</span><span style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 11px; border: 1px dashed #C9A27E; background: #FBEFE6; color: #6B3410; font-size: 11px; font-weight: 700">案</span></div>
+<div style="display: flex; align-items: center; gap: 8px; background: #F4F3EE; border-radius: 12px; padding: 8px 6px 8px 12px">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 700; color: #1D5A3A">{{att.title}}</span><span style="font-size: 13px; line-height: 1.5">{{att.body}}</span></span>
+<button type="button" onClick="{{dropAtt}}" aria-label="添付を外す" style="flex-shrink: 0; width: 44px; height: 44px; border: 0; border-radius: 22px; background: transparent; color: #5A635D; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<a href="Round.html" style="align-self: flex-start; min-height: 32px; display: inline-flex; align-items: center; font-size: 12px; text-decoration: none">ラウンド結果に戻る</a>
+</div>
+</sc-if>
+<div style="flex-shrink: 0; padding: 8px 12px; background: #FFFFFF; border-top: 1px solid #E2E0D8; display: flex; gap: 8px; align-items: center">
+<label for="msg" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">メッセージ</label>
+<input id="msg" type="text" value="{{draft}}" onChange="{{setDraft}}" onKeyDown="{{onKey}}" placeholder="メッセージを入力" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; border: 1px solid #D6D3C9; border-radius: 22px; padding: 0 16px; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 14px; color: #17211B; background: #F4F3EE">
+<button type="button" onClick="{{send}}" aria-label="送信" style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 22px; border: 0; background: {{sendBg}}; color: #FFFFFF; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-6z"></path></svg></button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isOfficial}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<div style="flex-shrink: 0; padding: 16px 12px 10px; display: flex; align-items: center; gap: 6px; background: #FFFFFF; border-bottom: 1px solid #E2E0D8">
+<button type="button" onClick="{{back}}" aria-label="チャット一覧に戻る" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1D5A3A; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<div style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">SHOT DATA 公式</span><span style="font-size: 12px; color: #5A635D">アプリからのお知らせ（配信専用）</span></div>
+</div>
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{notices}}" as="n" hint-placeholder-count="3">
+<article style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 11px; background: #E4EEE7; color: #1D5A3A; font-size: 11px; font-weight: 700">{{n.tag}}</span><span style="font-size: 11px; color: #5A635D">{{n.date}}</span></div>
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">{{n.title}}</h2>
+<p style="margin: 0; font-size: 13px; line-height: 1.7; color: #3B443E">{{n.body}}</p>
+</article>
+</sc-for>
+<div style="text-align: center; font-size: 11px; color: #5A635D; padding: 4px">このチャンネルには返信できません</div>
+</div>
+</div>
+</sc-if>
+
+<nav aria-label="メインメニュー" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #E2E0D8; padding-bottom: 8px">
+<a href="Main.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #5A635D; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>ホーム</a>
+<a href="HoleInput.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #5A635D; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3l11 4-11 4"></path></svg></span>記録</a>
+<a href="Analysis.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #5A635D; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span>分析</a>
+<a href="Chat.html" aria-current="page" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 700; color: #1D5A3A; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg><sc-if value="{{hasBadge}}" hint-placeholder-val="{{true}}"><span style="position: absolute; top: -4px; right: -8px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; background: #B4541A; color: #FFFFFF; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">{{navBadge}}</span></sc-if></span>チャット</a>
+</nav>
+</div>
+</template>
+<script src="../assets/dc.js"></script>
+<script src="../assets/seed.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/app.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const view = st.view || 'list';
+    const mode = st.mode || 'school';
+    const read = st.read || {};
+    const P = {
+      coach: { name: '担当コーチ', av: '担', avBg: '#1D5A3A', avFg: '#FFFFFF' },
+      member: { name: '[会員名]', av: '会', avBg: '#D9D6CC', avFg: '#3B443E' }
+    };
+    const BASE = [
+      { who: 'coach', text: '今週土曜のラウンドレッスンは、集合7:30です。当日のショットはアプリで記録してきてください。', day: '2026-11-12', time: '18:02' },
+      { who: 'member', text: '了解です！よろしくお願いします。', day: '2026-11-12', time: '18:10' },
+      { who: 'me', text: '承知しました！記録してから参加します。', day: '2026-11-12', time: '18:15' },
+      { who: 'coach', text: '土曜のラウンドデータを確認しました。次のレッスンで一緒に振り返りましょう。', day: '2026-11-16', time: '20:15' },
+      { who: 'me', text: 'ありがとうございます！アプローチのところを相談したいです。', day: '2026-11-16', time: '20:31' }
+    ];
+    // 送ったメッセージは端末内に保存（相手への送信はしない。チャットの仕組みは未決定）
+    const msgs = st.msgs || App.get('chat', null) || BASE;
+    // ASK＝ラウンド結果（U3）の「今日の発見」1つ目（端末内のラウンドから App.focus で計算。文面は App.disc）
+    const FO = App.focus();
+    const d0 = (FO && FO.d0) || { topic: '—', say: '記録したラウンドがまだありません。', theme: '—', goal: '—' };
+    const from = st.from ?? (new URLSearchParams(location.search).get('from') === 'round');
+    const mdA = App.md;
+    const att = { title: (FO ? FO.r.c + ' ' + mdA(FO.r.d) : '') + ' · 今日の発見（' + d0.topic + '）', body: d0.say, theme: '次の練習テーマ：' + d0.theme };
+    const DRAFT = (FO ? FO.r.c + 'のラウンドで、' : '') + d0.say.replace(/。$/, '') + '。「' + d0.theme + '」は、どう練習するとよいですか？';
+    // 「コーチに聞く」（ラウンド結果・ホーム）から来たとき：発見をつけた下書きでスクールのトークを開く
+    if (!this._init) { this._init = true; if (from && !st.view) { this.state = { ...st, from: true, view: 'school', pending: true, draft: DRAFT }; return this.renderVals(); } }
+    const SG = App.get('goal', null); const goalOn = st.goal ?? !!(SG && SG.goal === d0.goal);
+    const draft = st.draft || '';
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const todayKey = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+    const WD = ['日','月','火','水','木','金','土'];
+    const dayLabel = (k) => { if (k === todayKey) return '今日'; const d = new Date(k + 'T00:00:00'); return (d.getMonth() + 1) + '/' + d.getDate() + '（' + WD[d.getDay()] + '）'; };
+    const items = [];
+    let prevDay = null, prevWho = null;
+    msgs.forEach((m, i) => {
+      if (m.day !== prevDay) { items.push({ isSep: true, isOther: false, isMe: false, label: dayLabel(m.day) }); prevDay = m.day; prevWho = null; }
+      const me = m.who === 'me';
+      const head = m.who !== prevWho;
+      const p = P[m.who] || {};
+      items.push({ isSep: false, isOther: !me, isMe: me, hasAtt: !!m.att, att: m.att ? att : null, showHead: !me && head, name: p.name, av: p.av, avBg: p.avBg, avFg: p.avFg,
+        text: m.text, time: m.time, read: m.sent ? '' : '既読', corner: head ? '4px' : '16px', mt: head ? '6px' : '0px' });
+      prevWho = m.who;
+    });
+    const last = msgs[msgs.length - 1];
+    const lastText = (last.who === 'me' ? 'あなた' : (P[last.who] || {}).name) + '：' + last.text;
+    const sUnread = read.school ? 0 : 2, oUnread = read.official ? 0 : 1;
+    const open = (v) => () => this.setState({ view: v, read: { ...read, [v]: true } });
+    const school = { av: 'ス', avBg: '#E4EEE7', avFg: '#1D5A3A', title: '[スクール名]', last: lastText, time: last.day === todayKey ? last.time : dayLabel(last.day).replace(/（.）/, ''), unread: sUnread, hasUnread: sUnread > 0, open: open('school') };
+    const official = { av: 'S', avBg: '#17211B', avFg: '#FFFFFF', title: 'SHOT DATA 公式', last: 'アプリを更新しました', time: '11/10', unread: oUnread, hasUnread: oUnread > 0, open: open('official') };
+    const groups = mode === 'school'
+      ? [{ label: 'スクール', items: [school] }, { label: 'お知らせ', items: [official] }]
+      : [{ label: 'お知らせ', items: [official] }];
+    const badge = (mode === 'school' ? sUnread : 0) + oUnread;
+    const send = () => {
+      const t = (draft || '').trim();
+      if (!t) return;
+      const d = new Date();
+      const nm = msgs.concat([{ who: 'me', text: t, day: todayKey, time: d.getHours() + ':' + pad(d.getMinutes()), sent: true, att: !!st.pending }]); App.set('chat', nm);
+      this.setState({ msgs: nm, draft: '', pending: false });
+    };
+    return {
+      isList: view === 'list', isSchoolRoom: view === 'school', isOfficial: view === 'official',
+      modeOpts: [['school', 'スクール利用'], ['personal', '個人利用']].map(([k, l]) => ({ label: l, bg: k === mode ? '#FFFFFF' : 'transparent', fg: k === mode ? '#17211B' : '#5A635D', pick: () => this.setState({ mode: k, view: (k === 'school' && from) ? 'school' : 'list', pending: k === 'school' && from, draft: (k === 'school' && from) ? DRAFT : '' }) })),
+      fromOpts: [[false, '通常'], [true, 'ラウンド結果から']].map(([k, l]) => ({ label: l, bg: k === from ? '#FFFFFF' : 'transparent', fg: k === from ? '#17211B' : '#5A635D', pick: () => this.setState({ from: k, view: (k && mode === 'school') ? 'school' : 'list', pending: k && mode === 'school', draft: (k && mode === 'school') ? DRAFT : '', msgs: BASE, goal: false }) })),
+      showPersonalNote: from && mode === 'personal',
+      att, hasPending: !!st.pending,
+      dropAtt: () => this.setState({ pending: false }),
+      goalToggle: () => { if (!goalOn && FO) App.set('goal', { theme: d0.theme, goal: d0.goal, why: FO.r.c + '（' + mdA(FO.r.d) + '）では、' + d0.say, rid: FO.r.id }); else if (goalOn) App.set('goal', null); this.setState({ goal: !goalOn }); }, goalPressed: goalOn ? 'true' : 'false',
+      goalLabel: goalOn ? '次のラウンドの目標に設定済み：' + d0.goal : '次のラウンドの目標にする（' + d0.goal + '）',
+      goalBg: goalOn ? '#E4EEE7' : '#FFFFFF', goalFg: '#1D5A3A',
+      groups,
+      navBadge: badge, hasBadge: badge > 0,
+      back: () => this.setState({ view: 'list' }),
+      items: items.slice().reverse(),
+      draft,
+      sendBg: draft.trim() ? '#1D5A3A' : '#9AA39D',
+      setDraft: (e) => this.setState({ draft: e.target.value }),
+      onKey: (e) => { if (e.key === 'Enter' && !(e.nativeEvent && e.nativeEvent.isComposing) && e.keyCode !== 229) { e.preventDefault(); send(); } },
+      send,
+      notices: [
+        { tag: 'アップデート', date: '2026/11/10', title: 'アプリを更新しました', body: '[更新内容の説明が入ります]' },
+        { tag: 'お知らせ', date: '2026/10/1', title: 'SHOT DATAへようこそ', body: 'ラウンドを記録すると、ホームと分析画面に自分の傾向が表示されます。' }
+      ]
+    };
+  }
+}
+DC.mount(Component);
+</script>
+</body>
+</html>

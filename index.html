@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SHOT DATA モック</title>
+<meta name="description" content="ゴルフスコア解析アプリのモック（試作）。データはすべて架空です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #F4F3EE; --ink: #17211B; --sub: #5A635D; --line: #E2E0D8; --green: #1D5A3A; --pale: #E4EEE7; --warn: #B4541A; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Zen Kaku Gothic New', sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 32px 16px 48px; display: flex; flex-direction: column; gap: 20px; }
+  .brand { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; letter-spacing: .12em; color: var(--sub); }
+  h1 { margin: 2px 0 6px; font-size: 26px; }
+  p { margin: 0; line-height: 1.7; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card h2 { margin: 0; font-size: 20px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .tag { font-size: 12px; font-weight: 700; color: var(--green); background: var(--pale); border-radius: 10px; padding: 2px 8px; }
+  .card p { font-size: 14px; color: #3B443E; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  a.btn { min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 16px; text-align: center; padding: 6px 8px; }
+  a.btn small { font-size: 11px; font-weight: 500; opacity: .85; }
+  a.primary { background: var(--green); color: #fff; }
+  a.secondary { border: 1px solid var(--green); color: var(--green); background: #fff; }
+  details { font-size: 13px; color: var(--sub); }
+  details ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.8; }
+  details a { color: var(--green); }
+  button.reset { align-self: flex-start; min-height: 40px; border: 0; background: transparent; color: var(--warn); font: inherit; font-size: 13px; cursor: pointer; padding: 0; text-decoration: underline; }
+  .note { background: #fff; border: 1px dashed #C9A27E; border-radius: 14px; padding: 14px 16px; font-size: 13px; color: #3B443E; line-height: 1.7; }
+  .note b { color: #6B3410; }
+  .msg { font-size: 12px; color: var(--green); min-height: 1em; }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <div class="brand">SHOT DATA</div>
+    <h1>ゴルフスコア解析アプリ モック</h1>
+    <p>「あなたのポケットにいつでもゴルフのレッスンプロ」を目指す試作です。スマホで開いて、そのまま操作できます。</p>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>モック1 <span class="tag">最初の案</span></h2>
+      <p>ラウンド履歴が並ぶホーム、ホール入力、ラウンド結果、マイ分析、チャット。コーチ側は生徒一覧と、スプレッドシートの分析を全部載せた生徒の分析。</p>
+      <div class="btns">
+        <a class="btn primary" href="mock1/Main.html">ユーザー側<small>スマホ</small></a>
+        <a class="btn secondary" href="mock1/CoachHome.html">コーチ側<small>PC・タブレット</small></a>
+      </div>
+      <details><summary>画面を直接開く</summary><ul>
+        <li><a href="mock1/Main.html">U1 ホーム</a> · <a href="mock1/HoleInput.html">U2 ホール入力</a> · <a href="mock1/Round.html">U3 ラウンド結果</a> · <a href="mock1/Analysis.html">U4 マイ分析</a> · <a href="mock1/Chat.html">U5 チャット</a></li>
+        <li><a href="mock1/CoachHome.html">C1 生徒一覧</a> · <a href="mock1/CoachStudent.html">C2 生徒の分析</a></li>
+      </ul></details>
+      <button class="reset" type="button" data-ns="mock1">モック1の端末内データを最初の状態に戻す</button>
+      <div class="msg" data-msg="mock1"></div>
+    </section>
+
+    <section class="card">
+      <h2>モック2 <span class="tag">今の案</span></h2>
+      <p>開いたら1つだけ（今日の発見／次の練習のお題／ラウンド中）のホーム、スコアカードを撮って記録、たまるほど増える分析、自分のクセ。</p>
+      <div class="btns">
+        <a class="btn primary" href="mock2/Main.html">ユーザー側<small>スマホ</small></a>
+        <a class="btn secondary" href="mock2/CoachHome.html">コーチ側<small>PC・タブレット</small></a>
+      </div>
+      <details><summary>画面を直接開く</summary><ul>
+        <li><a href="mock2/Main.html">U1 ホーム</a> · <a href="mock2/HoleInput.html">U2 ホール入力</a> · <a href="mock2/Round.html">U3 ラウンド結果</a> · <a href="mock2/Analysis.html">U4 マイ分析</a> · <a href="mock2/Chat.html">U5 チャット</a> · <a href="mock2/ScoreCard.html">U6 スコアカードを撮る</a></li>
+        <li><a href="mock2/CoachHome.html">C1 生徒一覧</a> · <a href="mock2/CoachStudent.html">C2 生徒の分析</a></li>
+      </ul></details>
+      <button class="reset" type="button" data-ns="mock2">モック2の端末内データを最初の状態に戻す</button>
+      <div class="msg" data-msg="mock2"></div>
+    </section>
+  </div>
+
+  <div class="note">
+    <b>データについて</b>　最初に入っている8ラウンドと見本のコース名・日付・スコア・人名はすべて<b>架空</b>です。実在のコース・人・記録とは関係ありません。<br>
+    入力したラウンドやメッセージは、<b>この端末のブラウザの中（localStorage）だけ</b>に保存されます。どこにも送信しません。コーチ側の画面も、同じ端末に保存したデータを表示します（生徒とコーチのつなぎ方は未決定）。<br>
+    スコアカードの写真の読み取りは端末の中で行い、写真はどこにも送りません。
+  </div>
+</main>
+<script>
+  document.querySelectorAll('button.reset').forEach((b) => b.addEventListener('click', () => {
+    const ns = b.dataset.ns; let n = 0;
+    try { Object.keys(localStorage).filter((k) => k.startsWith('gsa.' + ns + '.')).forEach((k) => { localStorage.removeItem(k); n++; }); } catch (e) { /* 保存できない環境 */ }
+    document.querySelector('[data-msg="' + ns + '"]').textContent = '最初の状態に戻しました（' + n + '件の保存データを消去）';
+  }));
+</script>
+</body>
+</html>

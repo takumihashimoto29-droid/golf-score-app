@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>マイ分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D5A3A}a:hover{color:#123D27}
+</style>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="width: 100%; max-width: 480px; margin: 0 auto; height: 100vh; height: 100dvh; box-sizing: border-box; background: #F4F3EE; color: #17211B; font-family: 'Zen Kaku Gothic New', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding-bottom: 24px">
+<div style="padding: 20px 20px 0"><a href="Main.html" style="min-height: 44px; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>ホーム</a></div>
+<div style="padding: 0 20px; display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-size: 24px; font-weight: 700">マイ分析</h1>
+<div style="font-size: 12px; color: #5A635D">{{scopeLabel}}</div>
+</div>
+<div role="tablist" aria-label="分析カテゴリ" style="padding: 0 20px; display: flex; gap: 6px; overflow-x: auto">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="flex-shrink: 0; min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{isScore}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<section style="margin: 0 20px; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">PAR別の平均スコア</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{parCards}}" as="p" hint-placeholder-count="3">
+<div style="background: #F4F3EE; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; color: #5A635D">{{p.label}}</span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 600; line-height: 1.1">{{p.avg}}</span>
+<span style="font-size: 12px; color: #B4541A; font-weight: 700">{{p.toPar}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+<section style="margin: 0 20px; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">スコア獲得率</h2>
+<sc-for list="{{parDist}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between"><span style="font-size: 13px; font-weight: 700">{{p.label}}</span><span style="font-size: 12px; color: #5A635D">{{p.n}}ホール</span></div>
+<div style="display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: #EEEDE7">
+<sc-for list="{{p.segs}}" as="g" hint-placeholder-count="4"><div style="width: {{g.w}}; background: {{g.c}}"></div></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: 11px; color: #5A635D">
+<sc-for list="{{p.segs}}" as="g" hint-placeholder-count="4"><span>{{g.l}} <b style="color: #17211B">{{g.t}}</b></span></sc-for>
+</div>
+</div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 11px; color: #5A635D">
+<sc-for list="{{scoreLegend}}" as="l" hint-placeholder-count="4"><span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{l.c}}"></span>{{l.l}}</span></sc-for>
+</div>
+</section>
+<section style="margin: 0 20px; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 15px; font-weight: 700">ホール距離別 × 結果</h2><span style="font-size: 12px; color: #5A635D">平均対PAR</span></div>
+<sc-for list="{{holeZone}}" as="z" hint-placeholder-count="8">
+<div style="display: grid; grid-template-columns: 82px minmax(0, 1fr) 44px; gap: 8px; align-items: center; min-height: 26px">
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 14px">{{z.zone}} <span style="color: #5A635D; font-size: 12px">({{z.n}})</span></span>
+<div style="display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: #EEEDE7"><sc-for list="{{z.segs}}" as="g" hint-placeholder-count="5"><div style="width: {{g.w}}; background: {{g.c}}"></div></sc-for></div>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 600; text-align: right">{{z.toPar}}</span>
+</div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 11px; color: #5A635D">
+<sc-for list="{{zoneLegend}}" as="l" hint-placeholder-count="5"><span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{l.c}}"></span>{{l.l}}</span></sc-for>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{isTee}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<section style="margin: 0 20px; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 15px; font-weight: 700">FWキープ率</h2><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 600">{{fwPct}}</span></div>
+<div style="display: flex; height: 36px; border-radius: 8px; overflow: hidden">
+<sc-for list="{{fwSegs}}" as="g" hint-placeholder-count="4"><div style="width: {{g.w}}; background: {{g.c}}; color: {{g.fg}}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; overflow: hidden; white-space: nowrap">{{g.inner}}</div></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #5A635D"><sc-for list="{{fwSegs}}" as="g" hint-placeholder-count="4"><span>{{g.l}} <b style="color: #17211B">{{g.t}}</b></span></sc-for></div>
+</section>
+<section style="margin: 0 20px; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 15px; font-weight: 700">パーオン率</h2><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 600">{{girPct}}</span></div>
+<div style="font-size: 12px; color: #5A635D">外したときの方向（{{missN}}ホール中）</div>
+<div style="display: grid; grid-template-columns: 52px repeat(3, minmax(0, 1fr)); gap: 6px; align-items: center">
+<span></span><span style="text-align: center; font-size: 12px; color: #5A635D">左</span><span style="text-align: center; font-size: 12px; color: #5A635D">中央</span><span style="text-align: center; font-size: 12px; color: #5A635D">右</span>
+<sc-for list="{{missGrid}}" as="m" hint-placeholder-count="3">
+<span style="font-size: 12px; color: #5A635D">{{m.label}}</span>
+<sc-for list="{{m.cells}}" as="c" hint-placeholder-count="3"><div style="height: 56px; border-radius: 10px; background: {{c.bg}}; color: {{c.fg}}; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 600">{{c.t}}</div></sc-for>
+</sc-for>
+</div>
+</section>
+<section style="margin: 0 20px; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">FWキープ × パーオン ＝ 平均スコア</h2>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 70px 70px; gap: 0; font-size: 13px">
+<span style="padding: 8px 0; color: #5A635D; font-size: 12px"></span><span style="padding: 8px 0; text-align: right; color: #5A635D; font-size: 12px; font-weight: 700">PAR4</span><span style="padding: 8px 0; text-align: right; color: #5A635D; font-size: 12px; font-weight: 700">PAR5</span>
+<sc-for list="{{fwGirRows}}" as="r" hint-placeholder-count="4">
+<span style="padding: 10px 0; border-top: 1px solid #F0EFEA">{{r.label}}</span>
+<span style="padding: 10px 0; border-top: 1px solid #F0EFEA; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 600">{{r.p4}} <span style="font-size: 11px; color: #5A635D; font-weight: 400">({{r.n4}})</span></span>
+<span style="padding: 10px 0; border-top: 1px solid #F0EFEA; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 600">{{r.p5}} <span style="font-size: 11px; color: #5A635D; font-weight: 400">({{r.n5}})</span></span>
+</sc-for>
+</div>
+<div style="display: flex; gap: 16px; padding-top: 4px; border-top: 1px solid #E2E0D8; font-size: 13px"><span>PAR3 パーオン <b style="font-family: 'Barlow Condensed', sans-serif; font-size: 17px">{{p3On}}</b></span><span>非パーオン <b style="font-family: 'Barlow Condensed', sans-serif; font-size: 17px">{{p3Off}}</b></span></div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{isShot}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<section style="margin: 0 20px; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">番手別 2打目の成功率</h2>
+<div style="overflow-x: auto">
+<div style="display: grid; grid-template-columns: 44px 40px repeat(4, minmax(0, 1fr)); min-width: 320px; font-size: 13px">
+<span style="padding: 6px 0; font-size: 11px; color: #5A635D; font-weight: 700">番手</span><span style="padding: 6px 0; font-size: 11px; color: #5A635D; font-weight: 700; text-align: right">回数</span><span style="padding: 6px 0; font-size: 11px; color: #5A635D; font-weight: 700; text-align: right">フル</span><span style="padding: 6px 0; font-size: 11px; color: #5A635D; font-weight: 700; text-align: right">コントロール</span><span style="padding: 6px 0; font-size: 11px; color: #5A635D; font-weight: 700; text-align: right">トラブル</span><span style="padding: 6px 0; font-size: 11px; color: #5A635D; font-weight: 700; text-align: right">計</span>
+<sc-for list="{{clubRows}}" as="c" hint-placeholder-count="10">
+<span style="padding: 7px 0; border-top: 1px solid #F0EFEA; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 600">{{c.club}}</span>
+<span style="padding: 7px 0; border-top: 1px solid #F0EFEA; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; color: #5A635D">{{c.n}}</span>
+<span style="padding: 7px 0; border-top: 1px solid #F0EFEA; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 15px">{{c.full}}</span>
+<span style="padding: 7px 0; border-top: 1px solid #F0EFEA; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 15px">{{c.ctrl}}</span>
+<span style="padding: 7px 0; border-top: 1px solid #F0EFEA; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 15px">{{c.trbl}}</span>
+<span style="padding: 7px 0; border-top: 1px solid #F0EFEA; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700">{{c.total}}</span>
+</sc-for>
+</div>
+</div>
+</section>
+<section style="margin: 0 20px; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 15px; font-weight: 700">2打目 残り距離別</h2><span style="font-size: 12px; color: #5A635D">ON率 ／ 上がりまで</span></div>
+<sc-for list="{{shotZone}}" as="z" hint-placeholder-count="10">
+<div style="display: grid; grid-template-columns: 88px minmax(0, 1fr) 40px 40px; gap: 8px; align-items: center; min-height: 26px">
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 14px">{{z.zone}} <span style="color: #5A635D; font-size: 12px">({{z.n}})</span></span>
+<div style="height: 12px; border-radius: 6px; background: #EEEDE7; overflow: hidden"><div style="width: {{z.w}}; height: 100%; background: #1D5A3A"></div></div>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 600; text-align: right">{{z.on}}</span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 15px; text-align: right; color: #5A635D">{{z.st}}</span>
+</div>
+</sc-for>
+</section>
+<section style="margin: 0 20px; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">2打目地点のライ別</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{lieCards}}" as="l" hint-placeholder-count="3">
+<div style="background: #F4F3EE; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 700">{{l.label}}</span>
+<span style="font-size: 12px; color: #5A635D">機会 {{l.n}}回</span>
+<span style="font-size: 12px; color: #5A635D">ON率</span><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 600; line-height: 1">{{l.on}}</span>
+<span style="font-size: 12px; color: #5A635D">スコア貢献度</span><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 600; line-height: 1">{{l.contrib}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{isAppr}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<section style="margin: 0 20px; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700">パーオンを外した後の100yd以内</h2>
+<div style="font-size: 13px; color: #5A635D; line-height: 1.6">パーオンを逃したホールで、100yd以内からグリーンに乗せたショットの寄り具合。</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; background: #F4F3EE; padding: 4px; border-radius: 12px">
+<sc-for list="{{apTabs}}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{t.pick}}" style="min-height: 44px; border-radius: 10px; border: 0; background: {{t.bg}}; color: {{t.fg}}; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer">{{t.label}}</button></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: 70px 34px repeat(4, minmax(0, 1fr)); font-size: 13px">
+<span style="padding: 6px 0; font-size: 11px; color: #5A635D; font-weight: 700">距離</span><span style="padding: 6px 0; font-size: 11px; color: #5A635D; font-weight: 700; text-align: right">回数</span><span style="padding: 6px 0; font-size: 11px; color: #5A635D; font-weight: 700; text-align: right">平均1st</span><span style="padding: 6px 0; font-size: 11px; color: #5A635D; font-weight: 700; text-align: right">2.5m内</span><span style="padding: 6px 0; font-size: 11px; color: #5A635D; font-weight: 700; text-align: right">5m超</span><span style="padding: 6px 0; font-size: 11px; color: #5A635D; font-weight: 700; text-align: right">寄せワン</span>
+<sc-for list="{{apRows}}" as="r" hint-placeholder-count="5">
+<span style="padding: 9px 0; border-top: 1px solid #F0EFEA; font-family: 'Barlow Condensed', sans-serif; font-size: 15px">{{r.zone}}</span>
+<span style="padding: 9px 0; border-top: 1px solid #F0EFEA; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; color: #5A635D">{{r.n}}</span>
+<span style="padding: 9px 0; border-top: 1px solid #F0EFEA; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 15px">{{r.avg}}</span>
+<span style="padding: 9px 0; border-top: 1px solid #F0EFEA; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 15px">{{r.in25}}</span>
+<span style="padding: 9px 0; border-top: 1px solid #F0EFEA; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 15px">{{r.over5}}</span>
+<span style="padding: 9px 0; border-top: 1px solid #F0EFEA; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700">{{r.ud}}</span>
+</sc-for>
+</div>
+<div style="font-size: 12px; color: #5A635D">{{apNote}}</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{isPutt}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="margin: 0 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{puttKpis}}" as="k" hint-placeholder-count="6">
+<div style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; color: #5A635D">{{k.label}}</span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.1">{{k.value}}</span>
+</div>
+</sc-for>
+</div>
+<section style="margin: 0 20px; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 15px; font-weight: 700">1stパット距離別</h2><span style="font-size: 12px; color: #5A635D">1パット率 ／ 平均PT</span></div>
+<sc-for list="{{puttZone}}" as="z" hint-placeholder-count="12">
+<div style="display: grid; grid-template-columns: 82px minmax(0, 1fr) 40px 36px; gap: 8px; align-items: center; min-height: 24px">
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 14px">{{z.zone}} <span style="color: #5A635D; font-size: 12px">({{z.n}})</span></span>
+<div style="height: 10px; border-radius: 5px; background: #EEEDE7; overflow: hidden"><div style="width: {{z.w}}; height: 100%; background: #2B5B87"></div></div>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 600; text-align: right">{{z.p1}}</span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 15px; text-align: right; color: #5A635D">{{z.avg}}</span>
+</div>
+</sc-for>
+</section>
+<section style="margin: 0 20px; background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 15px; font-weight: 700">ライン別 1stパットの結果</h2><span style="font-size: 12px; color: #5A635D">1パット率</span></div>
+<sc-for list="{{lineRows}}" as="r" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 70px minmax(0, 1fr) 40px; gap: 8px; align-items: center; min-height: 28px">
+<span style="font-size: 13px">{{r.v}} <span style="font-family: 'Barlow Condensed', sans-serif; color: #5A635D; font-size: 12px">({{r.n}})</span></span>
+<div style="display: flex; height: 14px; border-radius: 7px; overflow: hidden"><sc-for list="{{r.segs}}" as="g" hint-placeholder-count="3"><div style="width: {{g.w}}; background: {{g.c}}"></div></sc-for></div>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 600; text-align: right">{{r.p1}}</span>
+</div>
+</sc-for>
+<div style="display: flex; gap: 12px; font-size: 11px; color: #5A635D">
+<span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #9AA39D"></span>ショート</span>
+<span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #1D5A3A"></span>ジャスト</span>
+<span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #E0A36E"></span>オーバー</span>
+</div>
+</section>
+</div>
+</sc-if>
+</div>
+<nav aria-label="メインメニュー" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #E2E0D8; padding-bottom: 8px">
+<a href="Main.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #5A635D; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>ホーム</a>
+<a href="HoleInput.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #5A635D; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3l11 4-11 4"></path></svg></span>記録</a>
+<a href="Analysis.html" aria-current="page" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 700; color: #1D5A3A; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span>分析</a>
+<a href="Chat.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #5A635D; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg><span style="position: absolute; top: -4px; right: -8px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; background: #B4541A; color: #FFFFFF; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">3</span></span>チャット</a>
+</nav>
+</div>
+</template>
+<script src="../assets/dc.js"></script>
+<script src="../assets/seed.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/app.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    // 端末内に保存したラウンド（App.rounds）を engine（分析シートの式・修正後 fix=true）で集計。各値の元ブロックは assets/app.js の analysisD
+    const RAW = App.rounds();
+    const D = App.analysisD(RAW);
+    const X = App.habitsX(RAW);
+    const mdS = (d) => d ? Number(d.split('-')[1]) + '/' + Number(d.split('-')[2]) : '';
+    const st = this.state || {};
+    const tab = st.tab || 'score';
+    const ap = st.ap || 's3';
+    const fx = (x, n) => x == null ? '—' : x.toFixed(n);
+    const pct = (x) => x == null ? '—' : Math.round(x * 100) + '%';
+    const f2 = (x) => x == null ? '—' : x.toFixed(2);
+    const sg = (x) => x == null ? '—' : (x > 0 ? '+' : '') + x.toFixed(2);
+    const w = (x) => ((x || 0) * 100).toFixed(1) + '%';
+    const T = [['score','スコア'],['tee','ティー・パーオン'],['shot','ショット'],['appr','アプローチ'],['putt','パット']];
+    const C = { b: '#2B5B87', p: '#1D5A3A', bo: '#E0A36E', d: '#B4541A', t: '#6E2F0C' };
+    const parCards = [3,4,5].map((p) => ({ label: 'PAR' + p, avg: fx(D.par[p].avg, 2), toPar: D.par[p].avg == null ? '—' : sg(D.par[p].avg - p) }));
+    const parDist = [3,4,5].map((p) => {
+      const s = D.par[p];
+      return {
+      scopeLabel: X.nRounds + 'ラウンド · ' + X.nHoles + 'ホール' + (X.first ? ' · ' + X.first.slice(0, 4) + '/' + mdS(X.first) + '〜' + mdS(X.last) : ''), label: 'PAR' + p, n: s.n, segs: [
+        { l: 'バーディー', t: pct(s.birdie), w: w(s.birdie), c: C.b },
+        { l: 'パー', t: pct(s.par), w: w(s.par), c: C.p },
+        { l: 'ボギー', t: pct(s.bogey), w: w(s.bogey), c: C.bo },
+        { l: 'ダボ以上', t: pct(s.dbl), w: w(s.dbl), c: C.d } ] };
+    });
+    const holeZone = D.holeZone.map((z) => ({ zone: z.zone, n: z.n, toPar: sg(z.toPar),
+      segs: [['-1', C.b], ['0', C.p], ['1', C.bo], ['2', C.d], ['3', C.t]].map(([k, c]) => ({ w: w(z.c[k] / z.n), c })) }));
+    const g = D.miss.grid;
+    const V = [['over','奥'],['just','センター'],['short','手前']];
+    const missGrid = V.map(([v, l]) => ({ label: l, cells: ['left','center','right'].map((hz) => {
+      if (v === 'just' && hz === 'center') return { t: 'G', bg: '#E4EEE7', fg: '#1D5A3A' };
+      const x = g[v + '_' + hz] || 0;
+      return { t: pct(x), bg: 'rgba(180,84,26,' + Math.min(1, 0.1 + x * 2.6).toFixed(2) + ')', fg: x >= 0.3 ? '#FFFFFF' : '#4A2209' };
+    }) }));
+    const fg = D.fwGir;
+    const row = (label, k) => ({ label, p4: f2(fg['4_' + k].avg), n4: fg['4_' + k].n, p5: f2(fg['5_' + k].avg), n5: fg['5_' + k].n });
+    const lieLab = { Fw: 'FW', Rh: 'ラフ', Bk: 'バンカー' };
+    const apRows = D.approach[ap].map((r) => ({ zone: r.zone, n: r.n, avg: r.avgPt == null ? '—' : r.avgPt.toFixed(1) + 'm', in25: pct(r.in25), over5: pct(r.over5), ud: pct(r.updown) }));
+    const k = D.kpi;
+    const lineRow = (r) => ({ v: r.v, n: r.n, p1: pct(r.p1), segs: [{ w: w(r.short), c: '#9AA39D' }, { w: w(r.just), c: '#1D5A3A' }, { w: w(r.over), c: '#E0A36E' }] });
+    return {
+      tabs: T.map(([id, label]) => { const sel = id === tab; return { label, sel: sel ? 'true' : 'false', bg: sel ? '#17211B' : '#FFFFFF', fg: sel ? '#FFFFFF' : '#17211B', bd: sel ? '#17211B' : '#D6D3C9', pick: () => this.setState({ tab: id }) }; }),
+      isScore: tab === 'score', isTee: tab === 'tee', isShot: tab === 'shot', isAppr: tab === 'appr', isPutt: tab === 'putt',
+      parCards, parDist,
+      scoreLegend: [['バーディー', C.b], ['パー', C.p], ['ボギー', C.bo], ['ダボ以上', C.d]].map(([l, c]) => ({ l, c })),
+      holeZone,
+      zoneLegend: [['-1以下', C.b], ['0', C.p], ['+1', C.bo], ['+2', C.d], ['+3以上', C.t]].map(([l, c]) => ({ l, c })),
+      fwPct: pct(k.fwKeep),
+      fwSegs: [['L', '左', '#9FC3AE', '#17211B'], ['C', 'センター', '#1D5A3A', '#FFFFFF'], ['R', '右', '#9FC3AE', '#17211B'], ['OBorPN', 'OB/PN', '#B4541A', '#FFFFFF']].map(([key, l, c, fgc]) => ({ l, t: pct(D.fwSplit[key]), w: w(D.fwSplit[key]), c, fg: fgc, inner: D.fwSplit[key] > 0.1 ? l : '' })),
+      girPct: pct(k.gir), missN: D.miss.n, missGrid,
+      fwGirRows: [row('FWキープ ＋ パーオン', 'C_ON'), row('FWキープ ＋ 非パーオン', 'C_X'), row('FW外し ＋ パーオン', 'X_ON'), row('FW外し ＋ 非パーオン', 'X_X')],
+      p3On: f2(fg['3_ON'].avg), p3Off: f2(fg['3_X'].avg),
+      clubRows: D.club2.map((c) => ({ club: c.club, n: c.n, full: pct(c.full), ctrl: pct(c.ctrl), trbl: pct(c.trbl), total: pct(c.total) })),
+      shotZone: D.shotZone.map((z) => ({ zone: z.zone, n: z.n2, w: w(z.on2), on: pct(z.on2), st: z.strokes2 == null ? '—' : z.strokes2.toFixed(1) })),
+      lieCards: ['Fw','Rh','Bk'].map((key) => ({ label: lieLab[key], n: D.lie[key].n2, on: pct(D.lie[key].on2), contrib: sg(D.lie[key].contrib2) })),
+      apTabs: [['s2','2打目で乗せた'],['s3','3打目で乗せた']].map(([id, label]) => ({ label, bg: id === ap ? '#FFFFFF' : 'transparent', fg: id === ap ? '#17211B' : '#5A635D', pick: () => this.setState({ ap: id }) })),
+      apRows,
+      apNote: ap === 's2' ? '実質PAR3のグリーン周りからの寄せが対象になります。' : '実質PAR4の3打目の寄せが対象になります。',
+      puttKpis: [
+        { label: '平均パット/R', value: fx(k.avgPutts, 1) }, { label: '1Hあたり', value: fx(k.ptPerHole, 2) }, { label: '1パット率', value: pct(k.onePutt) },
+        { label: '3パット率', value: k.threePutt == null ? '—' : (k.threePutt * 100).toFixed(1) + '%' }, { label: 'パーオン時', value: fx(k.girPutts, 2) }, { label: '非パーオン時', value: fx(k.nonGirPutts, 2) } ],
+      puttZone: D.puttZone.map((z) => ({ zone: z.zone, n: z.n, w: w(z.p1), p1: pct(z.p1), avg: fx(z.avg, 1) })),
+      lineRows: D.lineSlope.map(lineRow).concat(D.lineBreak.map(lineRow))
+    };
+  }
+}
+DC.mount(Component);
+</script>
+</body>
+</html>

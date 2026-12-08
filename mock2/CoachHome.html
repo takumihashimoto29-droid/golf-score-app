@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>生徒一覧（コーチ）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D5A3A}a:hover{color:#123D27}
+</style>
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="min-height: 100vh; box-sizing: border-box; background: #F4F3EE; color: #17211B; font-family: 'Zen Kaku Gothic New', sans-serif">
+<header style="background: #17211B; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; min-height: 60px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+<span style="font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: 0.06em">SHOT DATA <span style="font-weight: 500; opacity: 0.8">for Coach</span></span>
+<nav aria-label="コーチメニュー" style="display: flex; gap: 4px">
+<a href="CoachHome.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; color: #FFFFFF; font-size: 14px; text-decoration: none; border-bottom: 2px solid #9FC3AE">生徒一覧</a>
+</nav>
+</div>
+<span style="font-size: 14px">担当コーチ</span>
+</div>
+</header>
+<main style="max-width: 1280px; margin: 0 auto; padding: 32px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 26px; font-weight: 700">生徒一覧</h1>
+<div style="font-size: 13px; color: #5A635D">データを共有している生徒 1名（見本）</div>
+</div>
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1px dashed #1D5A3A; background: #FFFFFF; color: #1D5A3A; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer">＋ 生徒とデータを連携</button>
+</div>
+<section style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 8px 8px 0">
+<div style="overflow-x: auto">
+<div style="display: grid; grid-template-columns: minmax(180px, 2fr) repeat(7, minmax(0, 1fr)) minmax(160px, 1.4fr) 110px; min-width: 1100px; align-items: center">
+<span style="padding: 10px 12px; font-size: 12px; font-weight: 700; color: #5A635D; text-align: left; white-space: nowrap; border-bottom: 1px solid #E2E0D8">生徒</span><span style="padding: 10px 12px; font-size: 12px; font-weight: 700; color: #5A635D; text-align: right; white-space: nowrap; border-bottom: 1px solid #E2E0D8">ラウンド数</span><span style="padding: 10px 12px; font-size: 12px; font-weight: 700; color: #5A635D; text-align: right; white-space: nowrap; border-bottom: 1px solid #E2E0D8">平均スコア</span><span style="padding: 10px 12px; font-size: 12px; font-weight: 700; color: #5A635D; text-align: right; white-space: nowrap; border-bottom: 1px solid #E2E0D8">ベスト</span><span style="padding: 10px 12px; font-size: 12px; font-weight: 700; color: #5A635D; text-align: right; white-space: nowrap; border-bottom: 1px solid #E2E0D8">直近</span><span style="padding: 10px 12px; font-size: 12px; font-weight: 700; color: #5A635D; text-align: right; white-space: nowrap; border-bottom: 1px solid #E2E0D8">平均パット</span><span style="padding: 10px 12px; font-size: 12px; font-weight: 700; color: #5A635D; text-align: right; white-space: nowrap; border-bottom: 1px solid #E2E0D8">パーオン率</span><span style="padding: 10px 12px; font-size: 12px; font-weight: 700; color: #5A635D; text-align: right; white-space: nowrap; border-bottom: 1px solid #E2E0D8">FWキープ率</span><span style="padding: 10px 12px; font-size: 12px; font-weight: 700; color: #5A635D; text-align: left; white-space: nowrap; border-bottom: 1px solid #E2E0D8">最終ラウンド</span><span style="padding: 10px 12px; font-size: 12px; font-weight: 700; color: #5A635D; text-align: right; white-space: nowrap; border-bottom: 1px solid #E2E0D8"></span>
+<span style="padding: 14px 12px; border-bottom: 1px solid #F0EFEA; display: flex; align-items: center; gap: 10px"><span style="width: 36px; height: 36px; border-radius: 18px; background: #E4EEE7; color: #1D5A3A; display: inline-flex; align-items: center; justify-content: center; font-weight: 700">生</span><span style="font-size: 15px; font-weight: 700">{{s.name}}</span></span>
+<span style="padding: 14px 12px; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; white-space: nowrap; border-bottom: 1px solid #F0EFEA">{{s.nR}}</span><span style="padding: 14px 12px; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; white-space: nowrap; border-bottom: 1px solid #F0EFEA">{{s.avg}}</span><span style="padding: 14px 12px; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; white-space: nowrap; border-bottom: 1px solid #F0EFEA">{{s.best}}</span><span style="padding: 14px 12px; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; white-space: nowrap; border-bottom: 1px solid #F0EFEA">{{s.last}}</span><span style="padding: 14px 12px; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; white-space: nowrap; border-bottom: 1px solid #F0EFEA">{{s.putts}}</span><span style="padding: 14px 12px; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; white-space: nowrap; border-bottom: 1px solid #F0EFEA">{{s.gir}}</span><span style="padding: 14px 12px; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 18px; white-space: nowrap; border-bottom: 1px solid #F0EFEA">{{s.fw}}</span>
+<span style="padding: 14px 12px; font-size: 13px; border-bottom: 1px solid #F0EFEA; white-space: nowrap">{{s.lastRound}}</span>
+<span style="padding: 10px 12px; border-bottom: 1px solid #F0EFEA; text-align: right"><a href="CoachStudent.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border-radius: 10px; background: #1D5A3A; color: #FFFFFF; font-size: 13px; font-weight: 700; text-decoration: none">分析を見る</a></span>
+</div>
+</div>
+</section>
+<div style="font-size: 12px; color: #5A635D">数値は、この端末に保存したラウンド（{{s.nR}}ラウンド）から計算しています。表示している生徒・コース・スコアはすべて架空です（生徒との連携の方法は未決定）。</div>
+</main>
+</div>
+</template>
+<script src="../assets/dc.js"></script>
+<script src="../assets/seed.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/app.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    // 端末内に保存したラウンド（App.rounds）から。平均スコア＝分析 E2、平均パット＝分析 A2、パーオン率＝分析 E20、FWキープ率＝分析 E14
+    const RAW = App.rounds();
+    const L = App.roundList(RAW);
+    const n = L.length;
+    const B = n ? App.eng(RAW, 'all').B : null;
+    const pc = (x) => x == null ? '—' : Math.round(x * 100) + '%';
+    const lr = L[n - 1];
+    return { s: { name: '見本 太郎（架空）', nR: n, avg: B ? B.stroke.v[0][0].toFixed(1) : '—', best: n ? Math.min(...L.map((x) => x.s)) : '—', last: lr ? lr.s : '—',
+      putts: B ? B.putting.v[0][0].toFixed(1) : '—', gir: B ? pc(B.gir.v[0][0]) : '—', fw: B ? pc(B.fw.v[0][0]) : '—', lastRound: lr ? App.ymdS(lr.d) + ' ' + lr.c : '—' } };
+  }
+}
+DC.mount(Component);
+</script>
+</body>
+</html>
