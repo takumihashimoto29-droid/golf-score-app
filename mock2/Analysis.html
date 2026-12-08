@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>マイ分析</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +43,7 @@ a{color:#1D5A3A}a:hover{color:#123D27}
 </div>
 </div>
 </section>
-<div role="tablist" aria-label="分析カテゴリ" style="padding: 0 20px; display: flex; gap: 6px; overflow-x: auto">
+<div role="tablist" aria-label="分析カテゴリ" style="flex-shrink: 0; padding: 0 20px 4px; display: flex; gap: 6px; overflow-x: auto">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
 <button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="flex-shrink: 0; min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer">{{t.label}}</button>
 </sc-for>
@@ -364,9 +365,12 @@ class Component extends DCLogic {
     // 案：何ラウンドたまったら どの分析を出すか（しきい値は仮。分析の中身はコーチ側と同じブロック）
     const MS = [[1, 'スコアとパット'], [3, 'ティーショットとパーオンの傾向'], [5, '番手別のショット'], [8, 'アプローチの距離別'], [10, 'パットの傾斜と曲がりの組み合わせ（9通り）']];
     const nR = X.nRounds;
-    const nextM = MS.find((m) => m[0] > nR) || MS[MS.length - 1];
-    const nowM = MS.filter((m) => m[0] === nR)[0];
-    const remain = Math.max(0, nextM[0] - nR);
+    // 「スコアとパット」は全ラウンド、それ以外は1打ごとの詳細（ティーショットの結果・1stパットの距離など）があるラウンドだけを数える
+    const nD = App.rounds().filter((r) => r.src !== 'photo' && r.h.some((h) => h.teeResult || (h.pt1 && h.pt1.dist != null))).length;
+    const cntOf = (m) => (m[0] === 1 ? nR : nD);
+    const nextM = MS.find((m) => m[0] > cntOf(m)) || MS[MS.length - 1];
+    const nowM = MS.filter((m) => m[0] === cntOf(m))[0];
+    const remain = Math.max(0, nextM[0] - cntOf(nextM));
     const HB = {
       // 見出しは数字の大小で決める（文面は案）
       miss: (h) => ({ title: h.v >= 0.5 ? 'パーオンを外すと、手前が多い' : 'パーオンを外す方向は、手前に偏っていない', value: pct(h.v), sub: '外した' + h.n + 'ホールのうち手前（左・真ん中・右の合計）' }),
@@ -376,11 +380,11 @@ class Component extends DCLogic {
     const lineRow = (r) => ({ v: r.v, n: r.n, p1: pct(r.p1), segs: [{ w: w(r.short), c: '#9AA39D' }, { w: w(r.just), c: '#1D5A3A' }, { w: w(r.over), c: '#E0A36E' }] });
     return {
       scopeLabel: nR + 'ラウンド · ' + X.nHoles + 'ホール' + (X.first ? ' · ' + X.first.slice(0, 4) + '/' + md(X.first) + '〜' + md(X.last) : ''),
-      progSay: (nowM ? nR + 'ラウンドたまって、「' + nowM[1] + '」が見られるようになりました。' : '') + (remain ? 'あと' + remain + 'ラウンドで「' + nextM[1] + '」が見られます。' : ''),
-      progLabel: '次の分析まで', progCount: nR + ' / ' + nextM[0] + 'ラウンド', progMax: nextM[0], progNow: nR, progW: Math.min(100, nR / nextM[0] * 100).toFixed(1) + '%',
-      milestones: MS.map(([n, label]) => { const done = n <= nR; const isNew = n === nR;
+      progSay: (nowM ? cntOf(nowM) + 'ラウンドたまって、「' + nowM[1] + '」が見られるようになりました。' : '') + (remain ? 'あと' + remain + 'ラウンド' + (nextM[0] === 1 ? '' : '（1打ごとの記録）') + 'で「' + nextM[1] + '」が見られます。' : ''),
+      progLabel: '次の分析まで', progCount: cntOf(nextM) + ' / ' + nextM[0] + 'ラウンド', progMax: nextM[0], progNow: cntOf(nextM), progW: Math.min(100, cntOf(nextM) / nextM[0] * 100).toFixed(1) + '%',
+      milestones: MS.map(([n, label]) => { const c = n === 1 ? nR : nD; const done = n <= c; const isNew = n === c;
         return { label, mark: done ? '✓' : '', dotBg: done ? '#1D5A3A' : '#FFFFFF', dotBd: done ? '#1D5A3A' : '#C9C6BB', fg: done ? '#17211B' : '#5A635D',
-          state: isNew ? 'NEW' : done ? n + 'ラウンド〜' : 'あと' + (n - nR) + 'ラウンド', stFg: isNew ? '#B4541A' : done ? '#5A635D' : '#17211B' }; }),
+          state: isNew ? 'NEW' : done ? n + 'ラウンド〜' : 'あと' + (n - c) + 'ラウンド', stFg: isNew ? '#B4541A' : done ? '#5A635D' : '#17211B' }; }),
       habitScope: nR + 'ラウンドの記録から。数字はコーチ側の分析と同じ計算です。',
       habits: X.habits.map((h) => HB[h.key](h)),
       habitRefs: X.habits.map((h, n) => (n + 1) + '）' + h.ref).join('　'),
@@ -416,5 +420,6 @@ class Component extends DCLogic {
 }
 DC.mount(Component);
 </script>
+<script src="../assets/notes.js"></script>
 </body>
 </html>

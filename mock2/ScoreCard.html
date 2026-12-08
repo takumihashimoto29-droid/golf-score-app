@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>スコアカードで記録</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,11 +40,27 @@ a{color:#1D5A3A}a:hover{color:#123D27}
 </div>
 </sc-if>
 <sc-if value="{{busy}}"><div role="status" style="background: #E4EEE7; color: #1D5A3A; border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 700">{{busyText}}</div></sc-if>
-<sc-if value="{{hasErr}}"><div role="alert" style="background: #FBEFE6; color: #6B3410; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.6">{{err}}</div></sc-if>
+<sc-if value="{{hasErr}}"><div role="alert" style="background: #FBEFE6; color: #6B3410; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.6; display: flex; flex-direction: column; gap: 8px"><span>{{err}}</span><sc-if value="{{canFallback}}"><button type="button" onClick="{{fallbackA}}" style="align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #1D5A3A; background: #FFFFFF; color: #1D5A3A; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer">端末内の読み取りで読み直す</button></sc-if></div></sc-if>
 <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px">
 <label style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 60px; border-radius: 16px; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 17px; font-weight: 700; cursor: pointer; box-sizing: border-box; position: relative; overflow: hidden; border: 0; background: #1D5A3A; color: #FFFFFF">カメラで撮る<input type="file" accept="image/*" capture="environment" onChange="{{onPhoto}}" aria-label="カメラで撮る" style="position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer"></label>
 <label style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 60px; border-radius: 16px; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 17px; font-weight: 700; cursor: pointer; box-sizing: border-box; position: relative; overflow: hidden; border: 1px solid #1D5A3A; background: #FFFFFF; color: #1D5A3A">写真を選ぶ<input type="file" accept="image/*" onChange="{{onPhoto}}" aria-label="写真を選ぶ" style="position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer"></label>
 </div>
+<section aria-label="読み取り方法" style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="font-size: 13px; font-weight: 700">読み取り方法</span><div role="radiogroup" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #F4F3EE; border-radius: 10px; padding: 3px">
+<button type="button" role="radio" aria-checked="{{isA}}" onClick="{{pickA}}" style="min-height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: {{aBg}}; color: {{aFg}}; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer">端末内（無料）</button>
+<button type="button" role="radio" aria-checked="{{isB}}" onClick="{{pickB}}" style="min-height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: {{bBg}}; color: {{bFg}}; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer">Claude（自分のキー）</button>
+</div></div>
+<sc-if value="{{isA}}"><span style="font-size: 12px; line-height: 1.6; color: #5A635D">この端末の中で読みます。写真はどこにも送りません。手書きの数字は読めないことがあります。</span></sc-if>
+<sc-if value="{{isB}}">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700">Anthropic の API キー<input type="password" autocomplete="off" spellcheck="false" value="{{keyVal}}" onChange="{{setKey}}" placeholder="sk-ant-…" style="height: 44px; box-sizing: border-box; border: 1px solid #D6D3C9; border-radius: 10px; padding: 0 12px; font-size: 16px; color: #17211B; background: #FFFFFF; width: 100%; min-width: 0"></label>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; min-width: 0">モデル<select onChange="{{setModel}}" style="height: 44px; box-sizing: border-box; border: 1px solid #D6D3C9; border-radius: 10px; padding: 0 8px; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 15px; color: #17211B; background: #FFFFFF; width: 100%; min-width: 0"><sc-for list="{{models}}" as="m"><option value="{{m.id}}" selected="{{m.sel}}">{{m.label}}</option></sc-for></select></label>
+<button type="button" onClick="{{clearKey}}" disabled="{{noKey}}" style="min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #B4541A; background: #FFFFFF; color: #B4541A; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer">キーを消す</button>
+</div>
+<span style="font-size: 12px; color: #17211B">{{costLine}}</span>
+<span style="font-size: 11px; line-height: 1.6; color: #5A635D">キーはこの端末のブラウザの中にだけ保存し、写真とキーは Anthropic（api.anthropic.com）にだけ送ります。読めないとき・失敗したときは端末内の読み取りに切り替えられます。</span>
+</sc-if>
+</section>
 <div style="display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px">
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; min-width: 0">コース名<input type="text" value="{{cVal}}" onChange="{{setC}}" placeholder="例：あおぞら台CC" style="height: 44px; box-sizing: border-box; border: 1px solid #D6D3C9; border-radius: 12px; padding: 0 12px; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 16px; color: #17211B; background: #FFFFFF; width: 100%; min-width: 0"></label>
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; min-width: 0">日付<input type="date" value="{{dVal}}" onChange="{{setD}}" style="height: 44px; box-sizing: border-box; border: 1px solid #D6D3C9; border-radius: 12px; padding: 0 12px; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 16px; color: #17211B; background: #FFFFFF; width: 100%; min-width: 0"></label>
@@ -61,8 +78,8 @@ a{color:#1D5A3A}a:hover{color:#123D27}
 <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
 <div style="flex-shrink: 0; padding: 4px 20px 8px; display: flex; flex-direction: column; gap: 6px">
 <h1 style="margin: 0; font-size: 22px; font-weight: 700">読み取った結果を確認</h1>
-<sc-if value="{{hasOcrNote}}"><div style="background: #E4EEE7; color: #1D5A3A; border-radius: 10px; padding: 8px 10px; font-size: 12px; line-height: 1.6">{{ocrNote}}</div></sc-if>
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 12px; color: #5A635D">PAR はタップで 3→4→5。色つきのマスは要確認</span><sc-if value="{{hasImg}}"><button type="button" onClick="{{toggleImg}}" style="flex-shrink: 0; min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #1D5A3A; background: #FFFFFF; color: #1D5A3A; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer">{{imgBtn}}</button></sc-if></div>
+<sc-if value="{{hasOcrNote}}"><div style="background: #E4EEE7; color: #1D5A3A; border-radius: 10px; padding: 8px 10px; font-size: 12px; line-height: 1.6">{{ocrNote}}<sc-if value="{{canFallback}}"> <button type="button" onClick="{{fallbackA}}" style="min-height: 32px; padding: 0 8px; border: 0; background: transparent; color: #1D5A3A; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 12px; font-weight: 700; text-decoration: underline; cursor: pointer">端末内の読み取りで読み直す</button></sc-if></div></sc-if>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 12px; color: #5A635D">PAR はタップで 3→4→5。色つき・空欄（—）のマスは要確認</span><sc-if value="{{hasImg}}"><button type="button" onClick="{{toggleImg}}" style="flex-shrink: 0; min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #1D5A3A; background: #FFFFFF; color: #1D5A3A; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer">{{imgBtn}}</button></sc-if></div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-size: 13px; color: #5A635D">{{courseLabel}} · 違うところは −／＋ で直せます</span></div>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
 <sc-for list="{{totals}}" as="t" hint-placeholder-count="4"><div style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 12px; padding: 6px 8px; display: flex; flex-direction: column"><span style="font-size: 11px; color: #5A635D">{{t.l}}</span><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.1">{{t.v}}</span></div></sc-for>
@@ -80,9 +97,10 @@ a{color:#1D5A3A}a:hover{color:#123D27}
 </div></sc-if>
 </sc-for>
 </div>
+<sc-if value="{{hasSaveMsg}}"><div role="alert" style="flex-shrink: 0; margin: 8px 20px 0; background: #FBEFE6; color: #6B3410; border-radius: 10px; padding: 8px 10px; font-size: 13px; line-height: 1.6">{{saveMsg}}</div></sc-if>
 <div style="flex-shrink: 0; padding: 10px 20px 12px; display: flex; gap: 8px">
 <button type="button" onClick="{{retake}}" style="flex-shrink: 0; min-height: 56px; padding: 0 16px; border-radius: 14px; border: 1px solid #1D5A3A; background: #FFFFFF; color: #1D5A3A; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer">撮り直す</button>
-<button type="button" onClick="{{save}}" style="flex: 1; min-height: 56px; border-radius: 14px; border: 0; background: #1D5A3A; color: #FFFFFF; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer">この内容で保存</button>
+<button type="button" onClick="{{save}}" style="flex: 1; min-height: 56px; border-radius: 14px; border: 0; background: #1D5A3A; color: #FFFFFF; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer">{{saveLabel}}</button>
 </div>
 </div>
 </sc-if>
@@ -128,6 +146,7 @@ a{color:#1D5A3A}a:hover{color:#123D27}
 <script src="../assets/engine.js"></script>
 <script src="../assets/app.js"></script>
 <script src="../assets/ocr.js"></script>
+<script src="../assets/ocr-claude.js"></script>
 <script>
 class Component extends DCLogic {
   renderVals() {
@@ -138,20 +157,25 @@ class Component extends DCLogic {
     const holes = st.holes || blank();
     const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
     const on = (x) => (x.sc - x.pt) <= x.par - 2;
-    const upd = (k, f, d) => () => { const c = holes.map((x) => ({ ...x })); c[k][f] = Math.max(f === 'sc' ? 1 : 0, c[k][f] + d); c[k][f + 'Miss'] = false; this.setState({ holes: c }); };
-    const parCycle = (k) => () => { const c = holes.map((x) => ({ ...x })); c[k].par = c[k].par === 5 ? 3 : c[k].par + 1; c[k].parGuess = false; this.setState({ holes: c }); };
-    const sc = sum(holes, (x) => x.sc), pt = sum(holes, (x) => x.pt), par = sum(holes, (x) => x.par);
+    // 読めなかったマスは null（空欄・色つき）。−／＋を押すと、空欄ならスコア＝PAR・パット＝2 から始める
+    const upd = (k, f, d) => () => { const c = holes.map((x) => ({ ...x })); c[k][f] = c[k][f] == null ? (f === 'sc' ? c[k].par : 2) : Math.max(f === 'sc' ? 1 : 0, c[k][f] + d); c[k][f + 'Miss'] = false; this.setState({ holes: c, saveMsg: null, armed: false }); };
+    const parCycle = (k) => () => { const c = holes.map((x) => ({ ...x })); c[k].par = c[k].par === 5 ? 3 : c[k].par + 1; c[k].parGuess = false; this.setState({ holes: c, saveMsg: null, armed: false }); };
+    const sum0 = (a, f) => a.reduce((s, x) => s + (f(x) ?? 0), 0);
+    const nBlank = holes.filter((x) => x.sc == null).length + holes.filter((x) => x.pt == null).length;
+    const nMark = holes.filter((x) => (x.scMiss && x.sc != null) || (x.ptMiss && x.pt != null) || x.parGuess).length;
+    const q = (a, f) => (a.some((x) => f(x) == null) ? sum0(a, f) + '+?' : sum0(a, f));
+    const sc = sum0(holes, (x) => x.sc), pt = sum0(holes, (x) => x.pt), par = sum(holes, (x) => x.par);
     const out = holes.slice(0, 9), inn = holes.slice(9);
-    const off = holes.filter((x) => !on(x));
+    const off = nBlank ? [] : holes.filter((x) => !on(x));
     const ud = off.filter((x) => x.sc <= x.par && x.pt <= 1).length;
     const tp = sc - par;
     const cVal = st.c ?? '', dVal = st.d ?? App.today();
     const rows = [];
     holes.forEach((x, k) => {
-      const d = x.sc - x.par;
-      rows.push({ isHole: true, isSub: false, no: x.no, par: x.par, sc: x.sc, pt: x.pt, scFg: d < 0 ? '#2B5B87' : d > 0 ? '#B4541A' : '#17211B', parCycle: parCycle(k), parBg: x.parGuess ? '#FBEFE6' : '#FFFFFF', scBg: x.scMiss ? '#FBEFE6' : 'transparent', ptBg: x.ptMiss ? '#FBEFE6' : 'transparent',
+      const d = x.sc == null ? 0 : x.sc - x.par;
+      rows.push({ isHole: true, isSub: false, no: x.no, par: x.par, sc: x.sc ?? '—', pt: x.pt ?? '—', scFg: d < 0 ? '#2B5B87' : d > 0 ? '#B4541A' : '#17211B', parCycle: parCycle(k), parBg: x.parGuess ? '#FBEFE6' : '#FFFFFF', scBg: x.scMiss ? '#FBEFE6' : 'transparent', ptBg: x.ptMiss ? '#FBEFE6' : 'transparent',
         scDn: upd(k, 'sc', -1), scUp: upd(k, 'sc', 1), ptDn: upd(k, 'pt', -1), ptUp: upd(k, 'pt', 1) });
-      if (k === 8 || k === 17) { const P = k === 8 ? out : inn; rows.push({ isHole: false, isSub: true, label: k === 8 ? 'OUT' : 'IN', par: sum(P, (y) => y.par), sc: sum(P, (y) => y.sc), pt: sum(P, (y) => y.pt) }); }
+      if (k === 8 || k === 17) { const P = k === 8 ? out : inn; rows.push({ isHole: false, isSub: true, label: k === 8 ? 'OUT' : 'IN', par: sum(P, (y) => y.par), sc: q(P, (y) => y.sc), pt: q(P, (y) => y.pt) }); }
     });
     // 写真を受け取ったら：縮小して表示し、読み取り（App.readCard があれば）→ 確認画面へ
     const onPhoto = (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) readPhoto(f); };
@@ -159,18 +183,39 @@ class Component extends DCLogic {
       try { const b = await (await fetch('../assets/sample-card.jpg')).blob(); if (!st.c) this.setState({ c: 'さざなみ台CC（見本）' }); readPhoto(b); }
       catch (err) { this.setState({ err: '見本の写真を読み込めませんでした。' }); }
     };
+    // 読み取り方法：A＝端末内（ocr.js）、B＝Claude（ocr-claude.js、使う人のキー）。キーはこの端末の localStorage にだけ保存
+    const KEY = 'gsa.mock2.claudeKey';
+    const lsGet = (k) => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+    const method = st.method || App.get('ocrMethod', 'a');
+    const keyVal = st.key ?? lsGet(KEY);
+    const modelId = st.model || App.get('claudeModel', App.CLAUDE_DEFAULT_MODEL);
+    const toHoles = (r) => blank().map((x, k) => { const o = r.holes[k] || {}; return { no: x.no, par: o.par ?? x.par, sc: o.sc ?? null, pt: o.pt ?? null, scMiss: o.sc == null || !!o.scGuess, ptMiss: o.pt == null || !!o.ptGuess, parGuess: o.par == null || !!o.parGuess }; });
+    const runRead = async (img, m) => {
+      const prog = (t) => this.setState({ busyText: t });
+      this.setState({ busy: true, err: null, busyText: '読み取っています…', usedB: m === 'b' });
+      try {
+        const r = m === 'b' ? await App.readCardClaude(img, { key: keyVal, model: modelId }, prog) : await App.readCard(img, prog);
+        this.setState({ busy: false, step: 'check', holes: toHoles(r), ocrNote: r.note || '', saveMsg: null, armed: false });
+      } catch (err) {
+        console.error(err);
+        this.setState({ busy: false, step: 'shoot', err: (m === 'b' ? 'Claude で読み取れませんでした（' : '読み取れませんでした（') + (err && err.message || err) + '）。' + (m === 'b' ? '端末内の読み取りで読み直すか、' : 'もう一度撮るか、') + '手で入力してください。' });
+      }
+    };
     const readPhoto = async (f) => {
       this.setState({ busy: true, busyText: '写真を読み込んでいます…', err: null });
       try {
         const img = await App.loadImage(f);
-        this.setState({ img: img.url, busyText: '読み取っています…' });
-        if (App.readCard) {
-          const r = await App.readCard(img, (t) => this.setState({ busyText: t }));
-          const hs = blank().map((x, k) => { const o = r.holes[k] || {}; return { no: x.no, par: o.par ?? x.par, sc: o.sc ?? x.sc, pt: o.pt ?? x.pt, scMiss: o.sc == null || !!o.scGuess, ptMiss: o.pt == null || !!o.ptGuess, parGuess: o.par == null || !!o.parGuess }; });
-          this.setState({ busy: false, step: 'check', holes: hs, ocrNote: r.note || '' });
-        } else this.setState({ busy: false, step: 'check', holes: blank(), ocrNote: '' });
-      } catch (err) { console.error(err); this.setState({ busy: false, err: '読み取れませんでした（' + (err && err.message || err) + '）。もう一度撮るか、手で入力してください。' }); }
+        this.lastImg = img;
+        this.setState({ img: img.url });
+        await runRead(img, method === 'b' && keyVal ? 'b' : 'a');
+      } catch (err) { console.error(err); this.setState({ busy: false, err: '写真を読み込めませんでした（' + (err && err.message || err) + '）。' }); }
     };
+    const fallbackA = () => { if (this.lastImg) runRead(this.lastImg, 'a'); };
+    const pick = (m) => () => { App.set('ocrMethod', m); this.setState({ method: m }); };
+    const setKey = (e) => { const v = e.target.value.trim(); try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (er) { /* 保存できない環境 */ } this.setState({ key: v }); };
+    const clearKey = () => { try { localStorage.removeItem(KEY); } catch (er) { /* */ } this.setState({ key: '' }); };
+    const setModel = (e) => { App.set('claudeModel', e.target.value); this.setState({ model: e.target.value }); };
+    const on1 = (b) => (b ? '#1D5A3A' : 'transparent'), fg1 = (b) => (b ? '#FFFFFF' : '#1D5A3A');
     const ST = [['shoot', '撮る'], ['check', '確認・直す'], ['saved', '保存']];
     const si = ST.findIndex((s) => s[0] === step);
     return {
@@ -179,15 +224,24 @@ class Component extends DCLogic {
       gridCells: Array.from({ length: 50 }, (_, n) => n),
       undecided: ['写真での記録を、ラウンド中の入力の代わりにするか、ラウンド後のまとめ入力として足すか', '読み取る範囲：スコアとパットだけか、ホールの距離・手書きのメモや記号までか', '同伴者の行と、そのデータをどう扱うか', '写真だけのラウンドは分析できる範囲が狭いことを、ユーザー・コーチにどう見せるか'],
       hasImg: !!st.img, noImg: !st.img, img: st.img || '', busy: !!st.busy, busyText: st.busyText || '', hasErr: !!st.err, err: st.err || '',
+      isA: method !== 'b', isB: method === 'b', pickA: pick('a'), pickB: pick('b'), aBg: on1(method !== 'b'), aFg: fg1(method !== 'b'), bBg: on1(method === 'b'), bFg: fg1(method === 'b'),
+      keyVal, setKey, clearKey, noKey: !keyVal, setModel, costLine: App.claudeCostLine(modelId),
+      models: App.CLAUDE_MODELS.map((m) => ({ id: m.id, label: m.label, sel: m.id === modelId })),
+      canFallback: !!(st.usedB && this.lastImg && !st.busy), fallbackA,
       onPhoto, trySample, cVal, dVal, setC: (e) => this.setState({ c: e.target.value }), setD: (e) => this.setState({ d: e.target.value }),
       manualLabel: st.img ? '読み取らずに手で入力する' : '写真なしで手入力する', manual: () => this.setState({ step: 'check', holes: st.holes || blank(), ocrNote: '' }),
       showImg: !!(st.img && st.showImg), imgBtn: st.showImg ? '写真を閉じる' : '写真と見比べる', toggleImg: () => this.setState({ showImg: !st.showImg }),
       hasOcrNote: !!st.ocrNote, ocrNote: st.ocrNote || '',
-      retake: () => this.setState({ step: 'shoot', holes: null, img: null, ocrNote: '' }),
-      save: () => { const id = App.saveRound({ c: (cVal || '').trim() || 'コース名なし', d: dVal || App.today(), src: 'photo', h: holes.map((x) => ({ no: x.no, yd: null, par: x.par, score: x.sc, putts: x.pt })) }); this.setState({ step: 'saved', savedId: id }); },
+      retake: () => this.setState({ step: 'shoot', holes: null, img: null, ocrNote: '', err: null, usedB: false, saveMsg: null, armed: false }),
+      hasSaveMsg: !!st.saveMsg, saveMsg: st.saveMsg || '', saveLabel: st.armed ? 'このまま保存する' : 'この内容で保存',
+      save: () => {
+        // 空欄が残っていたら保存しない。色つき（読めずに直していない・推定）が残っていたら一言確かめ、もう一度押したら保存
+        if (nBlank) { this.setState({ saveMsg: '空欄が' + nBlank + 'マスあります。−／＋で数字を入れてから保存してください。', armed: false }); return; }
+        if (nMark && !st.armed) { this.setState({ saveMsg: '色のついたマスが' + nMark + 'ホール分残っています。写真と見比べて合っていれば、もう一度押すと保存します。', armed: true }); return; }
+        const id = App.saveRound({ c: (cVal || '').trim() || 'コース名なし', d: dVal || App.today(), src: 'photo', h: holes.map((x) => ({ no: x.no, yd: null, par: x.par, score: x.sc, putts: x.pt })) }); this.setState({ step: 'saved', savedId: id, saveMsg: null, armed: false }); },
       roundHref: 'Round.html?r=' + encodeURIComponent(st.savedId || ''), editHref: 'HoleInput.html?edit=' + encodeURIComponent(st.savedId || ''),
       courseLabel: ((cVal || '').trim() || 'コース名なし') + ' ' + App.ymdS(dVal),
-      totals: [{ l: 'スコア', v: sc }, { l: '対PAR', v: tp === 0 ? 'E' : (tp > 0 ? '+' + tp : String(tp)) }, { l: 'パット', v: pt }, { l: 'OUT / IN', v: sum(out, (x) => x.sc) + '/' + sum(inn, (x) => x.sc) }],
+      totals: [{ l: 'スコア', v: q(holes, (x) => x.sc) }, { l: '対PAR', v: nBlank ? '—' : tp === 0 ? 'E' : (tp > 0 ? '+' + tp : String(tp)) }, { l: 'パット', v: q(holes, (x) => x.pt) }, { l: 'OUT / IN', v: q(out, (x) => x.sc) + '/' + q(inn, (x) => x.sc) }],
       rows, sumSc: sc, sumPt: pt,
       photoStats: [{ l: 'スコア', v: sc }, { l: 'パット', v: pt }, { l: 'パーオン', v: holes.filter(on).length + '/18' }, { l: '1パット', v: holes.filter((x) => x.pt === 1).length }, { l: '3パット', v: holes.filter((x) => x.pt >= 3).length }, { l: '寄せワン', v: ud + '/' + off.length }],
       photoYes: ['パッティングデータ（パット数・1パット率・3パット率・パーオン時と非パーオン時のパット・寄せワン率）', '平均ストローク・18ホール換算', '各スコア獲得率（PAR3・4・5別）', 'パーオン率', 'Fwキープとスコアのうち PAR3 の2行（パーオン時・非パーオン時の平均スコア）'],
@@ -200,5 +254,6 @@ class Component extends DCLogic {
 }
 DC.mount(Component);
 </script>
+<script src="../assets/notes.js"></script>
 </body>
 </html>

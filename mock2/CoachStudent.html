@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>生徒の分析（コーチ）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,7 +86,7 @@ a{color:#1D5A3A}a:hover{color:#123D27}
 <sc-if value="{{s.isBars}}" hint-placeholder-val="{{false}}">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <sc-for list="{{s.crows}}" as="cr" hint-placeholder-count="5">
-<div style="display: grid; grid-template-columns: {{s.lw}} minmax(0, 1fr); gap: 10px; align-items: center">
+<div style="display: grid; grid-template-columns: minmax(64px, {{s.lw}}) minmax(150px, 1fr); gap: 10px; align-items: center">
 <span style="font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{cr.label}}</span>
 <div style="display: flex; flex-direction: column; gap: 3px">
 <sc-for list="{{cr.bars}}" as="b" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 8px"><div style="flex: 1; height: 12px; border-radius: 6px; background: #EEEDE7; overflow: hidden"><div style="width: {{b.w}}; height: 100%; border-radius: 6px; background: {{b.c}}"></div></div><span style="width: 64px; flex-shrink: 0; text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 600; color: {{b.tc}}">{{b.t}}</span></div></sc-for>
@@ -97,7 +98,7 @@ a{color:#1D5A3A}a:hover{color:#123D27}
 <sc-if value="{{s.isStack}}" hint-placeholder-val="{{false}}">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <sc-for list="{{s.crows}}" as="cr" hint-placeholder-count="5">
-<div style="display: grid; grid-template-columns: {{s.lw}} minmax(0, 1fr) 64px; gap: 10px; align-items: center">
+<div style="display: grid; grid-template-columns: minmax(64px, {{s.lw}}) minmax(120px, 1fr) 64px; gap: 10px; align-items: center">
 <span style="font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{cr.label}}</span>
 <div style="display: flex; height: 16px; border-radius: 8px; overflow: hidden; background: #EEEDE7"><sc-for list="{{cr.segs}}" as="g" hint-placeholder-count="3"><div title="{{g.title}}" style="width: {{g.w}}; height: 100%; background: {{g.c}}"></div></sc-for></div>
 <span style="text-align: right; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; color: #5A635D; white-space: nowrap">{{cr.n}}</span>
@@ -449,5 +450,6 @@ class Component extends DCLogic {
 }
 DC.mount(Component);
 </script>
+<script src="../assets/notes.js"></script>
 </body>
 </html>

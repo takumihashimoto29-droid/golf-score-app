@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ホーム</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,7 +66,7 @@ a{color:#1D5A3A}a:hover{color:#123D27}
 <p style="margin: 0; font-size: 24px; font-weight: 700; line-height: 1.4">{{theme}}</p>
 <p style="margin: 0; font-size: 14px; line-height: 1.7; color: #3B443E">{{themeWhy}}</p>
 <div style="background: #F4F3EE; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #5A635D">次のラウンドの目標</span><span style="font-size: 16px; font-weight: 700">{{goalText}}</span></div>
-<a href="Chat.html?from=round" style="align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; text-decoration: none">コーチに聞く<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+<a href="{{chatHref}}" style="align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; text-decoration: none">コーチに聞く<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
 </div>
 </div>
 </section>
@@ -125,7 +126,7 @@ class Component extends DCLogic {
     const md = App.md;
     const goal = App.get('goal', null);
     const nt = FO ? { c: FO.r.c, s: FO.L.s } : { c: '', s: '' };
-    const d0 = (FO && FO.d0) || { say: '記録したラウンドがまだありません。', short: '', theme: '—', goal: '—' };
+    const d0 = (FO && FO.d0) || { say: FO ? 'このラウンドから出せる発見はまだありません。' : '記録したラウンドがまだありません。', short: '', theme: '—', goal: '—' };
     const CH = cur && cur.holes ? cur.holes : null;
     const doneH = CH ? CH.filter((x) => x.done) : [];
     const nextH = CH ? (CH.find((x) => !x.done) || CH[17]) : null;
@@ -140,6 +141,8 @@ class Component extends DCLogic {
       afterSay: d0.say,
       afterMore: d0.short || d0.more || '',
       roundHref: FO ? 'Round.html?r=' + encodeURIComponent(FO.r.id) : 'Round.html',
+      // コーチに聞く：いま表示している発見のラウンド（目標を決めたラウンドがあればそれ）を渡す
+      chatHref: 'Chat.html?from=round' + ((goal && goal.rid) || FO ? '&r=' + encodeURIComponent((goal && goal.rid) || FO.r.id) : ''),
       notiShown: !!st.noti, notiToggleLabel: st.noti ? '通知の見本を隠す' : 'ロック画面の通知の見本を見る',
       toggleNoti: () => this.setState({ noti: !st.noti }),
       notiTitle: '昨日の' + nt.c + 'は' + nt.s,
@@ -158,5 +161,6 @@ class Component extends DCLogic {
 }
 DC.mount(Component);
 </script>
+<script src="../assets/notes.js"></script>
 </body>
 </html>

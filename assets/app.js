@@ -93,6 +93,13 @@
       const off = H.filter((h) => !h.on);
       if (off.length) out.push({ key: 'ud', n: off.length, ok: cnt(off, (h) => h.score <= h.par && h.putts <= 1), rate: r3(R.B.putting.v[6][0]) || 0, rateAll: A ? r3(A.B.putting.v[6][0]) : null,
         ref: '分析 C9（寄せワン率）の式をこのラウンドに当てはめ', refAll: '分析 C9 寄せワン率の式（これまでのラウンド）' });
+      // 5) ほかに出せる発見がないとき（スコアとパットだけで、パーオンを外したホールもない）：パット数と1パット率（分析 C3・C5 の式をこのラウンドに当てはめ）
+      if (!out.length && H.length) {
+        const one = (X) => cnt(X, (h) => h.putts === 1), three = (X) => cnt(X, (h) => h.putts >= 3);
+        out.push({ key: 'pt', n: H.length, putts: sum(H, (h) => h.putts), one: one(H), three: three(H), rate: r3(one(H) / H.length), rateAll: AH.length ? r3(one(AH) / AH.length) : null,
+          avgAll: AH.length ? Math.round(sum(AH, (h) => h.putts) / AH.length * 18 * 10) / 10 : null,
+          ref: '分析 C5（1パット率）の式をこのラウンドに当てはめ', refAll: '分析 C5 1パット率の式（これまでのラウンド）' });
+      }
       return { list: out, nPrev: prev.length };
     },
     // U3 スコアカード用（ラウンドシート 4〜21 行）
@@ -206,6 +213,13 @@
         return { topic: '外す方向', say: 'パーオンを外した' + f.n + 'ホールのうち、' + f.short + 'ホールが手前でした。', metric: '外したときに手前だった割合（これまで＝このラウンドより前）',
           bars: [bar('今日', f.short / f.n, BAD), bar(B7, f.shortAll, BASE)], more: '奥は' + f.over + 'ホール、横（センターの左右）は' + f.just + 'ホールでした。',
           theme: f.short >= f.over ? 'グリーンを狙うショットの番手選び（手前に外さない）' : 'グリーンを狙うショットの番手選び（奥に外さない）', goal: (f.short >= f.over ? '手前' : '奥') + 'に外すのを' + Math.floor(f.n / 2) + 'ホール以内' };
+      }
+      if (f.key === 'pt') {
+        const better = f.rateAll == null || f.rate >= f.rateAll;
+        return { topic: 'パット', say: 'パットは' + f.putts + '回で、1パットが' + f.one + 'ホール' + (f.three ? '、3パット以上が' + f.three + 'ホール' : '') + 'でした。', metric: '1パット率（これまで＝このラウンドより前）',
+          bars: [bar('今日', f.rate, better ? GOOD : BAD), bar(B7, f.rateAll, BASE)],
+          more: f.avgAll == null ? '比べるラウンドがまだありません。' : 'これまでは18ホールで平均' + f.avgAll + 'パットでした。',
+          theme: f.three ? 'ロングパットの距離感（3パットを減らす）' : 'ショートパットを決めきる', goal: f.three ? '3パット' + Math.max(0, f.three - 1) + '回以内' : '1パット' + (f.one + 1) + 'ホール以上' };
       }
       const better = f.rateAll == null || f.rate >= f.rateAll;
       return { topic: '寄せワン', say: 'パーオンを外した' + f.n + 'ホールで、寄せワンが' + f.ok + '回ありました。', metric: '寄せワン率（これまで＝このラウンドより前）',

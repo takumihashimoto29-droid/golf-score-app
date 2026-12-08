@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ラウンド結果</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -182,7 +183,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     // モック切替：記録のしかた（写真だけ＝スコア・パットのみ／1打ごと）。写真だけで出せる発見は寄せワンだけ（パーオンはスコア−パットで決まる。他の3つは 1stパットの結果・Fw・外した方向の入力が要る）
     const photo = (st.rec || (RD.src === 'photo' ? 'photo' : 'detail')) === 'photo';
-    const FL0 = photo ? FIND.filter((x) => x.key === 'ud') : FIND;
+    const FL0 = photo ? FIND.filter((x) => x.key === 'ud' || x.key === 'pt') : FIND;
     const FL = FL0.length ? FL0 : [{ key: 'none' }];
     const di = (st.disc ?? 0) % FL.length;
     const goals = st.goals || {};
@@ -226,5 +227,6 @@ class Component extends DCLogic {
 }
 DC.mount(Component);
 </script>
+<script src="../assets/notes.js"></script>
 </body>
 </html>

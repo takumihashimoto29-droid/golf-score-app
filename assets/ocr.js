@@ -193,24 +193,17 @@
         const P = par >= 0 ? g.rows[par].cells[k].v : null, S = sc >= 0 ? g.rows[sc].cells[k].v : null, T = pt >= 0 ? g.rows[pt].cells[k].v : null;
         holes.push({ par: P != null && P >= 3 && P <= 6 ? P : null, sc: S != null && S >= 1 && S <= 15 ? S : null, pt: T != null && T >= 0 && T <= 6 && (S == null || T <= S) ? T : null });
       }
-      // 合計欄が読めていて、空きが1マスだけなら、合計から逆算する（推定。確認画面では色をつけたまま）
       const base = gi * 9;
-      [['sc', sc, 1, 15], ['pt', pt, 0, 6], ['par', par, 3, 6]].forEach(([f, ri, lo, hi]) => {
-        if (ri < 0) return; const tv = g.rows[ri].tot.v; if (tv == null) return;
-        const hs = holes.slice(base, base + 9), miss = hs.filter((x) => x[f] == null);
-        if (miss.length !== 1) return;
-        const v = tv - hs.reduce((a, x) => a + (x[f] ?? 0), 0);
-        if (v >= lo && v <= hi && (f !== 'pt' || miss[0].sc == null || v <= miss[0].sc)) { miss[0][f] = v; miss[0][f + 'Guess'] = true; }
-      });
+      // 注：合計欄から空きマスを逆算する方法は入れていない（ほかのマスの読み違いを合計が隠してしまい、気づけなくなるため）
       const half = gi === 0 ? 'OUT' : 'IN';
       const sum = (f) => holes.slice(gi * 9, gi * 9 + 9).reduce((a, x) => a + (x[f] ?? NaN), 0);
-      if (sc >= 0) { const tv = g.rows[sc].tot.v; notes.push(half + 'のスコア' + (tv == null ? '（合計欄は読めず）' : isNaN(sum('sc')) ? '：読めないマスあり（合計欄は' + tv + '）' : holes.slice(base, base + 9).some((x) => x.scGuess) ? '：1マスを合計' + tv + 'から逆算' : sum('sc') === tv ? '：合計' + tv + 'と一致' : '：合計欄は' + tv + 'で、読んだ値の合計' + sum('sc') + 'と合いません')); }
+      if (sc >= 0) { const tv = g.rows[sc].tot.v; notes.push(half + 'のスコア' + (tv == null ? '（合計欄は読めず）' : isNaN(sum('sc')) ? '：読めないマスあり（合計欄は' + tv + '）' : sum('sc') === tv ? '：合計' + tv + 'と一致' : '：合計欄は' + tv + 'で、読んだ値の合計' + sum('sc') + 'と合いません')); }
       else notes.push(half + 'のスコアの行が見つかりませんでした');
     });
     while (holes.length < 18) holes.push({ par: null, sc: null, pt: null });
     const nRead = holes.filter((x) => x.sc != null).length + holes.filter((x) => x.pt != null).length;
     say('読み取りました');
-    return { holes, angle: ang, note: '写真から読み取りました（スコア・パット 36マス中' + nRead + 'マス）。' + notes.join('、') + '。色のついたマスは、読めなかった所と合計から逆算した所です。必ず写真と見比べて直してください。', debug: res };
+    return { holes, angle: ang, note: '写真から読み取りました（スコア・パット 36マス中' + nRead + 'マス）。' + notes.join('、') + '。空欄（—）は読めなかった所です。必ず写真と見比べて直してください。', debug: res };
   }
   window.App = window.App || {};
   window.App.readCard = readCard;

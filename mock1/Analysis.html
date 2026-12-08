@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>マイ分析</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +23,7 @@ a{color:#1D5A3A}a:hover{color:#123D27}
 <h1 style="margin: 0; font-size: 24px; font-weight: 700">マイ分析</h1>
 <div style="font-size: 12px; color: #5A635D">{{scopeLabel}}</div>
 </div>
-<div role="tablist" aria-label="分析カテゴリ" style="padding: 0 20px; display: flex; gap: 6px; overflow-x: auto">
+<div role="tablist" aria-label="分析カテゴリ" style="flex-shrink: 0; padding: 0 20px 4px; display: flex; gap: 6px; overflow-x: auto">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
 <button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="flex-shrink: 0; min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer">{{t.label}}</button>
 </sc-for>

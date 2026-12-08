@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SHOT DATA モック</title>
 <meta name="description" content="ゴルフスコア解析アプリのモック（試作）。データはすべて架空です。">
@@ -77,7 +78,7 @@
   <div class="note">
     <b>データについて</b>　最初に入っている8ラウンドと見本のコース名・日付・スコア・人名はすべて<b>架空</b>です。実在のコース・人・記録とは関係ありません。<br>
     入力したラウンドやメッセージは、<b>この端末のブラウザの中（localStorage）だけ</b>に保存されます。どこにも送信しません。コーチ側の画面も、同じ端末に保存したデータを表示します（生徒とコーチのつなぎ方は未決定）。<br>
-    スコアカードの写真の読み取りは端末の中で行い、写真はどこにも送りません。
+    スコアカードの写真の読み取りは、標準では端末の中で行い、写真はどこにも送りません。自分の Anthropic の API キーを入れたときだけ、Claude で読む方法も選べます（写真は Anthropic にだけ送り、キーはこの端末のブラウザにだけ保存）。
   </div>
 </main>
 <script>
