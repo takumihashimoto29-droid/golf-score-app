@@ -37,7 +37,7 @@ a{color:#333333}
 <div style="font-size: 13px; color: #333333">{{scope}}</div>
 </div>
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
 <div class="seg2" role="group" aria-label="表示方法" style="display: inline-flex">
 <sc-for list="{{vmodeOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pr}}" style="min-height: 40px; padding: 0 14px; border-radius: 0; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: var(--body); font-size: 13px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
 </div>
@@ -53,7 +53,7 @@ a{color:#333333}
 <button type="button" onClick="{{r.pick}}" aria-pressed="{{r.pr}}" style="min-height: 40px; padding: 0 14px; border-radius: 0; border: 1px solid {{r.bd}}; background: {{r.bg}}; color: {{r.fg}}; font-family: var(--body); font-size: 13px; cursor: pointer">{{r.label}}</button>
 </sc-for>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
 <div style="flex: 0 0 auto; width: 144px; height: 144px; border-radius: 50%; background: #006CFF; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
 <span style="font-family: 'Changa One', var(--num); font-size: 40px; line-height: 1">{{kpiHero.value}}</span>
 <span style="font-size: 12px; font-weight: 700">{{kpiHero.label}}</span>
