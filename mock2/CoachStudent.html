@@ -36,8 +36,8 @@ a{color:#333333}
 <h1 style="margin: 0; font-size: 26px; font-weight: 700">見本 太郎（架空） さんの分析</h1>
 <div style="font-size: 13px; color: #333333">{{scope}}</div>
 </div>
-<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
-<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px">
 <div class="seg2" role="group" aria-label="表示方法" style="display: inline-flex">
 <sc-for list="{{vmodeOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pr}}" style="min-height: 40px; padding: 0 14px; border-radius: 0; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: var(--body); font-size: 13px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
 </div>
@@ -45,7 +45,7 @@ a{color:#333333}
 <sc-for list="{{fixOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pr}}" style="min-height: 40px; padding: 0 14px; border-radius: 0; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: var(--body); font-size: 13px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
 </div>
 </div>
-<span style="font-size: 12px; color: #333333; max-width: 380px; text-align: right">{{fixHint}}</span>
+<span style="font-size: 12px; color: #333333; max-width: 380px; text-align: left">{{fixHint}}</span>
 </div>
 </div>
 <div class="seg" style="display: flex; flex-wrap: wrap; gap: 6px" aria-label="対象ラウンド">
@@ -54,7 +54,7 @@ a{color:#333333}
 </sc-for>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
-<div style="flex: 0 0 auto; width: 144px; height: 144px; border-radius: 50%; background: #007FFF; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+<div style="flex: 0 0 auto; width: 144px; height: 144px; border-radius: 50%; background: #006CFF; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
 <span style="font-family: 'Changa One', var(--num); font-size: 40px; line-height: 1">{{kpiHero.value}}</span>
 <span style="font-size: 12px; font-weight: 700">{{kpiHero.label}}</span>
 </div>
@@ -380,7 +380,7 @@ class Component extends DCLogic {
     secs.push(card('パッティングデータ', '分析 A2', B.putting, { narrow: true, first: 'minmax(170px, 2fr)' }));
     secs.push(card('平均ストローク／18ホール換算', '分析 E2', B.stroke, { narrow: true, first: 'minmax(190px, 2fr)', boldRows: [7] }));
     secs.push(card('各スコア獲得率', '分析 A11', B.scoreRates, { narrow: true, note: NOTE.scoreRates, chart: stackC(['PAR3','PAR4','PAR5'], [['バーディー','#005FBF'],['パー','#333333'],['ボギー','#BFBFBF'],['ダボ以上','#333333']].map(([n, c], i) => ({ name: n, color: c, values: rowv(B.scoreRates, i) })), { lw: '60px' }) }));
-    secs.push(card('Fwキープ率', '分析 E14', B.fw, { narrow: true, chart: stackC(['ティーショット'], [['左(L)','#007FFF',1],['Fwキープ','#333333',0],['右(R)','#BFBFBF',2],['OB/PN','#333333',3]].map(([n, c, i]) => ({ name: n, color: c, values: [B.fw.v[i][0]] })), { lw: '100px', nOf: () => fwH.length + '回' }) }));
+    secs.push(card('Fwキープ率', '分析 E14', B.fw, { narrow: true, chart: stackC(['ティーショット'], [['左(L)','#006CFF',1],['Fwキープ','#333333',0],['右(R)','#BFBFBF',2],['OB/PN','#333333',3]].map(([n, c, i]) => ({ name: n, color: c, values: [B.fw.v[i][0]] })), { lw: '100px', nOf: () => fwH.length + '回' }) }));
     secs.push(card('パーオン率＆外す方向（傾向）', '分析 E20／分析⑵', B.gir, { narrow: true, boldRows: [0] }));
     const g = B.girGrid; const gm = Math.max(0.01, ...g.grid.flatMap((r) => r.c.filter((x) => x != null)));
     secs.push(raw('外す方向（グリーン図）', '分析 E23〜E30 を配置', ['', '左', '中央', '右'],
@@ -424,11 +424,11 @@ class Component extends DCLogic {
   }
   if (tab === 'putt') {
     secs.push(card('距離別×パット機会', '分析 AH2', B.puttChance, { corner: '1stパット距離', first: '110px', note: NOTE.putt, chart: barsC(B.puttChance.rows, [{ name: '1stパット回数', values: col(B.puttChance, 0), fmt: 'n' }], { skipEmpty: true, skipZero: true, lw: '90px', legend: true }) }));
-    secs.push(card('距離別×パット率', '分析 AH34', B.puttRate, { corner: '1stパット距離', first: '110px', note: NOTE.putt, chart: stackC(B.puttRate.rows, [['1パット','#333333'],['2パット','#007FFF'],['3パット','#333333']].map(([n, c], j) => ({ name: n, color: c, values: col(B.puttRate, j) })), { skipEmpty: true, lw: '90px', nOf: (i) => B.puttChance.v[i][0] + '回' }) }));
+    secs.push(card('距離別×パット率', '分析 AH34', B.puttRate, { corner: '1stパット距離', first: '110px', note: NOTE.putt, chart: stackC(B.puttRate.rows, [['1パット','#333333'],['2パット','#006CFF'],['3パット','#333333']].map(([n, c], j) => ({ name: n, color: c, values: col(B.puttRate, j) })), { skipEmpty: true, lw: '90px', nOf: (i) => B.puttChance.v[i][0] + '回' }) }));
   }
   if (tab === 'line') {
     secs.push(card('ライン別×パッティング分析', '分析 AN2', B.line9, { corner: 'ライン', first: '120px', chart: stackC(B.line9.rows, [['ショート','#B3B3B3',0],['ジャスト','#333333',2],['オーバー','#BFBFBF',1]].map(([n, c, j]) => ({ name: n, color: c, values: col(B.line9, j) })), { skipEmpty: true, lw: '110px' }) }));
-    secs.push(card('ライン別×パット数', '分析 AN14', B.linePutts, { corner: 'ライン', first: '120px', note: NOTE.linePutts, chart: stackC(B.linePutts.rows, [['1パット','#333333'],['2パット','#007FFF'],['3パット','#333333']].map(([n, c], j) => ({ name: n, color: c, values: col(B.linePutts, j) })), { skipEmpty: true, lw: '110px' }) }));
+    secs.push(card('ライン別×パット数', '分析 AN14', B.linePutts, { corner: 'ライン', first: '120px', note: NOTE.linePutts, chart: stackC(B.linePutts.rows, [['1パット','#333333'],['2パット','#006CFF'],['3パット','#333333']].map(([n, c], j) => ({ name: n, color: c, values: col(B.linePutts, j) })), { skipEmpty: true, lw: '110px' }) }));
     secs.push(card('ライン別×パッティングデータ', '分析 AN26', B.lineData, { corner: '', first: '100px', full: true, chart: stackC(B.lineData.rows, [['ショート','#B3B3B3',1],['ジャスト','#333333',3],['オーバー','#BFBFBF',2]].map(([n, c, j]) => ({ name: n, color: c, values: col(B.lineData, j) })), { lw: '90px', nOf: (i) => '1P ' + fmtv(B.lineData.v[i][0], 'p') }) }));
   }
   if (tab === 'fw') {

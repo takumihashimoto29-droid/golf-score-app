@@ -33,7 +33,7 @@ a{color:#333333}
 <select aria-label="ほかのラウンドを見る" onChange="{{pickRound}}" style="margin-top: 6px; max-width: 100%; height: 36px; border: 1px solid #333333; border-radius: 0; background: #FFFFFF; font-family: var(--body); font-size: 13px; color: #333333; padding: 0 8px"><sc-for list="{{roundOpts}}" as="o"><option value="{{o.val}}" selected="{{o.sel}}">{{o.label}}</option></sc-for></select>
 </div>
 <div style="margin: 0 20px; color: #333333; display: flex; align-items: center; justify-content: space-between; gap: 16px">
-<div role="img" aria-label="スコア {{total}}（{{toPar}}）" style="flex-shrink: 0; width: 144px; height: 144px; border-radius: 50%; background: #007FFF; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-family: 'Changa One', var(--num); font-size: 72px; line-height: .8">{{total}}</span><span style="font-family: 'Changa One', var(--num); font-size: 26px; line-height: 1.1">{{toPar}}</span></div>
+<div role="img" aria-label="スコア {{total}}（{{toPar}}）" style="flex-shrink: 0; width: 144px; height: 144px; border-radius: 50%; background: #006CFF; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-family: 'Changa One', var(--num); font-size: 72px; line-height: .8">{{total}}</span><span style="font-family: 'Changa One', var(--num); font-size: 26px; line-height: 1.1">{{toPar}}</span></div>
 <div style="display: grid; grid-template-columns: auto auto; gap: 10px 16px; align-items: baseline; text-align: right">
 <span style="font-size: 13px; font-weight: 700">OUT</span><span style="font-family: 'Changa One', var(--num); font-size: 30px; line-height: 1">{{out}}</span>
 <span style="font-size: 13px; font-weight: 700">IN</span><span style="font-family: 'Changa One', var(--num); font-size: 30px; line-height: 1">{{inn}}</span>
@@ -43,9 +43,9 @@ a{color:#333333}
 <section aria-label="今日の発見" style="margin: 0 20px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><h2 style="margin: 0; font-size: 17px; font-weight: 700">今日の発見</h2><span data-note style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px solid #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案：文章と選び方</span></div>
 <div style="display: flex; gap: 10px; align-items: flex-start">
-<div style="flex-shrink: 0; width: 48px; display: flex; flex-direction: column; align-items: center; gap: 2px"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="ポケットのレッスンプロ（キャラクターの仮置き）"><circle cx="24" cy="26" r="20" fill="#007FFF"></circle><path d="M8 20 Q24 2 40 20 Z" fill="#333333"></path><rect x="31" y="17" width="14" height="4" fill="#333333"></rect><circle cx="18" cy="29" r="3" fill="#FFFFFF"></circle><circle cx="30" cy="29" r="3" fill="#FFFFFF"></circle></svg></div>
+<div style="flex-shrink: 0; width: 48px; display: flex; flex-direction: column; align-items: center; gap: 2px"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="ポケットのレッスンプロ（キャラクターの仮置き）"><circle cx="24" cy="26" r="20" fill="#333333"></circle><path d="M8 20 Q24 2 40 20 Z" fill="#FFFFFF" stroke="#333333" stroke-width="2"></path><rect x="31" y="17" width="14" height="4" fill="#FFFFFF" stroke="#333333" stroke-width="1.5"></rect><circle cx="18" cy="29" r="3" fill="#FFFFFF"></circle><circle cx="30" cy="29" r="3" fill="#FFFFFF"></circle></svg></div>
 <div style="flex: 1; min-width: 0; background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 0; border-top-left-radius: 4px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 11px; font-weight: 700; color: #333333">ポケットのレッスンプロ</span><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">{{disc.topic}}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 11px; font-weight: 700; color: #333333">ポケットのレッスンプロ</span><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; background: #333333; color: #FFE600; font-size: 11px; font-weight: 700">{{disc.topic}}</span></div>
 <p style="margin: 0; font-size: 16px; font-weight: 700; line-height: 1.6">{{disc.say}}</p>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 12px; color: #333333">{{disc.metric}}</span>
@@ -128,7 +128,7 @@ a{color:#333333}
 <sc-if value="{{goalSet}}" hint-placeholder-val="{{false}}">
 <div role="status" style="min-height: 56px; box-sizing: border-box; border-radius: 0; background: #CCE5FF; color: #333333; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px">
 <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 12px; font-weight: 700">次のラウンドの目標に設定しました</span><span style="font-size: 15px; font-weight: 700; color: #333333">{{disc.goal}}</span><span style="font-size: 11px">ホームと、次のラウンドの入力中に表示（案）</span></span>
-<button type="button" onClick="{{clearGoal}}" style="flex-shrink: 0; min-height: 44px; padding: 0 10px; border-radius: 0; border: 1px solid #007FFF; background: #FFFFFF; color: #333333; font-family: var(--body); font-size: 12px; font-weight: 700; cursor: pointer">取り消す</button>
+<button type="button" onClick="{{clearGoal}}" style="flex-shrink: 0; min-height: 44px; padding: 0 10px; border-radius: 0; border: 1px solid #006CFF; background: #FFFFFF; color: #333333; font-family: var(--body); font-size: 12px; font-weight: 700; cursor: pointer">取り消す</button>
 </div>
 </sc-if>
 </section>
@@ -190,7 +190,7 @@ class Component extends DCLogic {
     const p = (x) => Math.round(x * 100) + '%';
     const bar = (l, v, c) => ({ l, t: p(v), w: (v * 100).toFixed(1) + '%', c });
     // 今日は青、これまでは濃い色（モック1のグラフと同じ組み合わせ）。良し悪しは文で伝える
-    const TODAY_BAD = '#007FFF', TODAY_GOOD = '#007FFF', BASE_C = '#333333';
+    const TODAY_BAD = '#006CFF', TODAY_GOOD = '#006CFF', BASE_C = '#333333';
     // 発見の文面（案）：数字はすべて FIND から（App.disc。ホームと共通）。どのブロックから選ぶか・どう書くかは未決定（docs/04「ユーザーに見せる分析」）
     const f = FL[di];
     const disc = f.key === 'none' ? { topic: '-', say: '発見を出せるデータがまだありません。', metric: '', bars: [], more: '', theme: '-', goal: '-', ref: '' }

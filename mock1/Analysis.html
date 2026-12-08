@@ -211,7 +211,7 @@ a{color:#333333}
 </sc-for>
 <div style="display: flex; gap: 12px; font-size: 11px; color: #333333">
 <span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 0; background: #333333; border: 1px solid #333333"></span>ショート</span>
-<span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 0; background: #007FFF"></span>ジャスト</span>
+<span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 0; background: #006CFF"></span>ジャスト</span>
 <span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 0; background: #FFE600; border: 1px solid #333333"></span>オーバー</span>
 </div>
 </section>
@@ -247,10 +247,10 @@ class Component extends DCLogic {
     const sg = (x) => x == null ? '-' : (x > 0 ? '+' : '') + x.toFixed(2);
     const w = (x) => ((x || 0) * 100).toFixed(1) + '%';
     const T = [['score','スコア'],['tee','ティー・パーオン'],['shot','ショット'],['appr','アプローチ'],['putt','パット']];
-    const C = { b: '#007FFF', p: '#333333', bo: '#FFFFFF', d: '#FFE600', t: 'repeating-linear-gradient(45deg, #333333 0 4px, #FFFFFF 4px 6px)' };
+    const C = { b: '#006CFF', p: '#333333', bo: '#FFFFFF', d: '#FFE600', t: 'repeating-linear-gradient(45deg, #333333 0 4px, #FFFFFF 4px 6px)' };
     // いちばん打数を落としている PAR だけを青で塗り、見せ場にする（他は青の線だけ）
     const worstPar = [3,4,5].filter((p) => D.par[p].avg != null).sort((a, b) => (D.par[b].avg - b) - (D.par[a].avg - a))[0];
-    const parCards = [3,4,5].map((p) => ({ label: 'PAR' + p, avg: fx(D.par[p].avg, 2), toPar: D.par[p].avg == null ? '-' : sg(D.par[p].avg - p), bg: p === worstPar ? '#007FFF' : 'transparent', fg: p === worstPar ? '#FFFFFF' : '#333333', bd: p === worstPar ? '#007FFF' : 'transparent' }));
+    const parCards = [3,4,5].map((p) => ({ label: 'PAR' + p, avg: fx(D.par[p].avg, 2), toPar: D.par[p].avg == null ? '-' : sg(D.par[p].avg - p), bg: p === worstPar ? '#006CFF' : 'transparent', fg: p === worstPar ? '#FFFFFF' : '#333333', bd: p === worstPar ? '#006CFF' : 'transparent' }));
     const parDist = [3,4,5].map((p) => {
       const s = D.par[p];
       return {
@@ -274,7 +274,7 @@ class Component extends DCLogic {
     const lieLab = { Fw: 'FW', Rh: 'ラフ', Bk: 'バンカー' };
     const apRows = D.approach[ap].map((r) => ({ zone: r.zone, n: r.n, avg: r.avgPt == null ? '-' : r.avgPt.toFixed(1) + 'm', in25: pct(r.in25), over5: pct(r.over5), ud: pct(r.updown) }));
     const k = D.kpi;
-    const lineRow = (r) => ({ v: r.v, n: r.n, p1: pct(r.p1), segs: [{ w: w(r.short), c: '#333333' }, { w: w(r.just), c: '#007FFF' }, { w: w(r.over), c: '#FFE600' }] });
+    const lineRow = (r) => ({ v: r.v, n: r.n, p1: pct(r.p1), segs: [{ w: w(r.short), c: '#333333' }, { w: w(r.just), c: '#006CFF' }, { w: w(r.over), c: '#FFE600' }] });
     return {
       tabs: T.map(([id, label]) => { const sel = id === tab; return { label, sel: sel ? 'true' : 'false', bg: sel ? '#333333' : '#FFFFFF', fg: sel ? '#FFFFFF' : '#333333', bd: sel ? '#333333' : '#333333', pick: () => this.setState({ tab: id }) }; }),
       isScore: tab === 'score', isTee: tab === 'tee', isShot: tab === 'shot', isAppr: tab === 'appr', isPutt: tab === 'putt',
@@ -283,7 +283,7 @@ class Component extends DCLogic {
       holeZone,
       zoneLegend: [['-1以下', C.b], ['0', C.p], ['+1', C.bo], ['+2', C.d], ['+3以上', C.t]].map(([l, c]) => ({ l, c })),
       fwPct: pct(k.fwKeep),
-      fwSegs: [['L', '左', '#007FFF', '#333333'], ['C', 'センター', '#333333', '#FFFFFF'], ['R', '右', '#007FFF', '#333333'], ['OBorPN', 'OB/PN', '#333333', '#FFFFFF']].map(([key, l, c, fgc]) => ({ l, t: pct(D.fwSplit[key]), w: w(D.fwSplit[key]), c, fg: fgc, inner: D.fwSplit[key] > 0.1 ? l : '' })),
+      fwSegs: [['L', '左', '#006CFF', '#333333'], ['C', 'センター', '#333333', '#FFFFFF'], ['R', '右', '#006CFF', '#333333'], ['OBorPN', 'OB/PN', '#333333', '#FFFFFF']].map(([key, l, c, fgc]) => ({ l, t: pct(D.fwSplit[key]), w: w(D.fwSplit[key]), c, fg: fgc, inner: D.fwSplit[key] > 0.1 ? l : '' })),
       girPct: pct(k.gir), missN: D.miss.n, missGrid,
       fwGirRows: [row('FWキープ ＋ パーオン', 'C_ON'), row('FWキープ ＋ 非パーオン', 'C_X'), row('FW外し ＋ パーオン', 'X_ON'), row('FW外し ＋ 非パーオン', 'X_X')],
       p3On: f2(fg['3_ON'].avg), p3Off: f2(fg['3_X'].avg),

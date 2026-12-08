@@ -25,12 +25,12 @@ a{color:#333333}
 <div style="font-size: 12px; color: #333333">{{scopeLabel}}</div>
 </div>
 <section aria-label="記録がたまると見られる分析" style="margin: 0 20px; display: flex; gap: 10px; align-items: flex-start">
-<div style="flex-shrink: 0; width: 48px; display: flex; flex-direction: column; align-items: center; gap: 2px"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="ポケットのレッスンプロ（キャラクターの仮置き）"><circle cx="24" cy="26" r="20" fill="#007FFF"></circle><path d="M8 20 Q24 2 40 20 Z" fill="#333333"></path><rect x="31" y="17" width="14" height="4" fill="#333333"></rect><circle cx="18" cy="29" r="3" fill="#FFFFFF"></circle><circle cx="30" cy="29" r="3" fill="#FFFFFF"></circle></svg></div>
+<div style="flex-shrink: 0; width: 48px; display: flex; flex-direction: column; align-items: center; gap: 2px"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="ポケットのレッスンプロ（キャラクターの仮置き）"><circle cx="24" cy="26" r="20" fill="#333333"></circle><path d="M8 20 Q24 2 40 20 Z" fill="#FFFFFF" stroke="#333333" stroke-width="2"></path><rect x="31" y="17" width="14" height="4" fill="#FFFFFF" stroke="#333333" stroke-width="1.5"></rect><circle cx="18" cy="29" r="3" fill="#FFFFFF"></circle><circle cx="30" cy="29" r="3" fill="#FFFFFF"></circle></svg></div>
 <div style="flex: 1; min-width: 0; background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 0; border-top-left-radius: 4px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 11px; font-weight: 700; color: #333333">ポケットのレッスンプロ</span><span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px solid #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案：何ラウンドで何を出すか</span></div>
 <p style="margin: 0; font-size: 15px; line-height: 1.7">{{progSay}}</p>
 <div style="display: flex; align-items: center; gap: 14px">
-<div role="progressbar" aria-valuemin="0" aria-valuemax="{{progMax}}" aria-valuenow="{{progNow}}" aria-label="{{progLabel}} {{progCount}}" style="flex-shrink: 0; width: 92px; height: 92px; border-radius: 50%; background: #007FFF; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-family: 'Changa One', var(--num); font-size: 36px; line-height: 1">{{progNow}}</span><span style="font-family: 'Changa One', var(--num); font-size: 14px; line-height: 1">/ {{progMax}}</span></div>
+<div role="progressbar" aria-valuemin="0" aria-valuemax="{{progMax}}" aria-valuenow="{{progNow}}" aria-label="{{progLabel}} {{progCount}}" style="flex-shrink: 0; width: 92px; height: 92px; border-radius: 50%; background: #006CFF; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-family: 'Changa One', var(--num); font-size: 36px; line-height: 1">{{progNow}}</span><span style="font-family: 'Changa One', var(--num); font-size: 14px; line-height: 1">/ {{progMax}}</span></div>
 <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 700">{{progLabel}}</span><span style="font-size: 13px">{{progCount}}</span></div>
 </div>
 <div style="display: flex; flex-direction: column">
@@ -82,7 +82,7 @@ a{color:#333333}
 <span style="font-family: 'Changa One', var(--num); font-size: 15px; font-weight: 600">{{b.s}}</span>
 <div style="width: 100%; display: flex; align-items: flex-end; gap: 2px">
 <div style="flex: 1; height: {{b.sh}}; background: #333333; border-radius: 0"></div>
-<div style="flex: 1; height: {{b.ph}}; background: #007FFF; border-radius: 0"></div>
+<div style="flex: 1; height: {{b.ph}}; background: #006CFF; border-radius: 0"></div>
 </div>
 </div>
 </sc-for>
@@ -92,7 +92,7 @@ a{color:#333333}
 <div style="flex: 1; text-align: center; font-size: 10px; color: #333333; line-height: 1.3">{{b.md}}<br>PT {{b.p}}</div>
 </sc-for>
 </div>
-<div style="display: flex; gap: 16px; font-size: 12px; color: #333333"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; background: #333333; border-radius: 0"></span>スコア</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; background: #007FFF; border-radius: 0"></span>パット数</span></div>
+<div style="display: flex; gap: 16px; font-size: 12px; color: #333333"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; background: #333333; border-radius: 0"></span>スコア</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; background: #006CFF; border-radius: 0"></span>パット数</span></div>
 </section>
 <section style="margin: 0 20px; display: flex; flex-direction: column; gap: 6px">
 <h2 style="margin: 0; font-size: 15px; font-weight: 700">ラウンド一覧</h2>
@@ -291,7 +291,7 @@ a{color:#333333}
 </sc-for>
 <div style="display: flex; gap: 12px; font-size: 11px; color: #333333">
 <span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 0; background: #333333; border: 1px solid #333333"></span>ショート</span>
-<span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 0; background: #007FFF"></span>ジャスト</span>
+<span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 0; background: #006CFF"></span>ジャスト</span>
 <span style="display: inline-flex; align-items: center; gap: 4px"><span style="width: 10px; height: 10px; border-radius: 0; background: #FFE600; border: 1px solid #333333"></span>オーバー</span>
 </div>
 </section>
@@ -336,10 +336,10 @@ class Component extends DCLogic {
     const sg = (x) => x == null ? '-' : (x > 0 ? '+' : '') + x.toFixed(2);
     const w = (x) => ((x || 0) * 100).toFixed(1) + '%';
     const T = [['habit','クセ'],['rec','推移'],['score','スコア'],['tee','ティー・パーオン'],['shot','ショット'],['appr','アプローチ'],['putt','パット']];
-    const C = { b: '#007FFF', p: '#333333', bo: '#FFFFFF', d: '#FFE600', t: 'repeating-linear-gradient(45deg, #333333 0 4px, #FFFFFF 4px 6px)' };
+    const C = { b: '#006CFF', p: '#333333', bo: '#FFFFFF', d: '#FFE600', t: 'repeating-linear-gradient(45deg, #333333 0 4px, #FFFFFF 4px 6px)' };
     // いちばん打数を落としている PAR だけを青で塗り、見せ場にする（他は青の線だけ）
     const worstPar = [3,4,5].filter((p) => D.par[p].avg != null).sort((a, b) => (D.par[b].avg - b) - (D.par[a].avg - a))[0];
-    const parCards = [3,4,5].map((p) => ({ label: 'PAR' + p, avg: fx(D.par[p].avg, 2), toPar: D.par[p].avg == null ? '-' : sg(D.par[p].avg - p), bg: p === worstPar ? '#007FFF' : 'transparent', fg: p === worstPar ? '#FFFFFF' : '#333333', bd: p === worstPar ? '#007FFF' : 'transparent' }));
+    const parCards = [3,4,5].map((p) => ({ label: 'PAR' + p, avg: fx(D.par[p].avg, 2), toPar: D.par[p].avg == null ? '-' : sg(D.par[p].avg - p), bg: p === worstPar ? '#006CFF' : 'transparent', fg: p === worstPar ? '#FFFFFF' : '#333333', bd: p === worstPar ? '#006CFF' : 'transparent' }));
     const parDist = [3,4,5].map((p) => {
       const s = D.par[p];
       return { label: 'PAR' + p, n: s.n, segs: [
@@ -378,7 +378,7 @@ class Component extends DCLogic {
       fwR: (h) => (h.v2 > h.v ? { title: 'ティーショットのミスは左が多め', value: pct(h.v2), sub: '左に外した割合。右は' + pct(h.v) } : { title: 'ティーショットのミスは右が多め', value: pct(h.v), sub: '右に外した割合。左は' + pct(h.v2) }),
       upShort: (h) => (h.v2 > h.v ? { title: '下りのパットはショートしやすい', value: pct(h.v2), sub: '下りの1stパットがショートした割合。上りは' + pct(h.v) } : { title: '上りのパットはショートしやすい', value: pct(h.v), sub: '上りの1stパットがショートした割合。下りは' + pct(h.v2) })
     };
-    const lineRow = (r) => ({ v: r.v, n: r.n, p1: pct(r.p1), segs: [{ w: w(r.short), c: '#333333' }, { w: w(r.just), c: '#007FFF' }, { w: w(r.over), c: '#FFE600' }] });
+    const lineRow = (r) => ({ v: r.v, n: r.n, p1: pct(r.p1), segs: [{ w: w(r.short), c: '#333333' }, { w: w(r.just), c: '#006CFF' }, { w: w(r.over), c: '#FFE600' }] });
     return {
       scopeLabel: nR + 'ラウンド · ' + X.nHoles + 'ホール' + (X.first ? ' · ' + X.first.slice(0, 4) + '/' + md(X.first) + '〜' + md(X.last) : ''),
       progSay: (nowM ? cntOf(nowM) + 'ラウンドたまって、「' + nowM[1] + '」が見られるようになりました。' : '') + (remain ? 'あと' + remain + 'ラウンド' + (nextM[0] === 1 ? '' : '（1打ごとの記録）') + 'で「' + nextM[1] + '」が見られます。' : ''),
@@ -401,7 +401,7 @@ class Component extends DCLogic {
       holeZone,
       zoneLegend: [['-1以下', C.b], ['0', C.p], ['+1', C.bo], ['+2', C.d], ['+3以上', C.t]].map(([l, c]) => ({ l, c })),
       fwPct: pct(k.fwKeep),
-      fwSegs: [['L', '左', '#007FFF', '#333333'], ['C', 'センター', '#333333', '#FFFFFF'], ['R', '右', '#007FFF', '#333333'], ['OBorPN', 'OB/PN', '#333333', '#FFFFFF']].map(([key, l, c, fgc]) => ({ l, t: pct(D.fwSplit[key]), w: w(D.fwSplit[key]), c, fg: fgc, inner: D.fwSplit[key] > 0.1 ? l : '' })),
+      fwSegs: [['L', '左', '#006CFF', '#333333'], ['C', 'センター', '#333333', '#FFFFFF'], ['R', '右', '#006CFF', '#333333'], ['OBorPN', 'OB/PN', '#333333', '#FFFFFF']].map(([key, l, c, fgc]) => ({ l, t: pct(D.fwSplit[key]), w: w(D.fwSplit[key]), c, fg: fgc, inner: D.fwSplit[key] > 0.1 ? l : '' })),
       girPct: pct(k.gir), missN: D.miss.n, missGrid,
       fwGirRows: [row('FWキープ ＋ パーオン', 'C_ON'), row('FWキープ ＋ 非パーオン', 'C_X'), row('FW外し ＋ パーオン', 'X_ON'), row('FW外し ＋ 非パーオン', 'X_X')],
       p3On: f2(fg['3_ON'].avg), p3Off: f2(fg['3_X'].avg),
