@@ -51,10 +51,9 @@ a{color:#333333}
 <div style="display: flex; align-items: flex-end; gap: 8px; height: 150px; border-bottom: 1px solid #DDDDDD">
 <sc-for list="{{chart}}" as="b" hint-placeholder-count="7">
 <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%">
-<span style="font-family: 'Changa One', var(--num); font-size: 15px; line-height: 1">{{b.s}}</span>
-<div style="width: 100%; display: flex; align-items: flex-end; gap: 2px">
-<div style="flex: 1; height: {{b.sh}}; background: #333333; border-radius: 0"></div>
-<div style="flex: 1; height: {{b.ph}}; background: #007FFF; border-radius: 0; color: #FFFFFF; font-family: 'Changa One', var(--num); font-size: 11px; line-height: 1; text-align: center; padding-top: 3px; box-sizing: border-box">{{b.p}}</div>
+<div style="width: 100%; height: 100%; display: flex; align-items: flex-end; gap: 3px">
+<div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px"><span style="font-family: 'Changa One', var(--num); font-size: 13px; line-height: 1">{{b.s}}</span><div style="width: 100%; height: {{b.sh}}; background: #333333"></div></div>
+<div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px"><span style="font-family: 'Changa One', var(--num); font-size: 13px; line-height: 1">{{b.p}}</span><div style="width: 100%; height: {{b.ph}}; background: #007FFF"></div></div>
 </div>
 </div>
 </sc-for>

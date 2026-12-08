@@ -171,7 +171,7 @@ class Component extends DCLogic {
         { label: 'HOLE', cells: part.map((x) => ({ t: x.no, fs: '14px', fw: '600', fg: '#333333' })).concat([{ t: '計', fs: '14px', fw: '600', fg: '#333333' }]) },
         { label: 'PAR', cells: part.map((x) => plain(x.par)).concat([plain(tot((x) => x.par))]) },
         { label: 'SCORE', cells: part.map((x) => ({ t: x.sc, fs: '18px', fw: '700', fg: col(x.sc - x.par) })).concat([{ t: tot((x) => x.sc), fs: '18px', fw: '700', fg: '#333333' }]) },
-        { label: '結果', cells: part.map((x) => ({ t: sym(x.sc - x.par), fs: '18px', fw: '900', fg: col(x.sc - x.par) })).concat([plain('')]) },
+        { label: '結果', cells: part.map((x) => ({ t: sym(x.sc - x.par), fs: '22px', fw: '900', fg: col(x.sc - x.par) })).concat([plain('')]) },
         { label: 'PT', cells: part.map((x) => plain(x.pt)).concat([plain(tot((x) => x.pt))]) },
         ...(photo ? [] : [{ label: 'FW', cells: part.map((x) => plain(x.fw ? (x.fw === 'OBorPN' ? 'OB' : x.fw) : '–')).concat([plain(part.filter((x) => x.fw === 'C').length)]) }]),
         { label: 'GIR', cells: part.map((x) => ({ t: on(x) ? '●' : '-', fs: '14px', fw: '600', fg: '#333333' })).concat([plain(part.filter(on).length)]) }
