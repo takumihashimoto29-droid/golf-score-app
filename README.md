@@ -19,6 +19,8 @@
 | `assets/ocr.js` | スコアカードの写真の読み取り（傾きを直す → 表の罫線でマスに分ける → マスごとに数字を読む。Tesseract.js を端末の中で動かす。写真は外へ送らない。読めないマスは空けて確認画面で直す） |
 | `assets/ocr-claude.js` | 写真の読み取りの方法 B：使う人が自分の Anthropic の API キーを画面に入れ、Claude（Haiku 5.5・Sonnet 5.5・Opus 5.5 から選ぶ。初期値は Sonnet 5.5）で読む。キーはその端末のブラウザにだけ保存し（「キーを消す」で消せる）、写真とキーの送り先は api.anthropic.com だけ。失敗したら端末内の読み取り（A）に切り替えられる |
 | `assets/notes.js` | モック2の付箋（決まったこと・まだ決まっていないこと・将来の案）。スマホ幅では右端のタブから開く |
+| `assets/theme.css` | 見た目の決まり（黄色の地・平らな色面・影なし・角は 0 か真円・文字は #333333 の一色・青い円を見せ場に）。全画面で読み込む |
+| `assets/fonts/` | 和文見出し用フォント「コーポレート・ロゴ Bold ver3」のサブセット（画面で使う文字だけ）と、そのライセンス文・説明書き |
 | `assets/sample-card.jpg` | 読み取りを試すための見本のスコアカード（架空のコース・数字） |
 | `assets/seed.js` | 架空の初期データ |
 | `mock1/*.html`・`mock2/*.html` | 各画面（U1 ホーム … C2 生徒の分析） |
@@ -26,3 +28,8 @@
 写真の読み取り（方法 A）では、最初の1回だけ読み取りの部品（Tesseract.js と数字の学習データ）を CDN（jsdelivr）から読み込みます。写真そのものは送りません。方法 B を選んだときだけ、写真を Anthropic の API に送ります（費用は使う人のアカウントに請求）。リポジトリとページに API キーは入っていません。
 
 ビルドは要りません。静的なファイルを GitHub Pages でそのまま配信しています。
+
+## フォント
+- 和文の見出し：コーポレート・ロゴ Bold ver3（LOGOTYPE.JP）。SIL Open Font License 1.1。ひらがな・カタカナ以外は源ノ角ゴシック（© 2014-2020 Adobe）由来。画面で使う文字だけに絞ったサブセットを `assets/fonts/corporate-logo-bold-subset.woff2` に置き、ライセンス文（`SIL_Open_Font_License_1.1.txt`）と説明書き（`corporate-logo-readme.txt`）を同じ場所に同梱。見出しに新しい文字を足したときはサブセットを作り直す（無い文字は端末の和文ゴシックで出る）
+- 欧文・数字の見出し：Changa One（SIL Open Font License 1.1）。Google Fonts から読み込む
+- 本文：端末の和文ゴシック（ヒラギノ角ゴ・Noto Sans JP・游ゴシックなど）

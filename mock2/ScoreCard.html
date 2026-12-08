@@ -21,7 +21,7 @@ a{color:#333333}
 <div style="flex-shrink: 0; padding: 16px 20px 8px; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
 <a href="Main.html" style="min-height: 44px; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>ホーム</a>
-<span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px dashed #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案：写真で記録する流れ</span>
+<span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px solid #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案：写真で記録する流れ</span>
 </div>
 <div style="display: flex; gap: 6px" aria-label="進み具合">
 <sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="height: 4px; border-radius: 0; background: {{s.bar}}"></span><span style="font-size: 11px; font-weight: 700; color: {{s.fg}}">{{s.label}}</span></span></sc-for>
@@ -34,10 +34,8 @@ a{color:#333333}
 <sc-if value="{{hasImg}}"><img src="{{img}}" alt="選んだスコアカードの写真" style="width: 100%; max-height: 320px; object-fit: contain; border-radius: 0; background: #333333"></sc-if>
 <sc-if value="{{noImg}}">
 <div role="img" aria-label="カード全体を枠に入れて撮る" style="height: 220px; border-radius: 0; background: #333333; display: flex; align-items: center; justify-content: center; position: relative">
-<div style="width: 82%; height: 64%; border: 2px dashed #007FFF; border-radius: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 8px; box-sizing: border-box">
-<sc-for list="{{gridCells}}" as="g"><span style="border-radius: 0; background: rgba(255,255,255,0.12)"></span></sc-for>
-</div>
-<span style="position: absolute; bottom: 12px; font-size: 12px; color: #CCE5FF">カード全体を、まっすぐ・明るいところで</span>
+<div style="width: 82%; height: 64%; border: 3px solid #FFE600; border-radius: 0; box-sizing: border-box"></div>
+<span style="position: absolute; bottom: 12px; font-size: 12px; color: #FFFFFF">カード全体を、まっすぐ・明るいところで</span>
 </div>
 </sc-if>
 <sc-if value="{{busy}}"><div role="status" style="background: #CCE5FF; color: #333333; border-radius: 0; padding: 10px 12px; font-size: 14px; font-weight: 700">{{busyText}}</div></sc-if>
@@ -66,10 +64,10 @@ a{color:#333333}
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; min-width: 0">コース名<input type="text" value="{{cVal}}" onChange="{{setC}}" placeholder="例：あおぞら台CC" style="height: 44px; box-sizing: border-box; border: 1px solid #333333; border-radius: 0; padding: 0 12px; font-family: var(--body); font-size: 16px; color: #333333; background: #FFFFFF; width: 100%; min-width: 0"></label>
 <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; min-width: 0">日付<input type="date" value="{{dVal}}" onChange="{{setD}}" style="height: 44px; box-sizing: border-box; border: 1px solid #333333; border-radius: 0; padding: 0 12px; font-family: var(--body); font-size: 16px; color: #333333; background: #FFFFFF; width: 100%; min-width: 0"></label>
 </div>
-<button type="button" onClick="{{manual}}" style="min-height: 48px; border-radius: 0; border: 1px dashed #333333; background: transparent; color: #333333; font-family: var(--body); font-size: 15px; font-weight: 700; cursor: pointer">{{manualLabel}}</button>
+<button type="button" onClick="{{manual}}" style="min-height: 48px; border-radius: 0; border: 1px solid #333333; background: transparent; color: #333333; font-family: var(--body); font-size: 15px; font-weight: 700; cursor: pointer">{{manualLabel}}</button>
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; color: #333333"><span>手元にカードがなければ</span><span style="display: flex; gap: 12px"><button type="button" onClick="{{trySample}}" style="min-height: 40px; border: 0; background: transparent; color: #333333; font-family: var(--body); font-size: 13px; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 0">見本のカード（架空）で試す</button><a href="../assets/sample-card.jpg" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 40px; color: #333333; font-size: 13px">見本の画像</a></span></div>
-<section data-note style="background: #FFFFFF; border: 1px dashed #333333; border-radius: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 14px; font-weight: 700">まだ決まっていないこと</span><span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px dashed #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">未決定</span></div>
+<section data-note style="background: #FFFFFF; border: 1px solid #333333; border-radius: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 14px; font-weight: 700">まだ決まっていないこと</span><span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px solid #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">未決定</span></div>
 <ul style="margin: 0; padding-left: 18px; color: #333333"><sc-for list="{{undecided}}" as="x"><li style="font-size: 13px; line-height: 1.6">{{x}}</li></sc-for></ul>
 </section>
 </div>
@@ -111,7 +109,7 @@ a{color:#333333}
 <h1 style="margin: 0; font-size: 22px; font-weight: 700">保存しました</h1>
 <span style="font-size: 13px; color: #333333">{{courseLabel}} · スコア {{sumSc}} · パット {{sumPt}}</span>
 <section style="background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 700">写真だけ ＝ スコア・パットの答え合わせまで</h2><span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px dashed #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 700">写真だけ ＝ スコア・パットの答え合わせまで</h2><span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px solid #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案</span></div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
 <sc-for list="{{photoStats}}" as="t" hint-placeholder-count="6"><div style="background: #FFE600; border-radius: 0; padding: 6px 8px; display: flex; flex-direction: column"><span style="font-size: 11px; color: #333333">{{t.l}}</span><span style="font-family: 'Changa One', var(--num); font-size: 22px; font-weight: 600; line-height: 1.1">{{t.v}}</span></div></sc-for>
 </div>
@@ -120,21 +118,21 @@ a{color:#333333}
 <span style="font-size: 13px; line-height: 1.6; color: #333333">{{photoFind}}</span>
 </section>
 <section style="background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 700">1打ごとを足す ＝ コーチ並みの分析</h2><span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px dashed #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 700">1打ごとを足す ＝ コーチ並みの分析</h2><span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px solid #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案</span></div>
 <span style="font-size: 13px; color: #333333">クラブ・距離・ライ・パットの距離とラインなどを足すと、次の分析も見られます</span>
 <ul style="margin: 0; padding-left: 18px"><sc-for list="{{detailYes}}" as="x" hint-placeholder-count="4"><li style="font-size: 13px; line-height: 1.6">{{x}}</li></sc-for></ul>
 <span style="font-size: 13px; line-height: 1.6; color: #333333">{{detailFind}}</span>
 <a href="{{editHref}}" style="display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 0; border: 1px solid #333333; color: #333333; font-size: 15px; font-weight: 700; text-decoration: none">1打ごとを足す（ホール入力へ）</a>
 </section>
-<section style="background: #FFFFFF; border: 1px dashed #333333; border-radius: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 700">読み取る範囲しだい</h2><span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px dashed #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">未決定</span></div>
+<section style="background: #FFFFFF; border: 1px solid #333333; border-radius: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 700">読み取る範囲しだい</h2><span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px solid #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">未決定</span></div>
 <ul style="margin: 0; padding-left: 18px"><sc-for list="{{maybe}}" as="x" hint-placeholder-count="4"><li style="font-size: 13px; line-height: 1.6">{{x}}</li></sc-for></ul>
 </section>
-<p data-note style="margin: 0; padding: 8px 10px; border: 1px dashed #333333; border-radius: 0; font-size: 11px; line-height: 1.6; color: #333333"><b style="color: #333333">モック注記</b>（アプリには出さない）：分析の分け方は docs/02 の分析ブロックの表と、モックの計算（CoachStudent の engine）が使う入力列から。パーオンは「スコア − パット ≦ PAR − 2」で決まるので写真だけでも出る。数字は保存したこのラウンド（スコアとパット）から。</p>
+<p data-note style="margin: 0; padding: 8px 10px; border: 1px solid #333333; border-radius: 0; font-size: 11px; line-height: 1.6; color: #333333"><b style="color: #333333">モック注記</b>（アプリには出さない）：分析の分け方は docs/02 の分析ブロックの表と、モックの計算（CoachStudent の engine）が使う入力列から。パーオンは「スコア − パット ≦ PAR − 2」で決まるので写真だけでも出る。数字は保存したこのラウンド（スコアとパット）から。</p>
 <a href="{{roundHref}}" style="flex-shrink: 0; display: flex; align-items: center; justify-content: center; min-height: 64px; border-radius: 0; background: #333333; color: #FFFFFF; font-size: 17px; font-weight: 700; text-decoration: none">今日の発見を見る（ラウンド結果）</a>
 </div>
 </sc-if>
-<nav aria-label="メインメニュー" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #DDDDDD; padding-bottom: 8px">
+<nav aria-label="メインメニュー" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFE600; border-top: 3px solid #333333; padding-bottom: 8px">
 <a href="Main.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>ホーム</a>
 <a href="HoleInput.html" aria-current="page" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 700; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3l11 4-11 4"></path></svg></span>記録</a>
 <a href="Analysis.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span>分析</a>

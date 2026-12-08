@@ -31,7 +31,7 @@
 
   const css = document.createElement('style');
   css.textContent = [
-    '.gsa-nt-tab{position:fixed;right:0;top:42%;z-index:50;writing-mode:vertical-rl;width:22px;padding:10px 0;border:0;border-radius:0;background:#333333;color:#ffe600;font:700 11px var(--body,sans-serif);letter-spacing:.05em;cursor:pointer}',
+    'body.gsa-nt-user nav[aria-label="メインメニュー"]{padding-right:56px}body.gsa-nt-user .gsa-nt-tab{right:6px;bottom:14px}body.gsa-nt-coach header{padding-right:56px}body.gsa-nt-coach .gsa-nt-tab{top:8px;bottom:auto;right:8px}.gsa-nt-tab{position:fixed;right:16px;bottom:16px;z-index:50;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#333333;color:#ffe600;font:700 11px/1.1 var(--body,sans-serif);cursor:pointer}',
     '.gsa-nt{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(360px,88vw);display:flex;flex-direction:column;background:#ffe600;border-left:3px solid #333333;font-family:var(--body,sans-serif);color:#333333}',
     '.gsa-nt[hidden]{display:none}',
     '.gsa-nt-h{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:3px solid #333333}',
@@ -58,6 +58,8 @@
   sw.addEventListener('change', () => showInline(sw.checked));
   tab.addEventListener('click', () => set(true));
   panel.querySelector('.gsa-nt-x').addEventListener('click', () => set(false));
-  const add = () => { document.body.appendChild(tab); document.body.appendChild(panel); panel.hidden = !open; tab.hidden = open; let v = false; try { v = localStorage.getItem(SW) === '1'; } catch (e) { /* */ } showInline(v); };
+  const add = () => {
+    // ユーザー側は下のメニューの右端（メニュー側で場所を空けておく）に、コーチ側は右下に置く。中身に重ねない
+    document.body.classList.add(coach ? 'gsa-nt-coach' : 'gsa-nt-user'); document.body.appendChild(tab); document.body.appendChild(panel); panel.hidden = !open; tab.hidden = open; let v = false; try { v = localStorage.getItem(SW) === '1'; } catch (e) { /* */ } showInline(v); };
   if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
 })();

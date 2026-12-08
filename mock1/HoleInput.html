@@ -39,7 +39,7 @@ a{color:#333333}
 <a href="Main.html" style="min-height: 44px; display: inline-flex; align-items: center; gap: 2px; font-size: 16px; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>ホーム</a>
 <div style="display: flex; align-items: center; gap: 8px">
 <div style="text-align: right; line-height: 1.25"><div style="font-size: 14px; font-weight: 700">{{courseName}}</div><div style="font-size: 12px; color: #333333">{{progress}}</div></div>
-<button type="button" onClick="{{toggleOpt}}" aria-expanded="{{optExpanded}}" style="height: 36px; padding: 0 10px; border-radius: 0; border: 1px dashed #333333; background: {{optBtnBg}}; color: #333333; font-family: var(--body); font-size: 12px; font-weight: 700; cursor: pointer">検討中</button>
+<button type="button" onClick="{{toggleOpt}}" aria-expanded="{{optExpanded}}" style="height: 36px; padding: 0 10px; border-radius: 0; border: 1px solid #333333; background: {{optBtnBg}}; color: #333333; font-family: var(--body); font-size: 12px; font-weight: 700; cursor: pointer">検討中</button>
 </div>
 </div>
 
@@ -150,7 +150,7 @@ a{color:#333333}
 </sc-if>
 
 <sc-if value="{{optOpen}}" hint-placeholder-val="{{false}}">
-<div style="position: absolute; right: 16px; top: 54px; z-index: 25; width: 260px; background: #FFFFFF; border: 1px dashed #333333; border-radius: 0; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+<div style="position: absolute; right: 16px; top: 54px; z-index: 25; width: 260px; background: #FFFFFF; border: 1px solid #333333; border-radius: 0; padding: 12px; display: flex; flex-direction: column; gap: 8px">
 <span style="font-size: 13px; font-weight: 700; color: #333333">モック用：検討中の入力項目</span>
 <sc-for list="{{optPills}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="min-height: 44px; padding: 0 12px; border-radius: 0; border: 1px solid {{o.bd}}; background: {{o.bg}}; color: {{o.fg}}; font-family: var(--body); font-size: 14px; font-weight: 700; cursor: pointer; text-align: left">{{o.label}}</button></sc-for>
 <sc-if value="{{showLoftNote}}" hint-placeholder-val="{{false}}"><div style="font-size: 12px; line-height: 1.6; color: #333333">ロフト表記では、すでに番手（AW・SW・LW）で入っているデータは選択なしで表示されます。</div></sc-if>
@@ -162,7 +162,7 @@ a{color:#333333}
 <button type="button" onClick="{{cupIn}}" style="flex: 1; height: 56px; border-radius: 0; border: 0; background: #333333; color: #FFFFFF; font-family: var(--body); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: 18px; font-weight: 700">カップイン</span><span style="font-size: 12px; opacity: 0.85">{{cupSub}}</span></button>
 </div>
 </sc-if>
-<nav aria-label="メインメニュー" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #DDDDDD; padding-bottom: 8px">
+<nav aria-label="メインメニュー" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFE600; border-top: 3px solid #333333; padding-bottom: 8px">
 <a href="Main.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>ホーム</a>
 <a href="HoleInput.html" aria-current="page" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 700; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3l11 4-11 4"></path></svg></span>記録</a>
 <a href="Analysis.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span>分析</a>

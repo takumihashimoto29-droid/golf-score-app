@@ -18,12 +18,12 @@ a{color:#333333}
 <div id="dc-root"></div>
 <template id="dc-tpl">
 <div style="min-height: 100vh; box-sizing: border-box; background: #FFE600; color: #333333; font-family: var(--body)">
-<header style="background: #333333; color: #FFFFFF">
+<header style="background: #FFE600; color: #333333; border-bottom: 3px solid #333333">
 <div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; min-height: 60px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
 <div style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
-<span style="font-family: 'Changa One', var(--num); font-size: 22px; font-weight: 400">SHOT DATA <span style="font-weight: 500; opacity: 0.8">for Coach</span></span>
+<span style="font-family: 'Changa One', var(--num); font-size: 22px; font-weight: 400">SHOT DATA <span style="font-size: 16px">for Coach</span></span>
 <nav aria-label="コーチメニュー" style="display: flex; gap: 4px">
-<a href="CoachHome.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; color: #FFFFFF; font-size: 14px; text-decoration: none; border-bottom: 2px solid #007FFF">生徒一覧</a>
+<a href="CoachHome.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; color: #333333; font-size: 14px; font-weight: 700; text-decoration: none; border-bottom: 4px solid #333333">生徒一覧</a>
 </nav>
 </div>
 <span style="font-size: 14px">担当コーチ</span>
@@ -48,18 +48,24 @@ a{color:#333333}
 <span style="font-size: 12px; color: #333333; max-width: 380px; text-align: right">{{fixHint}}</span>
 </div>
 </div>
-<div class="seg" style="display: flex; flex-wrap: wrap; gap: 6px" aria-label="対象ラウンド">
+<div class="seg seg-wrap" style="display: flex; flex-wrap: wrap; gap: 6px" aria-label="対象ラウンド">
 <sc-for list="{{rounds}}" as="r" hint-placeholder-count="8">
-<button type="button" onClick="{{r.pick}}" style="min-height: 40px; padding: 0 14px; border-radius: 0; border: 1px solid {{r.bd}}; background: {{r.bg}}; color: {{r.fg}}; font-family: var(--body); font-size: 13px; cursor: pointer">{{r.label}}</button>
+<button type="button" onClick="{{r.pick}}" aria-pressed="{{r.pr}}" style="min-height: 40px; padding: 0 14px; border-radius: 0; border: 1px solid {{r.bd}}; background: {{r.bg}}; color: {{r.fg}}; font-family: var(--body); font-size: 13px; cursor: pointer">{{r.label}}</button>
 </sc-for>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px">
-<sc-for list="{{kpis}}" as="k" hint-placeholder-count="8">
-<div style="background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 12px; color: #333333">{{k.label}}</span>
-<span style="font-family: 'Changa One', var(--num); font-size: 28px; font-weight: 600; line-height: 1.1">{{k.value}}</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
+<div style="flex: 0 0 auto; width: 128px; height: 128px; border-radius: 50%; background: #007FFF; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+<span style="font-family: 'Changa One', var(--num); font-size: 40px; line-height: 1">{{kpiHero.value}}</span>
+<span style="font-size: 12px; font-weight: 700">{{kpiHero.label}}</span>
+</div>
+<dl style="flex: 1 1 240px; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); column-gap: 20px; background: #FFFFFF; padding: 4px 14px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="7">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #DDDDDD">
+<dt style="font-size: 13px; color: #333333">{{k.label}}</dt>
+<dd style="margin: 0; font-family: 'Changa One', var(--num); font-size: 24px; line-height: 1.1">{{k.value}}</dd>
 </div>
 </sc-for>
+</dl>
 </div>
 <div class="seg" role="tablist" aria-label="分析カテゴリ" style="display: flex; flex-wrap: wrap; gap: 4px; background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 0; padding: 4px">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="9">
@@ -67,7 +73,7 @@ a{color:#333333}
 </sc-for>
 </div>
 <sc-if value="{{showHolesHint}}" hint-placeholder-val="{{false}}">
-<div style="background: #FFFFFF; border: 1px dashed #B3B3B3; border-radius: 0; padding: 32px; text-align: center; font-size: 14px; color: #333333">上の対象ラウンドから1ラウンドを選ぶと、ホールごとの入力データを表示します。</div>
+<div style="background: #FFFFFF; border: 1px solid #B3B3B3; border-radius: 0; padding: 32px; text-align: center; font-size: 14px; color: #333333">上の対象ラウンドから1ラウンドを選ぶと、ホールごとの入力データを表示します。</div>
 </sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
 <sc-for list="{{secs}}" as="s" hint-placeholder-count="4">
@@ -437,9 +443,9 @@ class Component extends DCLogic {
       '36px 48px 40px 48px 36px 52px 40px 68px 100px minmax(200px, 2fr) 120px 110px 100px minmax(170px, 1.5fr) 50px 50px', { full: true, minw: 1400 }));
   }
   return {
-    kpis, secs,
+    kpiHero: kpis[0], kpis: kpis.slice(1), secs,
     showHolesHint: tab === 'holes' && sel === 'all',
-    rounds: [{ k: 'all', label: '全ラウンド' }].concat(R.map((r, i) => ({ k: i, label: md(r.d) + ' ' + r.c }))).map((x) => { const s = x.k === sel; return { label: x.label, bg: s ? '#333333' : '#FFFFFF', fg: s ? '#FFFFFF' : '#333333', bd: s ? '#333333' : '#333333', pick: () => setSel(x.k) }; }),
+    rounds: [{ k: 'all', label: '全ラウンド' }].concat(R.map((r, i) => ({ k: i, label: md(r.d) + ' ' + r.c }))).map((x) => { const s = x.k === sel; return { label: x.label, pr: s ? 'true' : 'false', bg: s ? '#333333' : '#FFFFFF', fg: s ? '#FFFFFF' : '#333333', bd: s ? '#333333' : '#333333', pick: () => setSel(x.k) }; }),
     tabs: [['sum','サマリー'],['dist','距離'],['club','使用クラブ'],['lie','ライ状況'],['appr','アプローチ'],['putt','パッティング'],['line','パッティングライン'],['fw','Fwキープとスコア'],['holes','ホール別データ']].map(([k, l]) => { const s = k === tab; return { label: l, sel: s ? 'true' : 'false', bg: s ? '#333333' : 'transparent', fg: s ? '#FFFFFF' : '#333333', pick: () => setTab(k) }; }),
     vmodeOpts: [['chart', 'グラフ'], ['table', '表']].map(([k, l]) => ({ label: l, bg: k === vmode ? '#FFFFFF' : 'transparent', fg: k === vmode ? '#333333' : '#333333', pick: () => setVmode(k) })),
     fixOpts: [[true, '修正後の計算'], [false, 'シートの式どおり']].map(([v, l]) => ({ label: l, bg: v === fix ? '#FFFFFF' : 'transparent', fg: v === fix ? '#333333' : '#333333', pick: () => setFix(v) })),

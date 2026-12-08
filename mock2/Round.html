@@ -23,7 +23,7 @@ a{color:#333333}
 <a href="Main.html" style="min-height: 44px; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>ホーム</a>
 <a href="{{editHref}}" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; text-decoration: none">入力を編集</a>
 </div>
-<div class="seg" style="margin: 0 20px; padding: 6px 8px; border: 1px dashed #333333; border-radius: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
+<div class="seg" style="margin: 0 20px; padding: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
 <span style="font-size: 11px; color: #333333"><b style="color: #333333">モック切替</b> 記録のしかた</span>
 <sc-for list="{{recTabs}}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{t.on}}" aria-pressed="{{t.pressed}}" style="height: 28px; padding: 0 10px; border-radius: 0; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font-family: var(--body); font-size: 12px; font-weight: 700; cursor: pointer">{{t.label}}</button></sc-for>
 </div>
@@ -41,7 +41,7 @@ a{color:#333333}
 </div>
 </div>
 <section aria-label="今日の発見" style="margin: 0 20px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><h2 style="margin: 0; font-size: 17px; font-weight: 700">今日の発見</h2><span data-note style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px dashed #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案：文章と選び方</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><h2 style="margin: 0; font-size: 17px; font-weight: 700">今日の発見</h2><span data-note style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px solid #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案：文章と選び方</span></div>
 <div style="display: flex; gap: 10px; align-items: flex-start">
 <div style="flex-shrink: 0; width: 48px; display: flex; flex-direction: column; align-items: center; gap: 2px"><svg width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="ポケットのレッスンプロ（キャラクターの仮置き）"><circle cx="24" cy="26" r="20" fill="#007FFF"></circle><path d="M8 20 Q24 2 40 20 Z" fill="#333333"></path><rect x="31" y="17" width="14" height="4" fill="#333333"></rect><circle cx="18" cy="29" r="3" fill="#FFFFFF"></circle><circle cx="30" cy="29" r="3" fill="#FFFFFF"></circle></svg></div>
 <div style="flex: 1; min-width: 0; background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 0; border-top-left-radius: 4px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
@@ -62,15 +62,15 @@ a{color:#333333}
 </div>
 <sc-if value="{{multi}}" hint-placeholder-val="{{true}}">
 <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding-left: 58px">
-<span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px dashed #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案</span>
+<span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px solid #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案</span>
 <button type="button" onClick="{{nextDisc}}" style="min-height: 44px; padding: 0 14px; border-radius: 0; border: 1px solid #333333; background: #FFFFFF; color: #333333; font-family: var(--body); font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px">別の見方<span style="font-family: 'Changa One', var(--num); font-size: 14px; font-weight: 500; color: #333333">{{discPos}}</span></button>
 </div>
 </sc-if>
-<p data-note style="margin: 0; padding: 8px 10px; border: 1px dashed #333333; border-radius: 0; font-size: 11px; line-height: 1.6; color: #333333"><b style="color: #333333">モック注記</b>（アプリには出さない）：{{disc.ref}}</p>
+<p data-note style="margin: 0; padding: 8px 10px; border: 1px solid #333333; border-radius: 0; font-size: 11px; line-height: 1.6; color: #333333"><b style="color: #333333">モック注記</b>（アプリには出さない）：{{disc.ref}}</p>
 </section>
 <sc-if value="{{isPhoto}}" hint-placeholder-val="{{false}}">
-<section style="margin: 0 20px; background: #FFFFFF; border: 1px dashed #333333; border-radius: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 700">写真（スコアとパット）から記録したラウンド</h2><span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px dashed #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案</span></div>
+<section style="margin: 0 20px; background: #FFFFFF; border: 1px solid #333333; border-radius: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 700">写真（スコアとパット）から記録したラウンド</h2><span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px solid #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案</span></div>
 <span style="font-size: 13px; line-height: 1.6; color: #333333">1打ごとを足すと別の見方が増えます（パット・Fwキープ・外す方向）</span>
 <a href="HoleInput.html" style="display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 0; background: #333333; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none">1打ごとを足す（ホール入力へ）</a>
 <a href="ScoreCard.html" style="display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 14px; font-weight: 700; text-decoration: none">読み取った結果を見直す（スコアカード）</a>
@@ -120,7 +120,7 @@ a{color:#333333}
 <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #333333">非パーオン時の平均パット</span><span style="font-family: 'Changa One', var(--num); font-size: 26px; font-weight: 600">{{offPt}}</span></div>
 </section>
 <section aria-label="次の練習テーマ" style="margin: 8px 20px 0; background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 0; padding: 16px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 700">次の練習テーマ</h2><span data-note style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px dashed #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 700">次の練習テーマ</h2><span data-note style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px solid #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案</span></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 18px; font-weight: 700; line-height: 1.5">{{disc.theme}}</span><span style="font-size: 12px; color: #333333">今日の発見（{{disc.topic}}）から</span></div>
 <a href="Chat.html?from=round" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 56px; border-radius: 0; background: #333333; color: #FFFFFF; text-decoration: none"><span style="font-size: 16px; font-weight: 700">コーチに聞く</span><span style="font-size: 12px; opacity: 0.85">この発見をつけてチャットへ（スクール利用）</span></a>
 <sc-if value="{{goalUnset}}" hint-placeholder-val="{{true}}">
@@ -133,10 +133,10 @@ a{color:#333333}
 </div>
 </sc-if>
 </section>
-<div style="margin: 0 20px; display: flex; align-items: center; justify-content: center; gap: 8px"><a href="ScoreCard.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700; text-decoration: none">スコアカードを撮って記録する</a><span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px dashed #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案</span></div>
+<div style="margin: 0 20px; display: flex; align-items: center; justify-content: center; gap: 8px"><a href="ScoreCard.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700; text-decoration: none">スコアカードを撮って記録する</a><span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px solid #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案</span></div>
 <div style="margin: 0 20px"><a href="Analysis.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 0; font-size: 14px; font-weight: 700; text-decoration: none">全ラウンドの分析を見る</a></div>
 </div>
-<nav aria-label="メインメニュー" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #DDDDDD; padding-bottom: 8px">
+<nav aria-label="メインメニュー" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFE600; border-top: 3px solid #333333; padding-bottom: 8px">
 <a href="Main.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>ホーム</a>
 <a href="HoleInput.html" aria-current="page" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 700; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3l11 4-11 4"></path></svg></span>記録</a>
 <a href="Analysis.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span>分析</a>
@@ -172,7 +172,7 @@ class Component extends DCLogic {
         { label: 'HOLE', cells: part.map((x) => ({ t: x.no, fs: '13px', fw: '600', fg: '#333333' })).concat([{ t: '計', fs: '13px', fw: '600', fg: '#333333' }]) },
         { label: 'PAR', cells: part.map((x) => plain(x.par)).concat([plain(tot((x) => x.par))]) },
         { label: 'SCORE', cells: part.map((x) => ({ t: x.sc, fs: '18px', fw: '700', fg: col(x.sc - x.par) })).concat([{ t: tot((x) => x.sc), fs: '18px', fw: '700', fg: '#333333' }]) },
-        { label: '', cells: part.map((x) => ({ t: sym(x.sc - x.par), fs: '13px', fw: '600', fg: col(x.sc - x.par) })).concat([plain('')]) },
+        { label: '', cells: part.map((x) => ({ t: sym(x.sc - x.par), fs: '16px', fw: '700', fg: col(x.sc - x.par) })).concat([plain('')]) },
         { label: 'PT', cells: part.map((x) => plain(x.pt)).concat([plain(tot((x) => x.pt))]) },
         ...(photo ? [] : [{ label: 'FW', cells: part.map((x) => plain(x.fw ? (x.fw === 'OBorPN' ? 'OB' : x.fw) : '–')).concat([plain(part.filter((x) => x.fw === 'C').length)]) }]),
         { label: 'GIR', cells: part.map((x) => ({ t: on(x) ? '●' : '·', fs: '13px', fw: '600', fg: on(x) ? '#333333' : '#B3B3B3' })).concat([plain(part.filter(on).length)]) }
@@ -190,7 +190,7 @@ class Component extends DCLogic {
     const goals = st.goals || {};
     const p = (x) => Math.round(x * 100) + '%';
     const bar = (l, v, c) => ({ l, t: p(v), w: (v * 100).toFixed(1) + '%', c });
-    const TODAY_BAD = '#333333', TODAY_GOOD = '#005FBF', BASE_C = '#B3B3B3';
+    const TODAY_BAD = '#333333', TODAY_GOOD = '#005FBF', BASE_C = 'repeating-linear-gradient(45deg, #333333 0 2px, #FFFFFF 2px 5px)';
     // 発見の文面（案）：数字はすべて FIND から（App.disc。ホームと共通）。どのブロックから選ぶか・どう書くかは未決定（docs/04「ユーザーに見せる分析」）
     const f = FL[di];
     const disc = f.key === 'none' ? { topic: '-', say: '発見を出せるデータがまだありません。', metric: '', bars: [], more: '', theme: '-', goal: '-', ref: '' }

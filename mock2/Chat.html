@@ -34,8 +34,8 @@ a{color:#333333}
 </div>
 </div>
 <sc-if value="{{showPersonalNote}}" hint-placeholder-val="{{false}}">
-<div style="margin: 0 20px; background: #FFFFFF; border: 1px dashed #333333; border-radius: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 14px; font-weight: 700">個人利用には、コーチとのチャットがありません</span><span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px dashed #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">未決定</span></div>
+<div style="margin: 0 20px; background: #FFFFFF; border: 1px solid #333333; border-radius: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 14px; font-weight: 700">個人利用には、コーチとのチャットがありません</span><span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px solid #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">未決定</span></div>
 <span style="font-size: 13px; line-height: 1.7; color: #333333">ラウンド結果の「コーチに聞く」は、スクール利用のときの動きです。個人利用でこのボタンをどうするか（出さない・AIに聞く など）は決まっていません。</span>
 </div>
 </sc-if>
@@ -103,7 +103,7 @@ a{color:#333333}
 </div>
 <sc-if value="{{hasPending}}" hint-placeholder-val="{{false}}">
 <div style="flex-shrink: 0; padding: 10px 12px 0; background: #FFFFFF; border-top: 1px solid #DDDDDD; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 12px; color: #333333">ラウンド結果から添付</span><span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px dashed #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 12px; color: #333333">ラウンド結果から添付</span><span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px solid #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案</span></div>
 <div style="display: flex; align-items: center; gap: 8px; background: #FFE600; border-radius: 0; padding: 8px 6px 8px 12px">
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 700; color: #333333">{{att.title}}</span><span style="font-size: 13px; line-height: 1.5">{{att.body}}</span></span>
 <button type="button" onClick="{{dropAtt}}" aria-label="添付を外す" style="flex-shrink: 0; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: #333333; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
@@ -138,7 +138,7 @@ a{color:#333333}
 </div>
 </sc-if>
 
-<nav aria-label="メインメニュー" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #DDDDDD; padding-bottom: 8px">
+<nav aria-label="メインメニュー" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFE600; border-top: 3px solid #333333; padding-bottom: 8px">
 <a href="Main.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>ホーム</a>
 <a href="HoleInput.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3l11 4-11 4"></path></svg></span>記録</a>
 <a href="Analysis.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span>分析</a>
