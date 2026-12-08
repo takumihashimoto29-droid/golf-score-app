@@ -27,12 +27,12 @@ a{color:#333333}
 <div style="font-size: 13px; color: #333333">{{dateTitle}}</div>
 <h1 style="margin: 0; font-size: 22px; font-weight: 700">{{courseTitle}}</h1>
 </div>
-<div style="margin: 0 20px; background: #333333; color: #FFFFFF; border-radius: 0; padding: 18px; display: flex; align-items: center; justify-content: space-between">
-<div style="display: flex; flex-direction: column"><span style="font-size: 12px; opacity: 0.85">スコア</span><div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Changa One', var(--num); font-size: 64px; font-weight: 700; line-height: 1">{{total}}</span><span style="font-family: 'Changa One', var(--num); font-size: 22px">{{toPar}}</span></div></div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; text-align: right">
-<span style="font-size: 12px; opacity: 0.85">OUT</span><span style="font-family: 'Changa One', var(--num); font-size: 22px; font-weight: 600">{{out}}</span>
-<span style="font-size: 12px; opacity: 0.85">IN</span><span style="font-family: 'Changa One', var(--num); font-size: 22px; font-weight: 600">{{inn}}</span>
-<span style="font-size: 12px; opacity: 0.85">パット</span><span style="font-family: 'Changa One', var(--num); font-size: 22px; font-weight: 600">{{putts}}</span>
+<div style="margin: 0 20px; color: #333333; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div role="img" aria-label="スコア {{total}}（{{toPar}}）" style="flex-shrink: 0; width: 156px; height: 156px; border-radius: 50%; background: #007FFF; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-family: 'Changa One', var(--num); font-size: 72px; line-height: .8">{{total}}</span><span style="font-family: 'Changa One', var(--num); font-size: 26px; line-height: 1.1">{{toPar}}</span></div>
+<div style="display: grid; grid-template-columns: auto auto; gap: 10px 16px; align-items: baseline; text-align: right">
+<span style="font-size: 13px; font-weight: 700">OUT</span><span style="font-family: 'Changa One', var(--num); font-size: 30px; line-height: 1">{{out}}</span>
+<span style="font-size: 13px; font-weight: 700">IN</span><span style="font-family: 'Changa One', var(--num); font-size: 30px; line-height: 1">{{inn}}</span>
+<span style="font-size: 13px; font-weight: 700">パット</span><span style="font-family: 'Changa One', var(--num); font-size: 30px; line-height: 1">{{putts}}</span>
 </div>
 </div>
 <div style="margin: 0 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">

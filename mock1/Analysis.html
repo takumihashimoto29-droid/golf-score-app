@@ -24,7 +24,7 @@ a{color:#333333}
 <h1 style="margin: 0; font-size: 24px; font-weight: 700">マイ分析</h1>
 <div style="font-size: 12px; color: #333333">{{scopeLabel}}</div>
 </div>
-<div role="tablist" aria-label="分析カテゴリ" style="flex-shrink: 0; padding: 0 20px 4px; display: flex; gap: 6px; overflow-x: auto">
+<div class="seg" role="tablist" aria-label="分析カテゴリ" style="flex-shrink: 0; padding: 0 20px 4px; display: flex; gap: 6px; overflow-x: auto">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
 <button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="flex-shrink: 0; min-height: 44px; padding: 0 16px; border-radius: 0; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font-family: var(--body); font-size: 14px; font-weight: 700; cursor: pointer">{{t.label}}</button>
 </sc-for>
@@ -36,10 +36,10 @@ a{color:#333333}
 <h2 style="margin: 0; font-size: 15px; font-weight: 700">PAR別の平均スコア</h2>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
 <sc-for list="{{parCards}}" as="p" hint-placeholder-count="3">
-<div style="background: #FFE600; border-radius: 0; padding: 12px; display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 12px; color: #333333">{{p.label}}</span>
-<span style="font-family: 'Changa One', var(--num); font-size: 30px; font-weight: 600; line-height: 1.1">{{p.avg}}</span>
-<span style="font-size: 12px; color: #333333; font-weight: 700">{{p.toPar}}</span>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="width: 92px; max-width: 100%; aspect-ratio: 1; border-radius: 50%; background: #007FFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><span style="font-family: 'Changa One', var(--num); font-size: 28px; line-height: 1">{{p.avg}}</span></div>
+<span style="font-size: 14px; font-weight: 700">{{p.label}}</span>
+<span style="font-size: 13px; font-weight: 700">{{p.toPar}}</span>
 </div>
 </sc-for>
 </div>
@@ -283,7 +283,7 @@ class Component extends DCLogic {
       holeZone,
       zoneLegend: [['-1以下', C.b], ['0', C.p], ['+1', C.bo], ['+2', C.d], ['+3以上', C.t]].map(([l, c]) => ({ l, c })),
       fwPct: pct(k.fwKeep),
-      fwSegs: [['L', '左', '#7FBFFF', '#333333'], ['C', 'センター', '#333333', '#FFFFFF'], ['R', '右', '#7FBFFF', '#333333'], ['OBorPN', 'OB/PN', '#333333', '#FFFFFF']].map(([key, l, c, fgc]) => ({ l, t: pct(D.fwSplit[key]), w: w(D.fwSplit[key]), c, fg: fgc, inner: D.fwSplit[key] > 0.1 ? l : '' })),
+      fwSegs: [['L', '左', '#007FFF', '#333333'], ['C', 'センター', '#333333', '#FFFFFF'], ['R', '右', '#007FFF', '#333333'], ['OBorPN', 'OB/PN', '#333333', '#FFFFFF']].map(([key, l, c, fgc]) => ({ l, t: pct(D.fwSplit[key]), w: w(D.fwSplit[key]), c, fg: fgc, inner: D.fwSplit[key] > 0.1 ? l : '' })),
       girPct: pct(k.gir), missN: D.miss.n, missGrid,
       fwGirRows: [row('FWキープ ＋ パーオン', 'C_ON'), row('FWキープ ＋ 非パーオン', 'C_X'), row('FW外し ＋ パーオン', 'X_ON'), row('FW外し ＋ 非パーオン', 'X_X')],
       p3On: f2(fg['3_ON'].avg), p3Off: f2(fg['3_X'].avg),

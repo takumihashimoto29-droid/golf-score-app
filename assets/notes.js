@@ -37,6 +37,7 @@
     '.gsa-nt-h{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:3px solid #333333}',
     '.gsa-nt-h b{font-size:15px;font-family:var(--head,sans-serif)}.gsa-nt-h small{display:block;font-size:12px;font-weight:400;color:#333333}',
     '.gsa-nt-x{flex-shrink:0;white-space:nowrap;padding:0 10px;min-width:44px;min-height:40px;border:0;border-radius:0;background:#333333;color:#ffe600;font:700 13px var(--body,sans-serif);cursor:pointer}',
+    '.gsa-nt-sw{flex-shrink:0;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px;border-bottom:3px solid #333333;font-size:13px;font-weight:700;cursor:pointer}.gsa-nt-sw input{width:20px;height:20px;accent-color:#333333}',
     '.gsa-nt-l{flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:12px}',
     '.gsa-nt-n{margin:0;padding:12px 14px;border-radius:0;font-size:13px;line-height:1.7;white-space:pre-wrap;color:#333333}'
   ].join('');
@@ -46,12 +47,17 @@
   tab.type = 'button'; tab.className = 'gsa-nt-tab'; tab.textContent = '付箋 ' + list.length; tab.setAttribute('aria-label', 'モックの付箋を開く（' + list.length + '枚）');
   const panel = document.createElement('aside');
   panel.className = 'gsa-nt'; panel.setAttribute('aria-label', 'モックの付箋');
-  panel.innerHTML = '<div class="gsa-nt-h"><div><b>付箋（' + (coach ? 'コーチ側' : 'ユーザー側') + '）</b><small>決まったこと・まだ決まっていないこと・将来の案。アプリには出さない</small></div><button type="button" class="gsa-nt-x">閉じる</button></div><div class="gsa-nt-l"></div>';
+  panel.innerHTML = '<div class="gsa-nt-h"><div><b>付箋（' + (coach ? 'コーチ側' : 'ユーザー側') + '）</b><small>決まったこと・まだ決まっていないこと・将来の案。アプリには出さない</small></div><button type="button" class="gsa-nt-x">閉じる</button></div><label class="gsa-nt-sw"><input type="checkbox"> 画面の注記（案・未決定・モック注記）を出す</label><div class="gsa-nt-l"></div>';
   const L = panel.querySelector('.gsa-nt-l');
   list.forEach(([c, t]) => { const p = document.createElement('p'); p.className = 'gsa-nt-n'; p.style.background = C[c] || C.gray; p.textContent = t; L.appendChild(p); });
   const set = (v) => { open = v; panel.hidden = !v; tab.hidden = v; try { localStorage.setItem(LS, v ? '1' : '0'); } catch (e) { /* */ } };
+  // 画面の注記（data-note）の出し入れ。ふだんは隠す
+  const SW = 'gsa.notes.inline';
+  const sw = panel.querySelector('.gsa-nt-sw input');
+  const showInline = (v) => { document.body.classList.toggle('gsa-show-notes', v); sw.checked = v; try { localStorage.setItem(SW, v ? '1' : '0'); } catch (e) { /* */ } };
+  sw.addEventListener('change', () => showInline(sw.checked));
   tab.addEventListener('click', () => set(true));
   panel.querySelector('.gsa-nt-x').addEventListener('click', () => set(false));
-  const add = () => { document.body.appendChild(tab); document.body.appendChild(panel); panel.hidden = !open; tab.hidden = open; };
+  const add = () => { document.body.appendChild(tab); document.body.appendChild(panel); panel.hidden = !open; tab.hidden = open; let v = false; try { v = localStorage.getItem(SW) === '1'; } catch (e) { /* */ } showInline(v); };
   if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
 })();

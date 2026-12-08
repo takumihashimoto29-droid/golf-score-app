@@ -29,3 +29,19 @@ button, input, select, textarea { font-family: inherit; }
 a { color: var(--ink); }
 *:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 button:disabled { opacity: .45; }
+
+/* 切替（モック表示・入力の選択肢）：灰色の箱をやめ、選んでいるものに下線（手本のナビの文法） */
+.seg { background: transparent !important; padding-top: 0 !important; padding-bottom: 0 !important; gap: 0 !important; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
+.seg::-webkit-scrollbar { display: none; }
+.seg > button, .seg > a { flex: 0 0 auto !important; background: transparent !important; color: #333333 !important; border: 0 !important; border-bottom: 4px solid transparent !important; border-radius: 0 !important; min-height: 40px !important; padding: 0 10px !important; white-space: nowrap !important; font-weight: 700 !important; }
+.seg > button[style*="background: #FFFFFF"], .seg > button[style*="background: #333333"], .seg > button[aria-pressed="true"], .seg > button[aria-checked="true"], .seg > button[aria-selected="true"] { border-bottom-color: #333333 !important; }
+.seg > button[aria-pressed="false"], .seg > button[aria-checked="false"], .seg > button[aria-selected="false"] { border-bottom-color: transparent !important; }
+
+/* モックの注記（案・未決定・モック注記）：ふだんは隠し、付箋の画面から出し入れする */
+body:not(.gsa-show-notes) [data-note] { display: none !important; }
+
+/* 押せないボタン：色を増やさず、線だけの形にする */
+button:disabled { opacity: 1 !important; background: transparent !important; color: rgba(51,51,51,.55) !important; border: 2px solid rgba(51,51,51,.4) !important; }
+
+/* 縦に並べてスクロールする入れ物の中身は縮めない（高さ 0 に潰れるのを防ぐ） */
+[style*="overflow-y: auto"][style*="flex-direction: column"] > * { flex-shrink: 0; }
