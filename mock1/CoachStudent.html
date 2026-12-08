@@ -38,11 +38,11 @@ a{color:#333333}
 </div>
 <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
 <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
-<div class="seg" role="group" aria-label="表示方法" style="display: flex; gap: 4px; background: #DDDDDD; padding: 4px; border-radius: 0">
-<sc-for list="{{vmodeOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" style="min-height: 40px; padding: 0 14px; border-radius: 0; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: var(--body); font-size: 13px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
+<div class="seg2" role="group" aria-label="表示方法" style="display: inline-flex">
+<sc-for list="{{vmodeOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pr}}" style="min-height: 40px; padding: 0 14px; border-radius: 0; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: var(--body); font-size: 13px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
 </div>
-<div class="seg" role="group" aria-label="計算方法" style="display: flex; gap: 4px; background: #DDDDDD; padding: 4px; border-radius: 0">
-<sc-for list="{{fixOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" style="min-height: 40px; padding: 0 14px; border-radius: 0; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: var(--body); font-size: 13px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
+<div class="seg2" role="group" aria-label="計算方法" style="display: inline-flex">
+<sc-for list="{{fixOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pr}}" style="min-height: 40px; padding: 0 14px; border-radius: 0; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: var(--body); font-size: 13px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
 </div>
 </div>
 <span style="font-size: 12px; color: #333333; max-width: 380px; text-align: right">{{fixHint}}</span>
@@ -54,7 +54,7 @@ a{color:#333333}
 </sc-for>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
-<div style="flex: 0 0 auto; width: 128px; height: 128px; border-radius: 50%; background: #007FFF; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+<div style="flex: 0 0 auto; width: 144px; height: 144px; border-radius: 50%; background: #007FFF; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
 <span style="font-family: 'Changa One', var(--num); font-size: 40px; line-height: 1">{{kpiHero.value}}</span>
 <span style="font-size: 12px; font-weight: 700">{{kpiHero.label}}</span>
 </div>
@@ -447,8 +447,8 @@ class Component extends DCLogic {
     showHolesHint: tab === 'holes' && sel === 'all',
     rounds: [{ k: 'all', label: '全ラウンド' }].concat(R.map((r, i) => ({ k: i, label: md(r.d) + ' ' + r.c }))).map((x) => { const s = x.k === sel; return { label: x.label, pr: s ? 'true' : 'false', bg: s ? '#333333' : '#FFFFFF', fg: s ? '#FFFFFF' : '#333333', bd: s ? '#333333' : '#333333', pick: () => setSel(x.k) }; }),
     tabs: [['sum','サマリー'],['dist','距離'],['club','使用クラブ'],['lie','ライ状況'],['appr','アプローチ'],['putt','パッティング'],['line','パッティングライン'],['fw','Fwキープとスコア'],['holes','ホール別データ']].map(([k, l]) => { const s = k === tab; return { label: l, sel: s ? 'true' : 'false', bg: s ? '#333333' : 'transparent', fg: s ? '#FFFFFF' : '#333333', pick: () => setTab(k) }; }),
-    vmodeOpts: [['chart', 'グラフ'], ['table', '表']].map(([k, l]) => ({ label: l, bg: k === vmode ? '#FFFFFF' : 'transparent', fg: k === vmode ? '#333333' : '#333333', pick: () => setVmode(k) })),
-    fixOpts: [[true, '修正後の計算'], [false, 'シートの式どおり']].map(([v, l]) => ({ label: l, bg: v === fix ? '#FFFFFF' : 'transparent', fg: v === fix ? '#333333' : '#333333', pick: () => setFix(v) })),
+    vmodeOpts: [['chart', 'グラフ'], ['table', '表']].map(([k, l]) => ({ label: l, bg: k === vmode ? '#333333' : 'transparent', fg: k === vmode ? '#FFE600' : '#333333', pr: k === vmode ? 'true' : 'false', pick: () => setVmode(k) })),
+    fixOpts: [[true, '修正後の計算'], [false, 'シートの式どおり']].map(([v, l]) => ({ label: l, bg: v === fix ? '#333333' : 'transparent', fg: v === fix ? '#FFE600' : '#333333', pr: v === fix ? 'true' : 'false', pick: () => setFix(v) })),
     fixHint: fix ? 'スプレッドシートの式で見つかった不具合を直した値です。差分がある表には注記があります。' : 'スプレッドシートの分析シートと同じ式で計算した値です。',
     scope: sel === 'all' ? '全' + nR + 'ラウンド · ' + H.length + 'ホール · ' + md(R[0].d) + '〜' + md(R[R.length - 1].d) : R[sel].c + ' · ' + R[sel].d.replace(/-/g, '/')
   };

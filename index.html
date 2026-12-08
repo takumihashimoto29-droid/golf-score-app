@@ -15,9 +15,9 @@
   main { max-width: 960px; margin: 0 auto; padding: 28px 16px 56px; display: flex; flex-direction: column; gap: 28px; }
   .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; }
   .brand { font-family: 'Changa One', var(--num); font-size: 22px; line-height: 1; }
-  h1 { margin: 10px 0 10px; font-size: 34px; line-height: 1.15; }
+  h1 { margin: 10px 0 10px; font-size: 34px; line-height: 1.15; word-break: keep-all; overflow-wrap: anywhere; }
   p { margin: 0; line-height: 1.75; font-size: 15px; }
-  .ball { width: 112px; height: 112px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Changa One', var(--num); font-size: 30px; line-height: .9; }
+  .flag { flex-shrink: 0; width: 96px; height: 120px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 16px; }
   .card { background: #fff; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .card h2 { margin: 0; font-size: 26px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
@@ -40,10 +40,10 @@
   <div class="top">
     <div>
       <div class="brand">SHOT DATA</div>
-      <h1>ゴルフスコア解析アプリ モック</h1>
+      <h1>ゴルフスコア解析<wbr>アプリ モック</h1>
       <p>あなたのポケットに、いつでもゴルフのレッスンプロ。その試作です。スマホで開いて、そのまま操作できます。</p>
     </div>
-    <div class="ball" aria-hidden="true">2<br>MOCKS</div>
+    <svg class="flag" viewBox="0 0 96 120" aria-hidden="true"><rect x="22" y="6" width="6" height="104" fill="#333333"></rect><polygon points="28,6 88,24 28,42" fill="#007FFF"></polygon><rect x="4" y="110" width="88" height="8" fill="#333333"></rect><circle cx="62" cy="100" r="9" fill="#FFFFFF" stroke="#333333" stroke-width="2"></circle></svg>
   </div>
 
   <div class="grid">

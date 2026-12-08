@@ -24,7 +24,7 @@ a{color:#333333}
 <span data-note style="flex-shrink: 0; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 0; border: 1px solid #333333; background: #FFE600; color: #333333; font-size: 11px; font-weight: 700">案：写真で記録する流れ</span>
 </div>
 <div style="display: flex; gap: 6px" aria-label="進み具合">
-<sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="height: 4px; border-radius: 0; background: {{s.bar}}"></span><span style="font-size: 11px; font-weight: 700; color: {{s.fg}}">{{s.label}}</span></span></sc-for>
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><span aria-current="{{s.cur}}" style="flex: 1; display: flex; align-items: center; gap: 6px"><span style="flex-shrink: 0; width: {{s.size}}; height: {{s.size}}; box-sizing: border-box; border-radius: 50%; background: {{s.bg}}; color: {{s.fg}}; border: 2px solid {{s.bd}}; display: inline-flex; align-items: center; justify-content: center; font-family: 'Changa One', var(--num); font-size: 18px; line-height: 1">{{s.n}}</span><span style="font-size: 13px; font-weight: 700; color: #333333">{{s.label}}</span></span></sc-for>
 </div>
 </div>
 
@@ -219,7 +219,7 @@ class Component extends DCLogic {
     const si = ST.findIndex((s) => s[0] === step);
     return {
       isShoot: step === 'shoot', isCheck: step === 'check', isSaved: step === 'saved',
-      steps: ST.map(([k, l], n) => ({ label: l, bar: n <= si ? '#333333' : '#333333', fg: n <= si ? '#333333' : '#333333' })),
+      steps: ST.map(([k, l], n) => ({ label: l, n: n + 1, cur: n === si ? 'step' : 'false', size: n === si ? '44px' : '32px', bg: n === si ? '#007FFF' : n < si ? '#333333' : '#FFFFFF', fg: n === si ? '#FFFFFF' : n < si ? '#FFE600' : '#333333', bd: n === si ? '#007FFF' : '#333333' })),
       gridCells: Array.from({ length: 50 }, (_, n) => n),
       undecided: ['写真での記録を、ラウンド中の入力の代わりにするか、ラウンド後のまとめ入力として足すか', '読み取る範囲：スコアとパットだけか、ホールの距離・手書きのメモや記号までか', '同伴者の行と、そのデータをどう扱うか', '写真だけのラウンドは分析できる範囲が狭いことを、ユーザー・コーチにどう見せるか'],
       hasImg: !!st.img, noImg: !st.img, img: st.img || '', busy: !!st.busy, busyText: st.busyText || '', hasErr: !!st.err, err: st.err || '',

@@ -70,3 +70,10 @@ select { -webkit-appearance: none; appearance: none; padding-right: 32px !import
 /* 戻るリンクは全画面で同じ形（矢印＋15px の太字・押せる高さ 44px） */
 .gsa-back { font-size: 15px !important; font-weight: 700 !important; gap: 4px !important; min-height: 44px !important; align-self: flex-start; text-decoration: none !important; color: #333333 !important; }
 .gsa-back svg { width: 18px; height: 18px; stroke-width: 2.6; }
+
+/* 2 択の切替（設定の切り替え）：太い線の四角の中で、選んだほうを濃い色で塗る。画面の切り替えは .seg の下線タブ */
+.seg2 { display: inline-flex !important; border: 2px solid #333333; background: transparent; }
+.seg2 > button { min-height: 40px !important; padding: 0 14px !important; border: 0 !important; border-radius: 0 !important; font-size: 13px !important; font-weight: 700 !important; white-space: nowrap; }
+.seg2 > button + button { border-left: 2px solid #333333 !important; }
+/* 下線タブの字の大きさをそろえる */
+.seg > button, .seg > a { font-size: 13px !important; }
