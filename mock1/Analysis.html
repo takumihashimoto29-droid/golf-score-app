@@ -54,7 +54,7 @@ a{color:#333333}
 <sc-for list="{{p.segs}}" as="g" hint-placeholder-count="4"><div style="width: {{g.w}}; background: {{g.c}}; border-right: 2px solid #333333; box-sizing: border-box"></div></sc-for>
 </div>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; font-size: 12px; color: #333333">
-<sc-for list="{{p.segs}}" as="g" hint-placeholder-count="4"><b style="font-family: 'Changa One', var(--num); font-size: 20px; font-weight: 400; line-height: 1.1">{{g.t}}</b></sc-for>
+<sc-for list="{{p.segs}}" as="g" hint-placeholder-count="4"><span style="display: flex; align-items: center; gap: 4px"><i aria-hidden="true" style="flex-shrink: 0; width: 10px; height: 10px; background: {{g.c}}; border: 1px solid #333333"></i><b style="font-family: 'Changa One', var(--num); font-size: 20px; font-weight: 400; line-height: 1.1">{{g.t}}</b></span></sc-for>
 </div>
 </div>
 </sc-for>

@@ -88,3 +88,6 @@ select { border: 0 !important; border-bottom: 2px solid #333333 !important; back
 nav[aria-label="メインメニュー"] span[style*="position: absolute"] { background: #333333 !important; color: #FFE600 !important; }
 nav[aria-label="メインメニュー"] a[aria-current="page"] span[style*="position: absolute"] { background: #FFE600 !important; color: #333333 !important; }
 .seg2 > button { padding: 0 10px !important; }
+
+/* スコアカードの結果記号（◯△▲ー）を太く大きく */
+#dc-root span[style*="font-size: 22px; font-weight: 900"] { font-family: var(--body) !important; font-size: 24px !important; -webkit-text-stroke: 1.2px #333333; }

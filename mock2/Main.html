@@ -20,13 +20,13 @@ a{color:#333333}
 <div style="width: 100%; max-width: 480px; margin: 0 auto; height: 100vh; height: 100dvh; box-sizing: border-box; background: #FFE600; color: #333333; font-family: var(--body); display: flex; flex-direction: column; overflow: hidden">
 <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding: 0 20px 16px; gap: 14px">
 
-<div style="padding-top: 16px; display: flex; flex-direction: column-reverse; gap: 12px">
+<div style="padding-top: 16px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; flex-direction: column; gap: 4px">
 <div style="font-family: 'Changa One', var(--num); font-size: 22px; line-height: 1; color: #333333">SHOT DATA</div>
 <h1 style="margin: 0; font-size: 28px; font-weight: 700">{{heading}}</h1>
 </div>
-<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
-<span style="font-size: 10px; color: #333333">モック表示</span>
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="font-size: 12px; color: #333333">モック表示</span>
 <div class="seg2" role="group" aria-label="ホームの状態の表示切替" style="display: inline-flex">
 <sc-for list="{{stateOpts}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pr}}" style="min-height: 28px; padding: 0 8px; border-radius: 0; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: var(--body); font-size: 11px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
 </div>
