@@ -127,7 +127,8 @@
       const grid = {}; B.girGrid.grid.forEach((row, i) => { const v = ['over', 'just', 'short'][i]; row.c.forEach((x, j) => { grid[v + '_' + ['left', 'center', 'right'][j]] = x == null ? 0 : r3(x); }); });
       D.miss = { n: B.girGrid.n, grid };
       // 分析 AT1（Fwキープとスコア）
-      const fa = (p, fw, on) => { const A = H.filter((h) => h.par === p && (fw == null || ((h.fw === 'C') === fw)) && h.on === on); return { avg: r3(avg(A, (h) => h.score)), n: A.length }; };
+      // Fw 未入力のホールは「FW外し」に数えない（Fwキープ＝C、FW外し＝L・R・OBorPN）
+      const fa = (p, fw, on) => { const A = H.filter((h) => h.par === p && (fw == null || (fw ? h.fw === 'C' : !!h.fw && h.fw !== 'C')) && h.on === on); return { avg: r3(avg(A, (h) => h.score)), n: A.length }; };
       D.fwGir = {};
       [4, 5].forEach((p) => { D.fwGir[p + '_C_ON'] = fa(p, true, true); D.fwGir[p + '_C_X'] = fa(p, true, false); D.fwGir[p + '_X_ON'] = fa(p, false, true); D.fwGir[p + '_X_X'] = fa(p, false, false); });
       D.fwGir['3_ON'] = fa(3, null, true); D.fwGir['3_X'] = fa(3, null, false);
@@ -227,11 +228,14 @@
           more: f.avgAll == null ? '比べるラウンドがまだありません。' : 'これまでは18ホールで平均' + f.avgAll + 'パットでした。',
           theme: f.three ? 'ロングパットの距離感（3パットを減らす）' : 'ショートパットを決めきる', goal: f.three ? '3パット' + Math.max(0, f.three - 1) + '回以内' : '1パット' + (f.one + 1) + 'ホール以上' };
       }
-      const better = f.rateAll == null || f.rate >= f.rateAll;
-      return { topic: '寄せワン', say: 'パーオンを外した' + f.n + 'ホールで、寄せワンが' + f.ok + '回ありました。', metric: '寄せワン率（これまで＝このラウンドより前）',
+      // 寄せワン0回のときや、比べるラウンドが無いときは「いまの良さを続ける」と言わない（数字と文言を合わせる）
+      const zero = f.ok === 0, hasAll = f.rateAll != null;
+      const better = !zero && hasAll && f.rate > f.rateAll, same = !zero && hasAll && f.rate === f.rateAll;
+      return { topic: '寄せワン', say: 'パーオンを外した' + f.n + 'ホールで、' + (zero ? '寄せワンはありませんでした。' : '寄せワンが' + f.ok + '回ありました。'), metric: '寄せワン率（これまで＝このラウンドより前）',
         bars: [bar('今日', f.rate, better ? GOOD : BAD), bar(B7, f.rateAll, BASE)],
-        more: f.rateAll == null ? '比べるラウンドがまだありません。' : better ? 'これまでより多く拾えていました。このまま続けたいところです。' : 'これまでより少なめでした。寄せとパットのどちらで落としたかを見直してみましょう。',
-        theme: better ? 'グリーン周りの寄せ（いまの良さを続ける）' : 'グリーン周りの寄せ', goal: '寄せワン率' + Math.max(10, Math.floor(Math.max(f.rate, f.rateAll || 0) * 10) * 10) + '%以上' };
+        more: !hasAll ? (zero ? '比べる記録はまだありません。外したホールで、寄せとパットのどちらで落としたかを見直してみましょう。' : '比べるラウンドがまだありません。')
+          : better ? 'これまでより多く拾えていました。このまま続けたいところです。' : same ? 'これまでと同じくらいでした。' : 'これまでより少なめでした。寄せとパットのどちらで落としたかを見直してみましょう。',
+        theme: better ? 'グリーン周りの寄せ（いまの良さを続ける）' : zero ? 'グリーン周りの寄せ（寄せワンを1回取る）' : 'グリーン周りの寄せ', goal: '寄せワン率' + Math.max(10, Math.floor(Math.max(f.rate, f.rateAll || 0) * 10) * 10) + '%以上' };
     },
     // 対象ラウンドの発見（最初の1つ）をまとめて返す
     focus(RAW) {

@@ -80,7 +80,7 @@ a{color:#333333}
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 12px; color: #333333">PAR はタップで 3→4→5。色つき・空欄（-）のマスは要確認</span><sc-if value="{{hasImg}}"><button type="button" onClick="{{toggleImg}}" style="flex-shrink: 0; min-height: 36px; padding: 0 12px; border-radius: 0; border: 1px solid #333333; background: #FFFFFF; color: #333333; font-family: var(--body); font-size: 12px; font-weight: 700; cursor: pointer">{{imgBtn}}</button></sc-if></div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-size: 13px; color: #333333">{{courseLabel}} · 違うところは −／＋ で直せます</span></div>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
-<sc-for list="{{totals}}" as="t" hint-placeholder-count="4"><div style="background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 0; padding: 6px 8px; display: flex; flex-direction: column"><span style="font-size: 11px; color: #333333">{{t.l}}</span><span style="font-family: 'Changa One', var(--num); font-size: 24px; font-weight: 600; line-height: 1.1">{{t.v}}</span></div></sc-for>
+<sc-for list="{{totals}}" as="t" hint-placeholder-count="4"><div style="background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 0; padding: 6px 8px; display: flex; flex-direction: column"><span style="font-size: 11px; color: #333333">{{t.l}}</span><span style="font-family: 'Changa One', var(--num); font-size: {{t.fs}}; font-weight: 600; line-height: 1.1; white-space: pre-line">{{t.v}}</span></div></sc-for>
 </div>
 </div>
 <div style="flex: 1; min-height: 0; overflow-y: auto; margin: 0 20px; background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 0">
@@ -239,7 +239,7 @@ class Component extends DCLogic {
         const id = App.saveRound({ c: (cVal || '').trim() || 'コース名なし', d: dVal || App.today(), src: 'photo', h: holes.map((x) => ({ no: x.no, yd: null, par: x.par, score: x.sc, putts: x.pt })) }); this.setState({ step: 'saved', savedId: id, saveMsg: null, armed: false }); },
       roundHref: 'Round.html?r=' + encodeURIComponent(st.savedId || ''), editHref: 'HoleInput.html?edit=' + encodeURIComponent(st.savedId || ''),
       courseLabel: ((cVal || '').trim() || 'コース名なし') + ' ' + App.ymdS(dVal),
-      totals: [{ l: 'スコア', v: q(holes, (x) => x.sc) }, { l: '対PAR', v: nBlank ? '-' : tp === 0 ? 'E' : (tp > 0 ? '+' + tp : String(tp)) }, { l: 'パット', v: q(holes, (x) => x.pt) }, { l: 'OUT / IN', v: q(out, (x) => x.sc) + '/' + q(inn, (x) => x.sc) }],
+      totals: [{ l: 'スコア', v: q(holes, (x) => x.sc) }, { l: '対PAR', v: nBlank ? '-' : tp === 0 ? 'E' : (tp > 0 ? '+' + tp : String(tp)) }, { l: 'パット', v: q(holes, (x) => x.pt) }, { l: 'OUT / IN', v: q(out, (x) => x.sc) + ' /\n' + q(inn, (x) => x.sc), fs: '18px' }].map((t) => ({ fs: '24px', ...t })),
       rows, sumSc: sc, sumPt: pt,
       photoStats: [{ l: 'スコア', v: sc }, { l: 'パット', v: pt }, { l: 'パーオン', v: holes.filter(on).length + '/18' }, { l: '1パット', v: holes.filter((x) => x.pt === 1).length }, { l: '3パット', v: holes.filter((x) => x.pt >= 3).length }, { l: '寄せワン', v: ud + '/' + off.length }],
       photoYes: ['パッティングデータ（パット数・1パット率・3パット率・パーオン時と非パーオン時のパット・寄せワン率）', '平均ストローク・18ホール換算', '各スコア獲得率（PAR3・4・5別）', 'パーオン率', 'Fwキープとスコアのうち PAR3 の2行（パーオン時・非パーオン時の平均スコア）'],

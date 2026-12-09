@@ -217,6 +217,7 @@ class Component extends DCLogic {
     const disc = f.key === 'none' ? { topic: '-', say: '発見を出せるデータがまだありません。', metric: '', bars: [], more: '', theme: '-', goal: '-', ref: '' }
       : { ...App.disc(f, FR.nPrev), ref: '今日の値＝' + f.ref + '。これまでの値＝' + f.refAll + '（これまで＝このラウンドより前の' + FR.nPrev + 'ラウンド）' };
     // 最初の1ラウンド（比べる「これまで」が無い）：空の「これまで」の棒は出さない
+    if (f.key !== 'none') disc.bars = disc.bars.filter((b) => b.t !== '-'); // 「これまで」の値が出ないときは空の棒を出さない
     if (f.key !== 'none' && !FR.nPrev) { disc.bars = disc.bars.filter((b) => b.t !== '-'); disc.metric = disc.metric.replace(/（これまで＝[^）]*）/, ''); disc.ref = '今日の値＝' + f.ref + '。比べる前のラウンドはまだありません'; }
     const SG = App.get('goal', null); const savedGoalHere = !!(SG && SG.rid === RD.id && SG.theme === disc.theme && st.goals === undefined);
     const others = RAW.map((r, k) => ({ k, r })).reverse();

@@ -405,7 +405,8 @@ class Component extends DCLogic {
       // まだ値が出ないクセ（該当ホールが0）は出さない
       habits: X.habits.filter((h) => h.v != null && !(h.key === 'miss' && !h.n)).map((h) => HB[h.key](h)),
       habitRefs: X.habits.map((h, n) => (n + 1) + '）' + h.ref).join('　'),
-      lockSay: 'あと' + remain + 'ラウンドで見られます',
+      // 9通りの解放は上の一覧（MS の最後＝10ラウンド・1打ごとの記録）とそろえる
+      lockSay: 'あと' + Math.max(0, MS[MS.length - 1][0] - nD) + 'ラウンド（1打ごとの記録）で見られます',
       lockSub: 'いま一番少ない「' + X.lineMin.name + '」は' + X.lineMin.n + 'ホール分',
       tabs: T.map(([id, label]) => { const sel = id === tab; return { label, sel: sel ? 'true' : 'false', bg: sel ? '#333333' : '#FFFFFF', fg: sel ? '#FFFFFF' : '#333333', bd: sel ? '#333333' : '#333333', pick: () => this.setState({ tab: id }) }; }),
       isHabit: tab === 'habit', isRec: tab === 'rec',
