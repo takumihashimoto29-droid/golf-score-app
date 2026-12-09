@@ -20,11 +20,17 @@
   const App = {
     NS,
     // ---- 保存と読み出し ----
+    // モック1：最初に架空の8ラウンドを端末内に入れる。モック2：ユーザー側は本番と同じく空から始める（見本は押したときだけ）
+    EMPTY_START: NS === 'mock2',
     rounds() {
       let R = ls.get('rounds', null);
-      if (!Array.isArray(R)) { R = clone(window.SEED_ROUNDS || []).map((r, i) => ({ id: 'seed' + i, src: 'hole', ...r })); ls.set('rounds', R); }
+      if (!Array.isArray(R)) { R = App.EMPTY_START ? [] : App.seedRounds(); if (!App.EMPTY_START) ls.set('rounds', R); }
       return R.slice().sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
     },
+    // 架空の8ラウンド（seed.js）。保存はしない
+    seedRounds() { return clone(window.SEED_ROUNDS || []).map((r, i) => ({ id: 'seed' + i, src: 'hole', ...r })).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0)); },
+    // コーチ側の画面（モック2）が使う架空の生徒のラウンド。端末内の保存（ユーザー側）とは別で、読むだけ・書かない
+    coachRounds() { return App.seedRounds(); },
     saveRound(r) {
       const R = App.rounds();
       if (!r.id) r.id = 'r' + Date.now();

@@ -130,8 +130,8 @@ a{color:#333333}
 <script>
 class Component extends DCLogic {
   renderVals() {
-    // 端末内に保存したラウンド（App.rounds）。コーチ側も同じ端末のデータを表示する（生徒との連携の方法は未決定）
-    const RAW = App.rounds();
+    // 架空の生徒のラウンド（App.coachRounds＝seed.js）。ユーザー側の端末内保存とは混ぜない（生徒との連携の方法は未決定）
+    const RAW = App.coachRounds();
     const st = this.state || {};
     const sel = st.sel ?? 'all';
     const tab = st.tab || 'sum';

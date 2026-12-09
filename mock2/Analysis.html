@@ -44,6 +44,13 @@ a{color:#333333}
 </div>
 </div>
 </section>
+<sc-if value="{{noData}}">
+<section aria-label="記録の始め方" style="margin: 0 20px; display: flex; flex-direction: column; gap: 10px">
+<a href="HoleInput.html" style="display: flex; align-items: center; justify-content: center; min-height: 64px; border-radius: 0; background: #333333; color: #FFFFFF; font-size: 18px; font-weight: 700; text-decoration: none">最初のラウンドを始める</a>
+<a href="ScoreCard.html" style="display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 0; border: 1px solid #333333; background: #FFFFFF; color: #333333; font-size: 16px; font-weight: 700; text-decoration: none">スコアカードを撮る</a>
+</section>
+</sc-if>
+<sc-if value="{{hasData}}">
 <div class="seg" role="tablist" aria-label="分析カテゴリ" style="flex-shrink: 0; padding: 0 20px 4px; display: flex; gap: 6px; overflow-x: auto">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
 <button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="flex-shrink: 0; min-height: 44px; padding: 0 16px; border-radius: 0; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font-family: var(--body); font-size: 14px; font-weight: 700; cursor: pointer">{{t.label}}</button>
@@ -306,12 +313,13 @@ a{color:#333333}
 </section>
 </div>
 </sc-if>
+</sc-if>
 </div>
 <nav aria-label="メインメニュー" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFE600; border-top: 3px solid #333333; padding-bottom: 8px">
 <a href="Main.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>ホーム</a>
 <a href="HoleInput.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3l11 4-11 4"></path></svg></span>記録</a>
 <a href="Analysis.html" aria-current="page" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 700; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span>分析</a>
-<a href="Chat.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg><span style="position: absolute; top: -4px; right: -8px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 0; background: #333333; color: #FFFFFF; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">3</span></span>チャット</a>
+<a href="Chat.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg><span style="position: absolute; top: -4px; right: -8px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 0; background: #333333; color: #FFFFFF; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">2</span></span>チャット</a>
 </nav>
 </div>
 </template>
@@ -324,9 +332,11 @@ class Component extends DCLogic {
   renderVals() {
     // 端末内に保存したラウンド（App.rounds）を engine（分析シートの式・修正後 fix=true）で集計。各値の元ブロック（分析シートの位置）は assets/app.js の analysisD
     const RAW = App.rounds();
-    const D = App.analysisD(RAW);
-    const RS = App.roundList(RAW);
-    const X = App.habitsX(RAW);
+    // まだ0ラウンド：分析は出さず、「あと何ラウンドで何が見られるか」と記録の始め方だけを出す
+    const none = !RAW.length;
+    const D = none ? null : App.analysisD(RAW);
+    const RS = none ? [] : App.roundList(RAW);
+    const X = none ? { nRounds: 0, nHoles: 0, first: null, last: null, habits: [], lineMin: { name: '', n: 0 } } : App.habitsX(RAW);
     const st = this.state || {};
     const tab = st.tab || 'habit';
     const ap = st.ap || 's3';
@@ -337,6 +347,24 @@ class Component extends DCLogic {
     const w = (x) => ((x || 0) * 100).toFixed(1) + '%';
     const T = [['habit','クセ'],['rec','推移'],['score','スコア'],['tee','ティー・パーオン'],['shot','ショット'],['appr','アプローチ'],['putt','パット']];
     const C = { b: '#006CFF', p: '#333333', bo: '#FFFFFF', d: 'repeating-linear-gradient(90deg, #333333 0 2px, #FFFFFF 2px 5px)', t: 'repeating-linear-gradient(45deg, #333333 0 4px, #FFFFFF 4px 6px)' };
+    // 案：何ラウンドたまったら どの分析を出すか（しきい値は仮。分析の中身はコーチ側と同じブロック）
+    const MS = [[1, 'スコアとパット'], [3, 'ティーショットとパーオンの傾向'], [5, '番手別のショット'], [8, 'アプローチの距離別'], [10, 'パットの傾斜と曲がりの組み合わせ（9通り）']];
+    const nR = X.nRounds;
+    // 「スコアとパット」は全ラウンド、それ以外は1打ごとの詳細（ティーショットの結果・1stパットの距離など）があるラウンドだけを数える
+    const nD = RAW.filter((r) => r.src !== 'photo' && r.h.some((h) => h.teeResult || (h.pt1 && h.pt1.dist != null))).length;
+    const cntOf = (m) => (m[0] === 1 ? nR : nD);
+    const nextM = MS.find((m) => m[0] > cntOf(m)) || MS[MS.length - 1];
+    const nowM = MS.filter((m) => m[0] === cntOf(m))[0];
+    const remain = Math.max(0, nextM[0] - cntOf(nextM));
+    const PROG = {
+      progSay: none ? 'まだ記録したラウンドがありません。1ラウンド記録すると「' + MS[0][1] + '」が見られます。そのあと1打ごとの記録がたまるほど、見られる分析が増えます。'
+        : (nowM ? cntOf(nowM) + 'ラウンドたまって、「' + nowM[1] + '」が見られるようになりました。' : '') + (remain ? 'あと' + remain + 'ラウンド' + (nextM[0] === 1 ? '' : '（1打ごとの記録）') + 'で「' + nextM[1] + '」が見られます。' : ''),
+      progLabel: '次の分析まで', progCount: cntOf(nextM) + ' / ' + nextM[0] + 'ラウンド', progMax: nextM[0], progNow: cntOf(nextM), progW: Math.min(100, cntOf(nextM) / nextM[0] * 100).toFixed(1) + '%',
+      milestones: MS.map(([n, label]) => { const c = n === 1 ? nR : nD; const done = n <= c; const isNew = n === c;
+        return { label, mark: done ? '✓' : '', dotBg: done ? '#333333' : '#FFFFFF', dotBd: done ? '#333333' : '#333333', fg: done ? '#333333' : '#333333',
+          state: isNew ? 'NEW' : done ? n + 'ラウンド〜' : 'あと' + (n - c) + 'ラウンド', stFg: isNew ? '#333333' : done ? '#333333' : '#333333' }; })
+    };
+    if (none) return { ...PROG, noData: true, hasData: false, scopeLabel: 'まだ記録がありません' };
     // いちばん打数を落としている PAR だけを青で塗り、見せ場にする（他は青の線だけ）
     const worstPar = [3,4,5].filter((p) => D.par[p].avg != null).sort((a, b) => (D.par[b].avg - b) - (D.par[a].avg - a))[0];
     const parCards = [3,4,5].map((p) => ({ label: 'PAR' + p, avg: fx(D.par[p].avg, 2), toPar: D.par[p].avg == null ? '-' : sg(D.par[p].avg - p), bg: p === worstPar ? '#006CFF' : 'transparent', fg: p === worstPar ? '#FFFFFF' : '#333333', bd: p === worstPar ? '#006CFF' : 'transparent' }));
@@ -363,15 +391,6 @@ class Component extends DCLogic {
     const apRows = D.approach[ap].map((r) => ({ zone: r.zone, n: r.n, avg: r.avgPt == null ? '-' : r.avgPt.toFixed(1) + 'm', in25: pct(r.in25), over5: pct(r.over5), ud: pct(r.updown) }));
     const k = D.kpi;
     const md = (d) => { const p = d.split('-'); return Number(p[1]) + '/' + Number(p[2]); };
-    // 案：何ラウンドたまったら どの分析を出すか（しきい値は仮。分析の中身はコーチ側と同じブロック）
-    const MS = [[1, 'スコアとパット'], [3, 'ティーショットとパーオンの傾向'], [5, '番手別のショット'], [8, 'アプローチの距離別'], [10, 'パットの傾斜と曲がりの組み合わせ（9通り）']];
-    const nR = X.nRounds;
-    // 「スコアとパット」は全ラウンド、それ以外は1打ごとの詳細（ティーショットの結果・1stパットの距離など）があるラウンドだけを数える
-    const nD = App.rounds().filter((r) => r.src !== 'photo' && r.h.some((h) => h.teeResult || (h.pt1 && h.pt1.dist != null))).length;
-    const cntOf = (m) => (m[0] === 1 ? nR : nD);
-    const nextM = MS.find((m) => m[0] > cntOf(m)) || MS[MS.length - 1];
-    const nowM = MS.filter((m) => m[0] === cntOf(m))[0];
-    const remain = Math.max(0, nextM[0] - cntOf(nextM));
     const HB = {
       // 見出しは数字の大小で決める（文面は案）
       miss: (h) => ({ title: h.v >= 0.5 ? 'パーオンを外すと、手前が多い' : 'パーオンを外す方向は、手前に偏っていない', value: pct(h.v), sub: '外した' + h.n + 'ホールのうち手前（左・真ん中・右の合計）' }),
@@ -381,13 +400,10 @@ class Component extends DCLogic {
     const lineRow = (r) => ({ v: r.v, n: r.n, p1: pct(r.p1), segs: [{ w: w(r.short), c: '#333333' }, { w: w(r.just), c: '#006CFF' }, { w: w(r.over), c: '#FFE600' }] });
     return {
       scopeLabel: nR + 'ラウンド · ' + X.nHoles + 'ホール' + (X.first ? ' · ' + X.first.slice(0, 4) + '/' + md(X.first) + '〜' + md(X.last) : ''),
-      progSay: (nowM ? cntOf(nowM) + 'ラウンドたまって、「' + nowM[1] + '」が見られるようになりました。' : '') + (remain ? 'あと' + remain + 'ラウンド' + (nextM[0] === 1 ? '' : '（1打ごとの記録）') + 'で「' + nextM[1] + '」が見られます。' : ''),
-      progLabel: '次の分析まで', progCount: cntOf(nextM) + ' / ' + nextM[0] + 'ラウンド', progMax: nextM[0], progNow: cntOf(nextM), progW: Math.min(100, cntOf(nextM) / nextM[0] * 100).toFixed(1) + '%',
-      milestones: MS.map(([n, label]) => { const c = n === 1 ? nR : nD; const done = n <= c; const isNew = n === c;
-        return { label, mark: done ? '✓' : '', dotBg: done ? '#333333' : '#FFFFFF', dotBd: done ? '#333333' : '#333333', fg: done ? '#333333' : '#333333',
-          state: isNew ? 'NEW' : done ? n + 'ラウンド〜' : 'あと' + (n - c) + 'ラウンド', stFg: isNew ? '#333333' : done ? '#333333' : '#333333' }; }),
+      ...PROG, noData: false, hasData: true,
       habitScope: nR + 'ラウンドの記録から。数字はコーチ側の分析と同じ計算です。',
-      habits: X.habits.map((h) => HB[h.key](h)),
+      // まだ値が出ないクセ（該当ホールが0）は出さない
+      habits: X.habits.filter((h) => h.v != null && !(h.key === 'miss' && !h.n)).map((h) => HB[h.key](h)),
       habitRefs: X.habits.map((h, n) => (n + 1) + '）' + h.ref).join('　'),
       lockSay: 'あと' + remain + 'ラウンドで見られます',
       lockSub: 'いま一番少ない「' + X.lineMin.name + '」は' + X.lineMin.n + 'ホール分',

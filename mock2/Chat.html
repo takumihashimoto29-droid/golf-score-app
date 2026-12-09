@@ -29,9 +29,11 @@ a{color:#333333}
 <div class="seg2" role="group" aria-label="利用形態の表示切替" style="display: inline-flex; align-self: flex-start">
 <sc-for list="{{modeOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pr}}" style="min-height: 32px; padding: 0 12px; border-radius: 0; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: var(--body); font-size: 12px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
 </div>
+<sc-if value="{{hasRoundFrom}}">
 <div class="seg2" role="group" aria-label="入口の表示切替" style="display: inline-flex; align-self: flex-start">
 <sc-for list="{{fromOpts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pr}}" style="min-height: 32px; padding: 0 12px; border-radius: 0; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: var(--body); font-size: 12px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
 </div>
+</sc-if>
 </div>
 </div>
 <sc-if value="{{showPersonalNote}}" hint-placeholder-val="{{false}}">
@@ -162,19 +164,18 @@ class Component extends DCLogic {
       coach: { name: '担当コーチ', av: '担', avBg: '#333333', avFg: '#FFFFFF' },
       member: { name: '[会員名]', av: '会', avBg: '#DDDDDD', avFg: '#333333' }
     };
+    // 最初の状態：まだ誰ともやりとりしていない。スクールからの案内（入会時に届く1通）だけ（今日届いた扱い）
+    const t0 = new Date(), joined = t0.getFullYear() + '-' + String(t0.getMonth() + 1).padStart(2, '0') + '-' + String(t0.getDate()).padStart(2, '0');
     const BASE = [
-      { who: 'coach', text: '今週土曜のラウンドレッスンは、集合7:30です。当日のショットはアプリで記録してきてください。', day: '2026-11-12', time: '18:02' },
-      { who: 'member', text: '了解です！よろしくお願いします。', day: '2026-11-12', time: '18:10' },
-      { who: 'me', text: '承知しました！記録してから参加します。', day: '2026-11-12', time: '18:15' },
-      { who: 'coach', text: '土曜のラウンドデータを確認しました。次のレッスンで一緒に振り返りましょう。', day: '2026-11-16', time: '20:15' },
-      { who: 'me', text: 'ありがとうございます！アプローチのところを相談したいです。', day: '2026-11-16', time: '20:31' }
+      { who: 'coach', text: 'スクールのトークへようこそ。ここではスクールからのお知らせと、ラウンドの相談ができます。ラウンドを記録したら、結果の画面の「コーチに聞く」から送ってください。', day: joined, time: '9:00' }
     ];
     // 送ったメッセージは端末内に保存（相手への送信はしない。チャットの仕組みは未決定）
     const msgs = st.msgs || App.get('chat', null) || BASE;
     // ASK＝ラウンド結果（U3）の「今日の発見」1つ目（端末内のラウンドから App.focus で計算。文面は App.disc）
     const FO = App.focus();
     const d0 = (FO && FO.d0) || { topic: '-', say: '記録したラウンドがまだありません。', theme: '-', goal: '-' };
-    const from = st.from ?? (new URLSearchParams(location.search).get('from') === 'round');
+    // ラウンドが0件のときは「ラウンド結果から」の入口が無い（添付する発見が無い）
+    const from = !!FO && (st.from ?? (new URLSearchParams(location.search).get('from') === 'round'));
     const mdA = App.md;
     const att = { title: (FO ? FO.r.c + ' ' + mdA(FO.r.d) : '') + ' · 今日の発見（' + d0.topic + '）', body: d0.say, theme: '次の練習テーマ：' + d0.theme };
     const DRAFT = (FO ? FO.r.c + 'のラウンドで、' : '') + d0.say.replace(/。$/, '') + '。「' + d0.theme + '」は、どう練習するとよいですか？';
@@ -200,7 +201,7 @@ class Component extends DCLogic {
     });
     const last = msgs[msgs.length - 1];
     const lastText = (last.who === 'me' ? 'あなた' : (P[last.who] || {}).name) + '：' + last.text;
-    const sUnread = read.school ? 0 : 2, oUnread = read.official ? 0 : 1;
+    const sUnread = read.school ? 0 : msgs.filter((m) => m.who !== 'me').length > 1 ? 2 : 1, oUnread = read.official ? 0 : 1;
     const open = (v) => () => this.setState({ view: v, read: { ...read, [v]: true } });
     const school = { av: 'ス', avBg: '#333333', avFg: '#FFE600', title: '[スクール名]', last: lastText, time: last.day === todayKey ? last.time : dayLabel(last.day).replace(/（.）/, ''), unread: sUnread, hasUnread: sUnread > 0, open: open('school') };
     const official = { av: 'S', avBg: '#333333', avFg: '#FFFFFF', title: 'SHOT DATA 公式', last: 'アプリを更新しました', time: '11/10', unread: oUnread, hasUnread: oUnread > 0, open: open('official') };
@@ -218,6 +219,7 @@ class Component extends DCLogic {
     return {
       isList: view === 'list', isSchoolRoom: view === 'school', isOfficial: view === 'official',
       modeOpts: [['school', 'スクール利用'], ['personal', '個人利用']].map(([k, l]) => ({ label: l, bg: k === mode ? '#333333' : 'transparent', fg: k === mode ? '#FFE600' : '#333333', pr: k === mode ? 'true' : 'false', pick: () => this.setState({ mode: k, view: (k === 'school' && from) ? 'school' : 'list', pending: k === 'school' && from, draft: (k === 'school' && from) ? DRAFT : '' }) })),
+      hasRoundFrom: !!FO,
       fromOpts: [[false, '通常'], [true, 'ラウンド結果から']].map(([k, l]) => ({ label: l, bg: k === from ? '#333333' : 'transparent', fg: k === from ? '#FFE600' : '#333333', pr: k === from ? 'true' : 'false', pick: () => this.setState({ from: k, view: (k && mode === 'school') ? 'school' : 'list', pending: k && mode === 'school', draft: (k && mode === 'school') ? DRAFT : '', msgs: BASE, goal: false }) })),
       showPersonalNote: from && mode === 'personal',
       att, hasPending: !!st.pending,

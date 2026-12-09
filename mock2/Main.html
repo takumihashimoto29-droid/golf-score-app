@@ -25,13 +25,31 @@ a{color:#333333}
 <div style="font-family: 'Changa One', var(--num); font-size: 22px; line-height: 1; color: #333333">SHOT DATA</div>
 <h1 style="margin: 0; font-size: 28px; font-weight: 700">{{heading}}</h1>
 </div>
+<sc-if value="{{showToggle}}">
 <div style="display: flex; align-items: center; gap: 8px">
 <span style="font-size: 12px; color: #333333">モック表示</span>
 <div class="seg2" role="group" aria-label="ホームの状態の表示切替" style="display: inline-flex">
 <sc-for list="{{stateOpts}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pr}}" style="min-height: 28px; padding: 0 8px; border-radius: 0; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: var(--body); font-size: 11px; font-weight: 700; cursor: pointer">{{o.label}}</button></sc-for>
 </div>
 </div>
+</sc-if>
 </div>
+
+<sc-if value="{{isFirst}}">
+<section aria-label="はじめての記録" style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px">
+<div style="display: flex; gap: 10px; align-items: flex-start">
+<div style="flex-shrink: 0; width: 56px"><svg width="56" height="56" viewBox="0 0 48 48" role="img" aria-label="ポケットのレッスンプロ（キャラクターの仮置き）"><circle cx="24" cy="26" r="20" fill="#333333"></circle><path d="M8 20 Q24 2 40 20 Z" fill="#FFFFFF" stroke="#333333" stroke-width="2"></path><rect x="31" y="17" width="14" height="4" fill="#FFFFFF" stroke="#333333" stroke-width="1.5"></rect><circle cx="18" cy="29" r="3" fill="#FFFFFF"></circle><circle cx="30" cy="29" r="3" fill="#FFFFFF"></circle></svg></div>
+<div style="flex: 1; min-width: 0; background: #FFFFFF; border: 1px solid #DDDDDD; border-radius: 0; border-top-left-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.6">まずは1ラウンド、記録してみましょう。</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.7; color: #333333">記録したラウンドから、その日の発見をここに出します。たまるほど、分析で見られることが増えます。</p>
+</div>
+</div>
+<a href="HoleInput.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 120px; border-radius: 0; background: #333333; color: #FFFFFF; text-decoration: none">
+<span style="font-size: 24px; font-weight: 700">最初のラウンドを始める</span>
+<span style="font-size: 14px; opacity: 0.85">コース名と日付を入れてホール1から</span>
+</a>
+</section>
+</sc-if>
 
 <sc-if value="{{isAfter}}" hint-placeholder-val="{{true}}">
 <section aria-label="今日の発見" style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px">
@@ -108,7 +126,7 @@ a{color:#333333}
 <a href="Main.html" aria-current="page" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 700; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>ホーム</a>
 <a href="HoleInput.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3l11 4-11 4"></path></svg></span>記録</a>
 <a href="Analysis.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span>分析</a>
-<a href="Chat.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg><span style="position: absolute; top: -4px; right: -8px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 0; background: #333333; color: #FFFFFF; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">3</span></span>チャット</a>
+<a href="Chat.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 500; color: #333333; text-decoration: none"><span style="position: relative; display: inline-flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg><span style="position: absolute; top: -4px; right: -8px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 0; background: #333333; color: #FFFFFF; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">2</span></span>チャット</a>
 </nav>
 </div>
 </template>
@@ -124,7 +142,9 @@ class Component extends DCLogic {
     const FO = App.focus(RAW);
     const cur = App.current();
     const st = this.state || {};
-    const hs = st.hs || (cur && cur.holes ? 'in' : 'after');
+    // 保存したラウンドが0件（初めて開いたとき）：「最初のラウンドを始める」と「スコアカードを撮る」だけを出す（モック表示の切替は出さない）
+    const none = !RAW.length;
+    const hs = none ? (cur && cur.holes ? 'in' : 'first') : (st.hs || (cur && cur.holes ? 'in' : 'after'));
     const md = App.md;
     const goal = App.get('goal', null);
     const nt = FO ? { c: FO.r.c, s: FO.L.s } : { c: '', s: '' };
@@ -136,8 +156,9 @@ class Component extends DCLogic {
     const tp = ir.s - ir.par;
     const inRound = hs === 'in';
     return {
+      isFirst: hs === 'first', showToggle: !none,
       isAfter: hs === 'after', isBetween: hs === 'between', isIn: inRound && !!CH, isInEmpty: inRound && !CH,
-      heading: hs === 'after' ? 'ラウンドおつかれさま' : hs === 'between' ? '次のラウンドまで' : 'ラウンド中',
+      heading: hs === 'first' ? 'ようこそ' : hs === 'after' ? 'ラウンドおつかれさま' : hs === 'between' ? '次のラウンドまで' : 'ラウンド中',
       stateOpts: [['after', 'ラウンド後'], ['between', 'ラウンドの間'], ['in', 'ラウンド中']].map(([k, l]) => ({ label: l, pr: k === hs ? 'true' : 'false', bg: k === hs ? '#FFFFFF' : 'transparent', fg: k === hs ? '#333333' : '#333333', pick: () => this.setState({ hs: k }) })),
       afterCourse: FO ? FO.r.c + ' ' + md(FO.r.d) : '',
       hasAfterScore: !!FO, afterScore: FO ? FO.L.s : '', afterToPar: FO ? (FO.L.s - FO.L.par === 0 ? 'E' : (FO.L.s - FO.L.par > 0 ? '+' : '') + (FO.L.s - FO.L.par)) : '',
@@ -159,7 +180,7 @@ class Component extends DCLogic {
       inNext: ir.next ? 'ホール' + ir.next.no + ' · PAR' + ir.next.par + ' · ' + ir.next.yd + 'yd' : '',
       inNextLabel: ir.done >= 18 ? '入力を見直して保存' : '次のホールを入力',
       camH: inRound ? '56px' : '76px', camBg: inRound ? '#FFFFFF' : '#333333', camFg: inRound ? '#333333' : '#FFFFFF',
-      camSub: inRound ? '写真で記録する場合（ラウンド中に使うかは未決定）' : 'スコアとパットを写真から読み取ります'
+      camSub: inRound ? '写真で記録する場合（ラウンド中に使うかは未決定）' : hs === 'first' ? '回ったあとのカードから、スコアとパットを読み取ります' : 'スコアとパットを写真から読み取ります'
     };
   }
 }

@@ -56,7 +56,7 @@ a{color:#333333}
 </div>
 </div>
 </section>
-<div style="font-size: 12px; color: #333333">数値は、この端末に保存したラウンド（{{s.nR}}ラウンド）から計算しています。表示している生徒・コース・スコアはすべて架空です（生徒との連携の方法は未決定）。</div>
+<div style="font-size: 12px; color: #333333">数値は、架空の生徒の見本データ（{{s.nR}}ラウンド）から計算しています。ユーザー側で記録したラウンドとは別です。表示している生徒・コース・スコアはすべて架空です（生徒との連携の方法は未決定）。</div>
 </main>
 </div>
 </template>
@@ -67,8 +67,8 @@ a{color:#333333}
 <script>
 class Component extends DCLogic {
   renderVals() {
-    // 端末内に保存したラウンド（App.rounds）から。平均スコア＝分析 E2、平均パット＝分析 A2、パーオン率＝分析 E20、Fwキープ率＝分析 E14
-    const RAW = App.rounds();
+    // コーチ側は架空の生徒のラウンド（App.coachRounds＝seed.js。ユーザー側の端末内保存とは別で、読むだけ）から。平均スコア＝分析 E2、平均パット＝分析 A2、パーオン率＝分析 E20、Fwキープ率＝分析 E14
+    const RAW = App.coachRounds();
     const L = App.roundList(RAW);
     const n = L.length;
     const B = n ? App.eng(RAW, 'all').B : null;
